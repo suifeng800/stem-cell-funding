@@ -110,7 +110,9 @@ def embed_delta(model_key: str, delta_texts: np.ndarray,
     part_cls  = EMB_DIR / f"emb_ext_{model_key}_cls.partial.f16"
     if meta_path.exists():
         print(f"[{model_key}] meta 已存在,跳过(删除可重跑)", flush=True)
-        return json.loads(meta_path.read_text(encoding="utf-8"))
+        m = json.loads(meta_path.read_text(encoding="utf-8"))
+        m["_skipped_noop"] = True  # 内存标记(不入盘):main 据此识别 no-op 重跑
+        return m
 
     local_dir, vmode = resolve_model(repo, commit)
     tok = AutoTokenizer.from_pretrained(local_dir)
@@ -226,6 +228,22 @@ def embed_delta(model_key: str, delta_texts: np.ndarray,
     return meta
 
 
+def _merge_old_models(report_path, metas: dict) -> dict:
+    """--only 部分重跑保护:既有报告中的旧模型 meta 并入(不覆盖新值),
+    防单模型报告覆盖三模型完整版。纯函数,可独立单测。"""
+    report_path = Path(report_path)
+    if not report_path.exists():
+        return metas
+    try:
+        old = json.loads(report_path.read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"[P2-E][warn] 既有报告不可解析,整体重写:{e}", flush=True)
+        return metas
+    for k, m in old.get("models", {}).items():
+        metas.setdefault(k, m)
+    return metas
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="P2-E 嵌入增量")
     ap.add_argument("--only", type=str, default="",
@@ -283,6 +301,16 @@ def main() -> int:
               file=sys.stderr)
         return 4
 
+    # 2026-07-30 修复(审计自查披露):no-op 重跑曾把真实运行报告(16.7 min)
+    # 覆写为 0.3 min——skip 标记在此剥离;全部 skip 时保留既有报告不重写;
+    # --only 部分重跑时与既有报告 models 合并。
+    skipped = {k: bool(m.pop("_skipped_noop", False)) for k, m in metas.items()}
+    if metas and all(skipped.values()) and REPORT_PATH.exists():
+        print(f"[P2-E] 所求模型 meta 均在库(no-op 重跑),"
+              f"保留既有报告不重写:{REPORT_PATH}", flush=True)
+        return 0
+    metas = _merge_old_models(REPORT_PATH, metas)
+
     report = {
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "elapsed_min": round((time.time() - t0) / 60, 1),
@@ -296,6 +324,7 @@ def main() -> int:
             "判键 norm_text 无体系前缀,与母管道 P2 完全同构",
             "commit 锁定母管道 emb meta 登记值;在线校验不一致即退出码 6(不静默换权重)",
             "行级来源:文本 ∈ v3 者向量取母管道首现行(逐位一致),否则 delta 嵌入",
+            "no-op 重跑(全部模型 meta 在库)不重写本报告(2026-07-30 修复,防覆写信息丢失)",
         ],
     }
     atomic_write_json(report, REPORT_PATH)
