@@ -1,5 +1,6 @@
 data/
 cache/
 output/
+external/
 __pycache__/
 *.pyc
