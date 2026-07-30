@@ -102,6 +102,37 @@ STEPS: list[Step] = [
          "s22_v31_probes.py",
          ("output/reports/v31_probes_report.json",),
          gate="锚单测框架可执行;违规与治理清单入报告(不改词表不动产物)"),
+    # ---- S26 体裁旗标双臂(2026-07-30,D-S26-1=v2 尾锚/D-S26-2=stem 校准并集/
+    # D-S26-3=画像骨架 裁定;07-29「如实优先」配套双臂欠账交付)。
+    # 探针拓扑(兄弟非父子,用户裁定):cache/_s26_flag_audit.py →
+    # s26_flag_applicability_audit.json(冻结,SHA 在册);cache/_s26_flag_mining.py →
+    # s26_flag_mining_report.json(mining **不消费** audit.json 作输入;交叉验证门=
+    # 独立复算塌缩 top3+audit 口径 ≥50% 簇集断言相等)。规则单源=
+    # scripts/s26_genre_flags.py(build_flags),mining 与 S26B 一律 import 禁重写。
+    Step("S26", "体裁旗标层(22 旗标生产单源;登记册对账含 procurement 1,438 勘误/"
+         "institution Δ50/admin_core v2 代 v1;锚单测 39 组)",
+         "s26_genre_flags.py",
+         ("data/s26_genre_flags.parquet", "output/reports/s26_flags_report.json"),
+         gate="G-S26-1 登记册对账 8/8 |G-S26-2 锚单测 39/39 |G-S26-4 闭合"),
+    Step("S26A", "簇归因审计(S25 冻结簇;top±10 旗标占比+flag_net_contribution;"
+         "旗标画像骨架=规模/金额/RCDC,D-S26-3)",
+         "s26_cluster_audit.py",
+         ("output/reports/s26_cluster_audit.csv",
+          "output/reports/s26_cluster_audit.json"),
+         gate="G-A1 net_mass 对 S25 冻结值独立复现 <1e-9 |G-A2 质量闭合"),
+    Step("S26B", "SW2 双臂(B1=22 并集全机械/B2=admin_core_v2 敏感/B3=07-29 忠实重建;"
+         "ArmA=s21 冻结只读;同 proj_matrix(seed) 臂无关)",
+         "s26_sw2_dual.py",
+         ("output/reports/s26_sw2_dual.json",
+          "output/reports/s26_sw2_dual_report.json"),
+         gate="G-S26-3 仪器同一(全真掩码复现 s21 S2/S3_all |Δ|<1e-9)|"
+              "G-S26-4b 格量闭合 |G-S26-5 ESS 审计"),
+    Step("S27", "P1 稳健性打包(文本唯一化 SW2 臂+BH 17 检族+S1 校正无关轨迹+"
+         "B1 秩相关;打包序第一批尾账 #5/#6/#7)",
+         "s27_robustness_pack.py",
+         ("output/reports/s27_robustness_pack.json",),
+         gate="G-S27-1 去重×count==记录级 |Δ|<1e-9 |G-S27-2 S1 格量披露 |"
+              "G-S27-3 BH 族 17 检 |G-S27-4 秩相关 ≥0.8"),
 ]
 
 STATE_PATH = config.CHECKPOINT_DIR / "run_state.json"
