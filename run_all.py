@@ -130,6 +130,18 @@ STEPS: list[Step] = [
               "(drift 两模态 p≤0.05) |G-S28-4a drift ratio∈[0.3,1.0] |"
               "G-S28-5 序保持(G1↔G2 更正对比) |"
               "G-S28-4b 判据废止(误设:可见度混杂对比不适用 P7 带,阴性发现 F10)"),
+    # ---- S29 P1 图表(2026-07-31;#10;官方规格=fund/目标刊.txt 作者复制件)。
+    # 全数字读自产物(s24 统一数字表+各步报告,禁手写);规格硬约束:EPS 矢量+
+    # TrueType 嵌入/174mm 宽/Arial/图内无标题/色盲图案化;表格 python-docx 真
+    # w:tbl+caption 上置;实施期视觉 QC 五轮(图例碰撞/端点误标/CI 上移段线化)。
+    Step("S29", "P1 图表生产(6 图 EPS+TIFF600+7 表 docx/csv+captions;"
+         "目标刊 官方规格)",
+         "s29_figures_tables.py",
+         ("output/figures/Fig1.eps", "output/figures/Fig6.eps",
+          "output/figures/captions.md", "output/tables/P1_tables.docx",
+          "output/reports/s29_report.json"),
+         gate="G-S29-1 数据锚点 5/5 |G-S29-2 规格(EPS 字体/TIFF 600dpi/宽≤174mm/"
+              "captions 格式) |G-S29-3 闭合 21 件"),
     # ---- S26 体裁旗标双臂(2026-07-30,D-S26-1=v2 尾锚/D-S26-2=stem 校准并集/
     # D-S26-3=画像骨架 裁定;07-29「如实优先」配套双臂欠账交付)。
     # 探针拓扑(兄弟非父子,用户裁定):cache/_s26_flag_audit.py →
