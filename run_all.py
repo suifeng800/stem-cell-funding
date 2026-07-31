@@ -102,6 +102,15 @@ STEPS: list[Step] = [
          "s22_v31_probes.py",
          ("output/reports/v31_probes_report.json",),
          gate="锚单测框架可执行;违规与治理清单入报告(不改词表不动产物)"),
+    # ---- S23 stem_type 机械类型抽取器(2026-07-31;v3.0 §9 前向登记 L_A 前置;
+    # 打包序第二批 #2)。T0 24 族分类法(T1/T2 非类型结构性排除);四证据层
+    # fw/acro/ml/bare + plus 词形扩展臂(默认不入 fams);s0/s13 匹配器 import
+    # 同规。确定性快速(0.9 min),无需防覆写短路。
+    Step("S23", "stem_type 机械类型抽取器(S3 宇宙双通道词形抽取;24 族+族聚合 F6 同规)",
+         "s23_stem_type.py",
+         ("data/s23_stem_types.parquet", "output/reports/s23_stem_types_report.json"),
+         gate="G-S23-1 词表一致 |G-S23-2 单测 46 组 |G-S23-3 s12 复现 0 不符 |"
+              "G-S23-4 闭合 116,840"),
     # ---- S26 体裁旗标双臂(2026-07-30,D-S26-1=v2 尾锚/D-S26-2=stem 校准并集/
     # D-S26-3=画像骨架 裁定;07-29「如实优先」配套双臂欠账交付)。
     # 探针拓扑(兄弟非父子,用户裁定):cache/_s26_flag_audit.py →
