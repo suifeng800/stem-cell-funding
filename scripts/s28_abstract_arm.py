@@ -41,7 +41,12 @@ drift ratio 0.807∈带 PASS;G1↔G2 ratio 0.249=判据不适用废止(P7 带源
 混杂对比)→阴性发现呈报(F10:标题放大 ~4×,摘要层残余 0.000653 perm p<0.005);
 ③截断 42.72% 敏感性关闭(子集 ratio 移 0.01-0.02);④小 SW2 格 bootstrap CI
 上移 +5~11% 观察(点估计 exact 权威,显著性以 perm 为准)。终态:G-S28-1/2/3/4a/5
-PASS,G-S28-4b 判据废止(误设,非放宽)。
+PASS,G-S28-4b 判据废止(误设,非放宽)。**E8(2026-07-31,发表级核实)**:
+截断计数语义修正——嵌入循环计数 attention==512=at-cap(L≥512,含恰 512 未裁
+83 条=0.40pp),canonical=L>512 真截断 8,812/20,627=**42.72%**(原产物
+trunc_share 0.4312 退役);audit_truncation 逐文本 tokenizer 复算常驻,
+meta/报告双口径登记;门无截断阈值故通过状态不变,敏感性分析本即用真截断
+子集,结论不变。
 """
 from __future__ import annotations
 
@@ -192,13 +197,36 @@ def embed_abstracts(texts: list[str]) -> tuple[np.memmap, dict]:
     meta = {"model_key": "pubmedbert", "repo": parent["repo"], "commit": parent["commit"],
             "commit_verification": vmode, "pooling": ["mean"], "l2_normalized": True,
             "max_len": MAX_LEN, "batch": BATCH, "dim": dim, "dtype": "float16",
-            "n_docs": n, "truncated_docs": int(trunc),
+            "n_docs": n, "docs_at_cap_ge512": int(trunc),
+            "trunc_semantics": "docs_at_cap_ge512=嵌入循环计数(attention==512,含恰 512 未裁);"
+                               "真截断(L>512)以主流程 audit_truncation 补登的 trunc_share_canonical 为准(E8)",
             "trunc_note": "标题臂 MAX_LEN=64 trunc=0;摘要臂 512 截断=两模态不对称披露项",
             "elapsed_min": round((time.time() - t0) / 60, 1)}
     atomic_write_json(meta, OUT_META)
     if PROG.exists():
         PROG.unlink()
     return mm, meta
+
+
+# ---------------------------------------------------------------- 精确截断审计(E8)
+def audit_truncation(texts: list[str]) -> tuple[int, int]:
+    """逐文本 token 长度审计:返回 (n_gt512, n_eq512)。
+    E8(2026-07-31):嵌入循环计数 attention==512 语义=at-cap(L≥512,含恰 512 未裁
+    83 条=0.40pp);真截断=L>512=canonical(内容实裁)。两口径差=恰 512 类。"""
+    from transformers import AutoTokenizer
+    import p2e_embed_extend as p2e
+    parent = p2e.load_parent_meta("pubmedbert")
+    local_dir, _ = p2e.resolve_model(parent["repo"], parent["commit"])
+    tok = AutoTokenizer.from_pretrained(local_dir)
+    gt = eq = 0
+    for s in range(0, len(texts), 512):
+        enc = tok(texts[s:s + 512], padding=False, truncation=False)
+        for ids in enc["input_ids"]:
+            if len(ids) > 512:
+                gt += 1
+            elif len(ids) == 512:
+                eq += 1
+    return gt, eq
 
 
 # ---------------------------------------------------------------- SW2(两模态同仪器)
@@ -285,8 +313,22 @@ def main() -> int:
         abs_mm = np.memmap(OUT_EMB, dtype=np.float16, mode="r", shape=(len(texts), config.EMBED_DIM))
     else:
         abs_mm, meta = embed_abstracts(texts)
-    log(f"嵌入完成:trunc {meta['truncated_docs']:,}/{meta['n_docs']:,} "
-        f"({meta['truncated_docs'] / meta['n_docs']:.2%}),{meta['elapsed_min']} min")
+
+    # ---- 精确截断审计(E8;始终运行,canonical=L>512 真截断) ----
+    n_gt512, n_eq512 = audit_truncation(texts)
+    n_docs = len(texts)
+    if "docs_at_cap_ge512" not in meta and "truncated_docs" in meta:
+        meta["docs_at_cap_ge512"] = meta.pop("truncated_docs")   # 旧键迁移(E8)
+    meta.update({
+        "docs_truncated_gt512": int(n_gt512),
+        "docs_exact_512": int(n_eq512),
+        "trunc_share_canonical": n_gt512 / n_docs,
+        "trunc_semantics": "canonical(L>512)=真截断(内容实裁);at-cap(L≥512)=嵌入循环计数,"
+                           f"含恰 512 未裁 {n_eq512} 条;差={n_eq512 / n_docs:.2%}(E8 2026-07-31)",
+    })
+    atomic_write_json(meta, OUT_META)
+    log(f"嵌入完成:trunc(canonical L>512) {n_gt512:,}/{n_docs:,} = {n_gt512 / n_docs:.2%};"
+        f"at-cap {meta['docs_at_cap_ge512']:,}(恰 512 {n_eq512} 条)")
 
     # ---------------- 投影(两模态同 P) ----------------
     P = S21.proj_matrix(SEED)
@@ -343,7 +385,10 @@ def main() -> int:
 
     gates = {
         "G-S28-1_coverage": {"pass": cov >= 0.90, "coverage": cov, "by_stratum": by_stratum,
-                             "trunc_share": meta["truncated_docs"] / meta["n_docs"]},
+                             "trunc_share": n_gt512 / n_docs,
+                             "trunc_share_semantics": "canonical=L>512 真截断(E8)",
+                             "trunc_at_cap_share": meta["docs_at_cap_ge512"] / n_docs,
+                             "docs_exact_512": int(n_eq512)},
         "G-S28-2_instrument": {"pass": meta["commit_verification"].startswith(("online", "offline")),
                                "commit": meta["commit"], "verify": meta["commit_verification"],
                                "proj_seed": SEED},
