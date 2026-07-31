@@ -111,6 +111,14 @@ STEPS: list[Step] = [
          ("data/s23_stem_types.parquet", "output/reports/s23_stem_types_report.json"),
          gate="G-S23-1 词表一致 |G-S23-2 单测 46 组 |G-S23-3 s12 复现 0 不符 |"
               "G-S23-4 闭合 116,840"),
+    # ---- S24 统一数字表(2026-07-31;#8;P8 纪律:论文禁手写数字,单一事实源)。
+    # 汇编=运行时全量重算(区间/边际/聚合禁手抄);实施期抓出 FINDINGS 勘误
+    # E5(F6 top-20 截断聚合)/E6(F2 RCDC Se 0.33 无源→0.6709)已登记修订。
+    Step("S24", "统一数字表(P1 单一事实源;FINDINGS 全数字汇编+互洽对账)",
+         "s24_unified_numbers.py",
+         ("output/reports/s24_unified_numbers.json",),
+         gate="G-S24-1 键存在 |G-S24-2 互洽对账 12 项(闭合/三口径/ArmA 冻结/"
+              "18 负号/BH/份额端点/边际自算/F6 锚) |G-S24-3 双口径登记"),
     # ---- S26 体裁旗标双臂(2026-07-30,D-S26-1=v2 尾锚/D-S26-2=stem 校准并集/
     # D-S26-3=画像骨架 裁定;07-29「如实优先」配套双臂欠账交付)。
     # 探针拓扑(兄弟非父子,用户裁定):cache/_s26_flag_audit.py →
