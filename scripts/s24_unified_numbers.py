@@ -309,6 +309,26 @@ def main() -> int:
         "family_lifecycle_pointer": "s23_stem_types_report.json families(post 加权×体系×时代)",
     }
 
+    # ---------------- S28 摘要臂(可选输入;缺则注记跳过) ----------------
+    abstract_arm = None
+    if (RPT / "s28_abstract_arm.json").exists():
+        s28 = load("s28_abstract_arm.json")
+        dj = s28.get("results_g1g2_disjoint") or {}
+        abstract_arm = {
+            "drift": {"title": s28["results"]["drift_era"]["title"]["value"],
+                      "abstract": s28["results"]["drift_era"]["abstract"]["value"],
+                      "ratio": s28["ratio_abs_over_title"]["drift_era"],
+                      "title_perm_p": s28["results"]["drift_era"]["title"]["perm_p_censored"],
+                      "abstract_perm_p": s28["results"]["drift_era"]["abstract"]["perm_p_censored"]},
+            "g1g2_disjoint": {"title": dj.get("title", {}).get("value"),
+                              "abstract": dj.get("abstract", {}).get("value"),
+                              "ratio": s28.get("ratio_g1g2_disjoint")},
+            "trunc_share": s28["gates"]["G-S28-1_coverage"]["trunc_share"],
+            "sample_n": s28["sample"]["n_with_abstract"],
+            "gates_status": "v2 修订登记:4b 判据废止(误设);v1 嵌套稀释留痕 run_history_v1",
+            "_note": "标题代表性专项验证(P7 协议);摘要跨体系不可比,仅体系内保真度证据",
+        }
+
     # ---------------- F6 全聚合复算(s12) ----------------
     print("[S24] F6 族聚合全量复算(s12 hit_classes,74 组合)...", flush=True)
     s12 = pd.read_parquet(DATA / "s12_lexical.parquet", columns=["hit_t0", "hit_classes"])
@@ -375,6 +395,12 @@ def main() -> int:
         f"M1 RCDC Se 边际={se_rcdc:.4f}(F2 0.33→E6)")
     chk("s23_nih_g1_typed", s23["counts"]["NIH|G1"]["typed_pct"] > 98,
         f"NIH G1 typed={s23['counts']['NIH|G1']['typed_pct']}%")
+    if abstract_arm is not None:
+        chk("s28_drift_ratio_in_band", 0.3 <= abstract_arm["drift"]["ratio"] <= 1.0,
+            f"摘要臂 drift ratio={abstract_arm['drift']['ratio']:.3f}∈[0.3,1.0]")
+        chk("s28_ordering_disjoint", abstract_arm["g1g2_disjoint"]["title"] > abstract_arm["drift"]["title"]
+            and abstract_arm["g1g2_disjoint"]["abstract"] > abstract_arm["drift"]["abstract"],
+            "序保持 G1↔G2>drift 两模态(v2 更正对比)")
 
     g1_ok = len(MISSING) == 0
     g2_ok = all(c["pass"] for c in checks)
@@ -403,6 +429,7 @@ def main() -> int:
         "robustness_s27": robust,
         "types_s23": types23,
         "f6_type_composition": f6,
+        "abstract_arm_s28": abstract_arm if abstract_arm is not None else "未运行(可选输入)",
         "data_quality": dq,
         "gates": gates,
         "all_pass": all_pass,
@@ -412,7 +439,9 @@ def main() -> int:
                            "s21_sw2_main.json", "s21_report.json", "s25_report.json",
                            "s25_localization.json", "s26_flags_report.json", "s26_cluster_audit.json",
                            "s26_sw2_dual.json", "s27_robustness_pack.json", "s23_stem_types_report.json"]} |
-                         {"s12_lexical.parquet": sha256(DATA / "s12_lexical.parquet")},
+                         {"s12_lexical.parquet": sha256(DATA / "s12_lexical.parquet")} |
+                         ({"s28_abstract_arm.json": sha256(RPT / "s28_abstract_arm.json")}
+                          if abstract_arm is not None else {}),
         "elapsed_min": round((time.time() - t0) / 60, 1),
     }
     atomic_write_json(unified, OUT)

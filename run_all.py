@@ -119,6 +119,17 @@ STEPS: list[Step] = [
          ("output/reports/s24_unified_numbers.json",),
          gate="G-S24-1 键存在 |G-S24-2 互洽对账 12 项(闭合/三口径/ArmA 冻结/"
               "18 负号/BH/份额端点/边际自算/F6 锚) |G-S24-3 双口径登记"),
+    # ---- S28 摘要臂(2026-07-31;打包序 #11,用户裁定做):F2 冰山(title Se 0.22)
+    # 引出的标题代表性干语料专项验证(P7 协议同构;判据预注册于脚本 docstring)。
+    # 不挡 P1 成稿;产物入 P1 稳健性节。
+    Step("S28", "摘要臂:标题代表性验证(title vs abstract SW2,抽样 ~20.6K,"
+         "pubmedbert mean 同 P 投影)",
+         "s28_abstract_arm.py",
+         ("data/s28_abstract_sample.parquet", "output/reports/s28_abstract_arm.json"),
+         gate="G-S28-1 覆盖≥90%+截断披露 |G-S28-2 仪器同一 |G-S28-3 方向一致 "
+              "(drift 两模态 p≤0.05) |G-S28-4a drift ratio∈[0.3,1.0] |"
+              "G-S28-5 序保持(G1↔G2 更正对比) |"
+              "G-S28-4b 判据废止(误设:可见度混杂对比不适用 P7 带,阴性发现 F10)"),
     # ---- S26 体裁旗标双臂(2026-07-30,D-S26-1=v2 尾锚/D-S26-2=stem 校准并集/
     # D-S26-3=画像骨架 裁定;07-29「如实优先」配套双臂欠账交付)。
     # 探针拓扑(兄弟非父子,用户裁定):cache/_s26_flag_audit.py →
