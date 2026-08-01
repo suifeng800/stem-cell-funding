@@ -273,7 +273,17 @@ def fig3(d):
     ax.set_xlim(-0.6, 2.6)
     ax.set_xticks(x, ["S1", "S2", "S3"])
     style_ax(ax, "SW2: era drift (bars) and nesting (lines)")
-    ax.legend(frameon=False, loc="upper right", handlelength=1.4, borderaxespad=0.1)
+    # 图示含嵌套线(用户裁定):上排实心方块(漂移),下排线型(嵌套),左 NIH 右 CORDIS
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    handles = [Patch(facecolor=C_NIH, edgecolor="black", label="era drift NIH"),
+               Line2D([0], [0], color=C_NIH, linewidth=1.4, linestyle="--",
+                      label="nest NIH"),
+               Patch(facecolor=C_COR, edgecolor="black", label="era drift CORDIS"),
+               Line2D([0], [0], color=C_COR, linewidth=1.4, linestyle=":",
+                      label="nest CORDIS")]
+    ax.legend(handles=handles, frameon=False, loc="upper right", ncol=2,
+              handlelength=1.6, columnspacing=1.0)
     panel_tag(ax, "C")
     save_fig(fig, "Fig3", 7.6)
 
@@ -326,20 +336,23 @@ def fig4(d):
     ax.text(5, 1.4, "S2_all", ha="center", fontsize=8)
     ax.text(8, 1.4, "S3_all", ha="center", fontsize=8)
     for xi, g in zip(x, gns):
-        ax.text(xi, g + 0.15, f"{g:.1f}%", ha="center", fontsize=8)
+        # S2(10.0%)右对齐锚 1.15 避与 S3(10.6%) 相接(用户裁定:左移)
+        if xi == 1:
+            ax.text(1.15, g + 0.15, f"{g:.1f}%", ha="right", fontsize=8)
+        else:
+            ax.text(xi, g + 0.15, f"{g:.1f}%", ha="center", fontsize=8)
     ax.set_xticks(list(x) + list(x2), ["S1", "S2", "S3", "B1", "B2", "B3",
                                        "B1", "B2", "B3"], fontsize=8)
     ax.axhline(0, color="black", linewidth=0.6)
     style_ax(ax, "genre share (left) and arm deltas (right)")
-    # 四组图示(>2 组强制):轴外右上(整体上移;2×2 排布);Patch 代理确保取色确定
+    # 四组竖排图例(用户裁定):以 B2 处(x≈0.5)为起点向下,顺序 genre net share→B1→B2→B3
     from matplotlib.patches import Patch
     handles = [Patch(facecolor=C_ACC, edgecolor="black", label="genre net share (%)"),
                Patch(facecolor=C_NIH, edgecolor="black", label="B1 (union)"),
                Patch(facecolor=C_MUT, edgecolor="black", label="B2 (admin_core)"),
                Patch(facecolor=C_COR, edgecolor="black", label="B3 (original flags)")]
-    ax.legend(handles=handles, frameon=False, loc="lower right",
-              bbox_to_anchor=(1.0, 1.04), ncol=2, handlelength=1.2,
-              columnspacing=1.0)
+    ax.legend(handles=handles, frameon=False, loc="upper left",
+              bbox_to_anchor=(0.42, 1.04), handlelength=1.2)
     panel_tag(ax, "B")
     # 期刊合规(2026-08-01 图序):定位图=Fig4(§4.4 先引),体裁图=Fig5(§4.5 后引)
     save_fig(fig, "Fig5", 3.1)
@@ -412,6 +425,39 @@ def fig6(d):
 
 
 # ================================================================= 表
+def three_line_table(tbl):
+    """三线表(期刊书版式):顶线 1.5pt/表头线 0.75pt/底线 1.5pt,无竖线无内部横线。
+    仅改边框样式,不触碰任何格值(2026-08-01 用户裁定)。"""
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    tblPr = tbl._tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for tag in ("top", "bottom"):
+        el = OxmlElement(f"w:{tag}")
+        el.set(qn("w:val"), "single")
+        el.set(qn("w:sz"), "12")
+        el.set(qn("w:space"), "0")
+        el.set(qn("w:color"), "000000")
+        borders.append(el)
+    for tag in ("left", "right", "insideH", "insideV"):
+        el = OxmlElement(f"w:{tag}")
+        el.set(qn("w:val"), "none")
+        el.set(qn("w:sz"), "0")
+        el.set(qn("w:space"), "0")
+        borders.append(el)
+    tblPr.append(borders)
+    for cell in tbl.rows[0].cells:
+        tcPr = cell._tc.get_or_add_tcPr()
+        tcB = OxmlElement("w:tcBorders")
+        el = OxmlElement("w:bottom")
+        el.set(qn("w:val"), "single")
+        el.set(qn("w:sz"), "6")
+        el.set(qn("w:space"), "0")
+        el.set(qn("w:color"), "000000")
+        tcB.append(el)
+        tcPr.append(tcB)
+
+
 def _docx_tables(tables: list[dict]):
     import docx
     from docx.shared import Pt
@@ -426,7 +472,7 @@ def _docx_tables(tables: list[dict]):
         run.bold = True
         p.add_run(t["caption"])
         tbl = doc.add_table(rows=1, cols=len(t["header"]))
-        tbl.style = "Table Grid"
+        three_line_table(tbl)
         for j, h in enumerate(t["header"]):
             cell = tbl.rows[0].cells[j]
             cell.text = str(h)
