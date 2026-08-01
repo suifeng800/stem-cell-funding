@@ -66,6 +66,7 @@ plt.rcParams.update({
 })
 # Okabe-Ito 色盲安全(无黄;文本纯黑)
 C_NIH, C_COR, C_ACC, C_MUT = "#0072B2", "#D55E00", "#009E73", "#666666"
+C_PURPLE = "#CC79A7"  # 色盲安全紫红(2026-08-01 图1b 去绿色改用)
 H_NIH, H_COR = "//", "\\\\"
 
 
@@ -100,8 +101,9 @@ def style_ax(ax, ylab=None, xlab=None):
 
 
 def panel_tag(ax, tag):
-    ax.text(0.02, 0.97, f"({tag})", transform=ax.transAxes,
-            fontsize=9, fontweight="bold", va="top", ha="left")
+    """面板标签:粗体大写字母,轴外左上(小图上沿留空),跨面板同位对齐。"""
+    ax.text(-0.06, 1.03, tag, transform=ax.transAxes,
+            fontsize=10, fontweight="bold", va="bottom", ha="left")
 
 
 # ================================================================= 数据装配
@@ -125,16 +127,16 @@ def fig1(d):
               "topic": m1c["q(1,2)"]["z1"][1] + m1c["q(1,2)"]["z1"][3],
               "objective": m1c["t3"]["se"]}
     fig, axes = plt.subplots(1, 2, gridspec_kw={"wspace": 0.32, "left": 0.09,
-                                                "right": 0.98, "top": 0.92, "bottom": 0.22})
+                                                "right": 0.98, "top": 0.90, "bottom": 0.22})
     ax = axes[0]
     nih_ch = [("title", ch["title"]["se"]), ("terms", ch["terms"]["se"]),
               ("RCDC", ch["rcdc"]["se"]), ("abstract", ch["abstract"]["se"])]
     cor_ch = [("title", cor_se["title"]), ("euroSciVoc", cor_se["escv"]),
               ("topics", cor_se["topic"]), ("objective", cor_se["objective"])]
     x = np.arange(4)
-    b1 = ax.bar(x - 0.19, [v for _, v in nih_ch], 0.36, color=C_NIH, hatch=H_NIH,
+    b1 = ax.bar(x - 0.19, [v for _, v in nih_ch], 0.36, color=C_NIH,
                 edgecolor="black", linewidth=0.5, label="NIH")
-    b2 = ax.bar(x + 0.19, [v for _, v in cor_ch], 0.36, color=C_COR, hatch=H_COR,
+    b2 = ax.bar(x + 0.19, [v for _, v in cor_ch], 0.36, color=C_COR,
                 edgecolor="black", linewidth=0.5, label="CORDIS")
     for b in list(b1) + list(b2):
         ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.02,
@@ -142,8 +144,10 @@ def fig1(d):
     ax.set_xticks(x, [n for n, _ in nih_ch])
     ax.set_ylim(0, 1.18)
     style_ax(ax, "channel sensitivity (Se)")
-    ax.legend(frameon=False, loc="upper left", handlelength=1.4)
-    panel_tag(ax, "a")
+    # 图示轴外右上(轴内与 0.96 值签碰撞,上移避覆盖;与面板标签同行不冲突)
+    ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 1.01),
+              ncol=2, handlelength=1.2, columnspacing=1.0)
+    panel_tag(ax, "A")
     # (b) 组/格后验
     ax = axes[1]
     post = [("G1", 0.9621), ("G2 double", 0.744), ("G2 terms", 0.403),
@@ -160,8 +164,8 @@ def fig1(d):
     post[4] = ("G3", bg["G3"]["post_sum"] / bg["G3"]["n"])
     post[5] = ("OUT", bg["OUT"]["post_sum"] / bg["OUT"]["n"])
     x = np.arange(len(post))
-    b = ax.bar(x, [v for _, v in post], 0.62, color=C_ACC, edgecolor="black",
-               linewidth=0.5, hatch="..")
+    b = ax.bar(x, [v for _, v in post], 0.62, color=C_PURPLE, edgecolor="black",
+               linewidth=0.5)
     ax.set_yscale("log")
     ax.set_ylim(5e-4, 2)
     for r, (nm, v) in zip(b, post):
@@ -169,15 +173,14 @@ def fig1(d):
                 ha="center", fontsize=8)
     ax.set_xticks(x, [n for n, _ in post], rotation=18, ha="right")
     style_ax(ax, "posterior involvement (log)")
-    ax.text(0.98, 0.97, "(b)", transform=ax.transAxes, fontsize=9,
-            fontweight="bold", va="top", ha="right")
+    panel_tag(ax, "B")
     save_fig(fig, "Fig1", 2.6)
 
 
 def fig2(d):
     """潜涉率轨迹 + S1 份额轨迹。"""
     fig, axes = plt.subplots(1, 2, gridspec_kw={"wspace": 0.30, "left": 0.09,
-                                                "right": 0.98, "top": 0.92, "bottom": 0.18})
+                                                "right": 0.98, "top": 0.90, "bottom": 0.18})
     traj = d["u"]["lca"]["era_M1"]["pi_trajectory"]
     ax = axes[0]
     pts = [("NIH old", traj["NIH"]["pi_M1"][0], traj["NIH"]["pi_ci95"][0], C_NIH, "o"),
@@ -191,7 +194,7 @@ def fig2(d):
     ax.set_xticks(range(4), [p[0] for p in pts])
     ax.set_ylim(0, 0.085)
     style_ax(ax, "latent involvement share (pi, M1)")
-    panel_tag(ax, "a")
+    panel_tag(ax, "A")
     ax = axes[1]
     share = d["s27"]["s1_share_trajectory"]
     nih = sorted([r for r in share if r["system"] == "NIH"], key=lambda r: r["fy"])
@@ -210,8 +213,7 @@ def fig2(d):
             ha="center", va="top", color=C_MUT)
     style_ax(ax, "share of S3 (%)", "fiscal year")
     ax.legend(frameon=False, loc="upper right", handlelength=1.6)
-    ax.text(0.02, 0.90, "(b)", transform=ax.transAxes, fontsize=9,
-            fontweight="bold", va="top", ha="left")
+    panel_tag(ax, "B")
     save_fig(fig, "Fig2", 2.7)
 
 
@@ -221,7 +223,7 @@ def fig3(d):
     cells = ["S1_all", "S1_era_old", "S1_era_new", "S2_era_old", "S2_era_new",
              "S2_all", "S3_era_old", "S3_era_new", "S3_all"]
     fig, axes = plt.subplots(3, 1, gridspec_kw={"left": 0.10, "right": 0.97,
-                                                "top": 0.96, "bottom": 0.10, "hspace": 0.62})
+                                                "top": 0.94, "bottom": 0.10, "hspace": 0.62})
     ax = axes[0]
     xs = np.arange(9)
     cs = [C_NIH if "S1" in n else (C_ACC if "S2" in n else C_COR) for n in cells]
@@ -235,7 +237,12 @@ def fig3(d):
         ax.plot(i, e["value"], "o", color=cs[i], markersize=4, zorder=2)
     ax.set_xticks(xs, [n.replace("_", "\n") for n in cells], fontsize=8)
     style_ax(ax, "SW2 (equal), cross-system")
-    panel_tag(ax, "a")
+    # 三组颜色图示(>2 组强制):轴外右上,避 CI 段
+    for j, (lab, cj) in enumerate([("S1", C_NIH), ("S2", C_ACC), ("S3", C_COR)]):
+        ax.plot([], [], "o", color=cj, label=lab)
+    ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 1.01),
+              ncol=3, fontsize=8, handlelength=1.0, columnspacing=1.0)
+    panel_tag(ax, "A")
     ax = axes[1]
     fy = C["fy_traj"]
     yrs = [r["fy"] for r in fy["series"]]
@@ -245,8 +252,7 @@ def fig3(d):
             f"circular-block perm p = {fy['circblock']['p_censored']:.4f}",
             transform=ax.transAxes, fontsize=8)
     style_ax(ax, "SW2 by FY (NIH vs CORDIS pool)", "fiscal year")
-    ax.text(0.06, 0.97, "(b)", transform=ax.transAxes, fontsize=9,
-            fontweight="bold", va="top", ha="left")
+    panel_tag(ax, "B")
     ax = axes[2]
     drift = [("NIH", [C[f"drift_NIH_S{i}"]["sw2"]["equal"]["value"] for i in (1, 2, 3)]),
              ("CORDIS", [C[f"drift_COR_S{i}"]["sw2"]["equal"]["value"] for i in (1, 2, 3)])]
@@ -255,9 +261,9 @@ def fig3(d):
             ("S2-S3", C["nest_NIH_S23"]["sw2"]["equal"]["value"],
              C["nest_COR_S23"]["sw2"]["equal"]["value"])]
     x = np.arange(3)
-    ax.bar(x - 0.19, drift[0][1], 0.36, color=C_NIH, hatch=H_NIH,
+    ax.bar(x - 0.19, drift[0][1], 0.36, color=C_NIH,
            edgecolor="black", linewidth=0.5, label="era drift NIH")
-    ax.bar(x + 0.19, drift[1][1], 0.36, color=C_COR, hatch=H_COR,
+    ax.bar(x + 0.19, drift[1][1], 0.36, color=C_COR,
            edgecolor="black", linewidth=0.5, label="era drift CORDIS")
     for i, (lab, vn, vc) in enumerate(nest):
         ax.plot([i - 0.28, i + 0.28], [vn, vn], color=C_NIH, linewidth=1.4,
@@ -267,9 +273,8 @@ def fig3(d):
         ax.text(i + 0.33, max(vn, vc) + 0.00005, f"nest {lab}", fontsize=8)
     ax.set_xticks(x, ["S1", "S2", "S3"])
     style_ax(ax, "SW2: era drift (bars) and nesting (lines)")
-    ax.legend(frameon=False, loc="upper center", handlelength=1.4, borderaxespad=0.1)
-    ax.text(0.98, 0.97, "(c)", transform=ax.transAxes, fontsize=9,
-            fontweight="bold", va="top", ha="right")
+    ax.legend(frameon=False, loc="upper right", handlelength=1.4, borderaxespad=0.1)
+    panel_tag(ax, "C")
     save_fig(fig, "Fig3", 7.6)
 
 
@@ -277,8 +282,8 @@ def fig4(d):
     """体裁双臂: (a) A→B1 dumbbell 9 对比; (b) B1/B2/B3 delta 与簇审计。"""
     dl = d["s26d"]["deltas_vs_armA"]
     audit = d["u"]["genre_s26"]
-    fig, axes = plt.subplots(1, 2, gridspec_kw={"wspace": 0.34, "left": 0.10,
-                                                "right": 0.98, "top": 0.90, "bottom": 0.24})
+    fig, axes = plt.subplots(1, 2, gridspec_kw={"wspace": 0.34, "left": 0.16,
+                                                "right": 0.98, "top": 0.85, "bottom": 0.24})
     ax = axes[0]
     names = [x["contrast"] for x in dl]
     y = np.arange(len(dl))[::-1]
@@ -290,14 +295,19 @@ def fig4(d):
         ax.text(max(x_["A_equal"], x_["B1_equal"]) * 1.012, yi,
                 f"{x_['dB1_equal_pct']:+.1f}%", fontsize=8, va="center")
     ax.set_yticks(y, names, fontsize=8)
-    style_ax(ax, "SW2 equal: ArmA (circle) vs B1 genre-excluded (square)")
+    style_ax(ax, "SW2 (equal)")
     ax.set_xlim(left=0.0015)
-    panel_tag(ax, "a")
+    # 两组图示(轴外右上,轴内与 S1 行数据碰撞,上移避覆盖)
+    ax.plot([], [], "o", color="black", markersize=4, label="ArmA (all records)")
+    ax.plot([], [], "s", color=C_ACC, markersize=4, label="Arm B1 (genre excluded)")
+    ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 1.01),
+              handlelength=1.2)
+    panel_tag(ax, "A")
     ax = axes[1]
     sets = ["S1", "S2", "S3"]
     gns = [audit["genre_net_share_k200_equal"][s] * 100 for s in sets]
     x = np.arange(3)
-    ax.bar(x - 0.19, gns, 0.36, color=C_ACC, hatch="..", edgecolor="black",
+    ax.bar(x - 0.19, gns, 0.36, color=C_ACC, edgecolor="black",
            linewidth=0.5, label="genre net share (%)")
     d23 = {x_["contrast"]: x_ for x_ in dl}
     b_main = [("S2_all", "B1", d23["S2_all"]["dB1_equal_pct"]),
@@ -308,11 +318,11 @@ def fig4(d):
               ("S3_all", "B3", d23["S3_all"]["dB3_equal_pct"])]
     x2 = np.arange(6) + 4
     ax.bar(x2, [v for _, _, v in b_main], 0.6,
-           color=[C_NIH, C_MUT, C_COR] * 2, edgecolor="black", linewidth=0.5,
-           hatch=["//", "..", "\\\\"] * 2)
+           color=[C_NIH, C_MUT, C_COR] * 2, edgecolor="black", linewidth=0.5)
     for xi, (cn, arm, v) in zip(x2, b_main):
-        ax.text(xi, 0.25, arm, ha="center", fontsize=8)
-        ax.text(xi, v - 0.35, f"{v:.1f}%", ha="center", va="top", fontsize=8)
+        ax.text(xi, v - 0.15, f"{v:.1f}%", rotation=90, ha="center", va="top",
+                fontsize=8, color="black")
+    ax.set_ylim(-7, 12)
     ax.text(5, 1.4, "S2_all", ha="center", fontsize=8)
     ax.text(8, 1.4, "S3_all", ha="center", fontsize=8)
     for xi, g in zip(x, gns):
@@ -321,7 +331,14 @@ def fig4(d):
                                        "B1", "B2", "B3"], fontsize=8)
     ax.axhline(0, color="black", linewidth=0.6)
     style_ax(ax, "genre share (left) and arm deltas (right)")
-    panel_tag(ax, "b")
+    # 四组图示(>2 组强制):轴内右上(正 y 区无数据);Patch 代理确保取色确定
+    from matplotlib.patches import Patch
+    handles = [Patch(facecolor=C_ACC, edgecolor="black", label="genre net share (%)"),
+               Patch(facecolor=C_NIH, edgecolor="black", label="B1 (union)"),
+               Patch(facecolor=C_MUT, edgecolor="black", label="B2 (admin_core)"),
+               Patch(facecolor=C_COR, edgecolor="black", label="B3 (original flags)")]
+    ax.legend(handles=handles, frameon=False, loc="upper right", handlelength=1.2)
+    panel_tag(ax, "B")
     # 期刊合规(2026-08-01 图序):定位图=Fig4(§4.4 先引),体裁图=Fig5(§4.5 后引)
     save_fig(fig, "Fig5", 3.1)
 
@@ -344,8 +361,7 @@ def fig5(d):
         w = t["witness"][0]["title"] if t["witness"] else f"cluster {t['centroid']}"
         w = re.sub(r"\s+", " ", w).strip()
         labs.append((w[:46] + "…") if len(w) > 47 else w)
-    ax.barh(yv, vals, 0.66, color=cols, edgecolor="black", linewidth=0.5,
-            hatch=[H_NIH if v > 0 else H_COR for v in vals])
+    ax.barh(yv, vals, 0.66, color=cols, edgecolor="black", linewidth=0.5)
     for yi, v in zip(yv, vals):
         ax.text(v + (0.0012 if v > 0 else -0.0012), yi, f"{v:+.3f}",
                 va="center", ha="left" if v > 0 else "right", fontsize=8)
@@ -353,7 +369,13 @@ def fig5(d):
     ax.axvline(0, color="black", linewidth=0.6)
     style_ax(ax, "signed optimal-transport cost share (NIH-over vs CORDIS-over)")
     ax.set_xlim(min(vals) * 1.35, max(vals) * 1.45)
-    fig.subplots_adjust(left=0.44, right=0.97, top=0.98, bottom=0.10)
+    # 两组图示:轴外左上(轴内左上为负向长条,上移避覆盖;Patch 代理确保取色确定)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(facecolor=C_NIH, edgecolor="black", label="NIH-overweight"),
+                       Patch(facecolor=C_COR, edgecolor="black", label="CORDIS-overweight")],
+              frameon=False, loc="lower left", bbox_to_anchor=(0.0, 1.01),
+              ncol=2, handlelength=1.2, columnspacing=1.2)
+    fig.subplots_adjust(left=0.44, right=0.97, top=0.94, bottom=0.10)
     save_fig(fig, "Fig4", 4.6)
 
 
@@ -380,9 +402,10 @@ def fig6(d):
     ax.set_xscale("log")
     style_ax(ax, xlab="post-weighted records (log scale)")
     ax.plot([], [], "o", color="black", markersize=4.5, label="era old (2014-2020)")
-    ax.plot([], [], "s", color=C_ACC, markersize=4.5, label="era new (2021-2026)")
-    ax.legend(frameon=False, loc="lower right", handlelength=1.2)
-    fig.subplots_adjust(left=0.17, right=0.90, top=0.97, bottom=0.12)
+    ax.plot([], [], "s", color=C_MUT, markersize=4.5, label="era new (2021-2026)")
+    # 两组图示:轴内左上(log 轴低值区无数据)
+    ax.legend(frameon=False, loc="upper left", handlelength=1.2)
+    fig.subplots_adjust(left=0.21, right=0.90, top=0.97, bottom=0.12)
     save_fig(fig, "Fig6", 3.4)
 
 
