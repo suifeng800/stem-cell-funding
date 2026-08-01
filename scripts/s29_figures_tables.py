@@ -446,6 +446,13 @@ def make_tables(d) -> list[dict]:
     ch = u["lca"]["global_M1"]["channels"]
     cd = u["lca"]["global_M1"]["conditional_dependence"]
     traj = u["lca"]["era_M1"]["pi_trajectory"]
+    # CORDIS 渠道边际=运行时自 lca_report 联合 z 模式求和(fig1 同规;勘误 B3:
+    # terms 行原错置 objective 值,topics 渠道原缺失——行标签按真实渠道重构)
+    m1c = load("lca_report.json")["structures"]["M1_main"]["CORDIS"]["tests"]
+    cor = {"title_se": m1c["t0"]["se"], "title_sp": m1c["t0"]["sp"],
+           "escv_se": m1c["q(1,2)"]["z1"][2] + m1c["q(1,2)"]["z1"][3],
+           "topic_se": m1c["q(1,2)"]["z1"][1] + m1c["q(1,2)"]["z1"][3],
+           "obj_se": m1c["t3"]["se"], "obj_sp": m1c["t3"]["sp"]}
     t2 = {"no": 2, "caption": "L3 latent-class channel parameters and prevalence",
           "header": ["Parameter", "NIH", "CORDIS"],
           "rows": [
@@ -455,18 +462,23 @@ def make_tables(d) -> list[dict]:
                f"[{u['lca']['global_M1']['pi']['CORDIS'][1][0]:.4f}, {u['lca']['global_M1']['pi']['CORDIS'][1][1]:.4f}]"],
               ["pi era old (M1)", f"{traj['NIH']['pi_M1'][0]:.5f}", f"{traj['CORDIS']['pi_M1'][0]:.5f}"],
               ["pi era new (M1)", f"{traj['NIH']['pi_M1'][1]:.5f}", f"{traj['CORDIS']['pi_M1'][1]:.5f}"],
-              ["title Se / Sp", f"{ch['title']['se']:.4f} / {ch['title']['sp']:.4f}", "0.3042 / 0.9996"],
-              ["terms Se / Sp", f"{ch['terms']['se']:.4f} / {ch['terms']['sp']:.4f}", "0.9577 / 0.9975 (objective)"],
+              ["title Se / Sp", f"{ch['title']['se']:.4f} / {ch['title']['sp']:.4f}",
+               f"{cor['title_se']:.4f} / {cor['title_sp']:.4f}"],
+              ["terms Se / Sp", f"{ch['terms']['se']:.4f} / {ch['terms']['sp']:.4f}",
+               "- (no such channel)"],
+              ["topics Se / Sp", "-", f"{cor['topic_se']:.4f} / -"],
               ["classifier Se / Sp", f"{ch['rcdc']['se']:.4f} / {ch['rcdc']['sp']:.4f} (RCDC)",
-               "0.6197 / - (euroSciVoc)"],
-              ["abstract Se / Sp", f"{ch['abstract']['se']:.4f} / {ch['abstract']['sp']:.4f}", "-"],
+               f"{cor['escv_se']:.4f} / - (euroSciVoc)"],
+              ["abstract/objective Se / Sp", f"{ch['abstract']['se']:.4f} / {ch['abstract']['sp']:.4f}",
+               f"{cor['obj_se']:.4f} / {cor['obj_sp']:.4f}"],
               ["conditional dep. (terms x classifier)",
                f"Z=1: {cd['joint_z1']:.4f} vs indep {cd['indep_expect_z1']:.4f}; "
                f"Z=0: {cd['joint_z0']:.4f} vs {cd['indep_expect_z0']:.6f}",
                "-"],
           ],
           "foot": "Margins computed from joint z-patterns at runtime (erratum E6: RCDC Se "
-                  "0.6709, not 0.33). M1 = conditionally dependent pair (terms x RCDC)."}
+                  "0.6709, not 0.33). M1 = conditionally dependent pair (NIH: terms x RCDC; "
+                  "CORDIS: euroSciVoc x topics); CORDIS has no RePORTER-style terms channel."}
     cells9 = ["S1_all", "S1_era_old", "S1_era_new", "S2_era_old", "S2_era_new",
               "S2_all", "S3_era_old", "S3_era_new", "S3_all"]
     rows3 = []
@@ -485,7 +497,9 @@ def make_tables(d) -> list[dict]:
                      "amount [CI95]", "post [CI95]", "perm p"],
           "rows": rows3,
           "foot": "Cluster bootstrap R=500 CI; cluster permutation R=200 (censored). "
-                  "post = L3-corrected weights; small CORDIS cells disclosed (S1)."}
+                  "post = L3-corrected weights; small CORDIS cells disclosed (S1). "
+                  "n = post-bridge embedded records (353 bridge-missing records excluded; "
+                  "Section 3.3)."}
     dl = {x_["contrast"]: x_ for x_ in d["s26d"]["deltas_vs_armA"]}
     rows4 = []
     for n in cells9:
@@ -538,10 +552,11 @@ def make_tables(d) -> list[dict]:
           "foot": "Abstract arm validates title representation within NIH (P7 protocol)."}
     f6 = u["f6_type_composition"]
     ty = u["types_s23"]["typed_by_group"]
-    rows7 = [[k, f"{v['n']:,}", f"{v['typed']:,}", f"{v['typed_pct']:.1f}%",
-              f"{v['generic_only']:,}"] for k, v in ty.items()]
+    # 勘误(格式缺陷):原 System|Group 复合键列含字面管道符——拆为两列
+    rows7 = [k.split("|") + [f"{v['n']:,}", f"{v['typed']:,}", f"{v['typed_pct']:.1f}%",
+             f"{v['generic_only']:,}"] for k, v in ty.items()]
     t7 = {"no": 7, "caption": "Type extraction coverage (S23) and composition (F6)",
-          "header": ["System|Group", "n", "typed", "typed %", "generic-only"],
+          "header": ["System", "Group", "n", "typed", "typed %", "generic-only"],
           "rows": rows7,
           "foot": f"F6 full aggregation (74 combos, erratum E5): HSC {f6['full_aggregation_s12']['HSC']:,}, "
                   f"iPSC {f6['full_aggregation_s12']['iPSC']:,}, CSC {f6['full_aggregation_s12']['CSC']:,}, "

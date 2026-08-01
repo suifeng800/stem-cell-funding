@@ -78,6 +78,102 @@ def rng(vals):
     return [round(min(vals), 6), round(max(vals), 6)] if vals else None
 
 
+def _register_placeholder_usd1() -> dict:
+    """$1 占位资助「相邻年真实资助」份额登记(94% 争议终局裁定,2026-08-01)。
+
+    五维正典口径(构造 A=管线 cluster 项目核同规,p0_data_foundation.core_project_num
+    产物形如 PN|U19TW007401 互证):
+      base  = 项目核正则 ^[A-Z0-9]{3}[A-Z]{2}\\d{6} 前缀(活动码3+IC2+序号6=11 字符);
+              补充/年份后缀(S\\d+/\\d{2})一律归并项目核——构造 A 语义=补充-$1 行
+              即基础资助的簿记;
+      池    = s0_corpus 全部 award>1 行(含补充记录),FY 2014–2026;
+      单位  = 项目级(distinct base);
+      相邻  = 严格 |ΔFY|=1(任一 $1 年的 ±1 财年存在真实资助行);
+      分母  = 全部受影响项目(存在 award==1 行的 base)。
+    敏感性(强制披露):相邻年份额对基础号构造敏感,合理构造下实测 77–91%
+      (D 构造=补充后缀键不归并≈76.5%;v4 分析集限定分母≈90.8–92.9%,属分母
+      口径变体非基础号构造变体);全构造上界 92.9%<94%,原 A 级结论
+      (94%+ 相邻年不可达)不变。
+    勘误(2026-08-01):旧口述「18.8% 的 $1 行带补充后缀」口径含混,精确值全部
+      运行时重算(见 supplement_share_erratum):尾部单数字 S 后缀(S\\d$)
+      185/2,099=8.8%;尾部任意长度 S 后缀(S\\d+$)395/2,099=18.8%;
+      键含 S 任意位置 412/2,099=19.6%。
+    """
+    import re as _re
+
+    df = pd.read_parquet(DATA / "s0_corpus.parquet",
+                         columns=["system", "fy", "award", "project_key"],
+                         engine="fastparquet")
+    nih = df[df.system == "NIH"].copy()
+
+    def base_a(k):
+        m = _re.match(r"^([A-Z0-9]{3}[A-Z]{2}\d{6})", k) if isinstance(k, str) else None
+        return m.group(1) if m else k
+
+    def shares(nih_df, col):
+        ry = nih_df[nih_df.award > 1].groupby(col).fy.apply(set)
+        py = nih_df[nih_df.award == 1].groupby(col).fy.apply(set)
+        adj = anyy = 0
+        for b, ys in py.items():
+            r = ry.get(b)
+            if r is None:
+                continue
+            if any((y - 1) in r or (y + 1) in r for y in ys):
+                adj += 1
+            anyy += 1
+        return adj / len(py), anyy / len(py), len(py)
+
+    nih["b"] = nih.project_key.map(base_a)
+    adj_a, any_a, n_proj = shares(nih, "b")
+
+    # D 构造变体(敏感性下界):补充后缀键不归并(S 键保持完整成孤立组)
+    def base_d(k):
+        m = (_re.match(r"^([A-Z0-9]{3}[A-Z]{2}\d{6})\d{2}$", k)
+             if isinstance(k, str) else None)
+        return m.group(1) if m else k
+
+    nih["bd"] = nih.project_key.map(base_d)
+    adj_d, any_d, n_d = shares(nih, "bd")
+
+    ph = nih[nih.award == 1]
+    s_single = ph.project_key.fillna("").str.contains(r"S\d$")
+    s_anylen = ph.project_key.fillna("").str.contains(r"S\d+$")
+    s_anywhere = ph.project_key.fillna("").str.contains("S", regex=False)
+
+    return {
+        "registered_at": "2026-08-01",
+        "purpose": "§2.1「$1 占位=延续年簿记」相邻年份额的正典登记(案 b);禁手写",
+        "definition": {
+            "base": "构造 A:^[A-Z0-9]{3}[A-Z]{2}\\d{6} 前缀核(=p0 core_project_num/"
+                    "cluster_id 项目核同规)",
+            "pool": "s0_corpus 全部 award>1 行(含补充),FY 2014–2026",
+            "unit": "项目级(distinct base)",
+            "adjacency": "严格 |ΔFY|=1",
+            "denominator": "全部受影响项目(存在 award==1 行的 base)",
+        },
+        "usd1_rows": int(len(ph)),
+        "affected_projects": int(n_proj),
+        "adjacent_share": round(adj_a, 4),
+        "any_year_share_aux": round(any_a, 4),
+        "variants": {
+            "D_sup_keys_unmerged": {"adjacent": round(adj_d, 4), "any": round(any_d, 4),
+                                    "projects": int(n_d)},
+            "v4_limited_denominator_note": "≈0.908–0.929(分母限定 v4 分析集项目;分母"
+                                           "口径变体,非基础号构造变体)",
+        },
+        "sensitivity_disclosure": "相邻年份额对基础号构造敏感,合理构造下实测 77–91%;"
+                                  "全构造上界 92.9%<94%(94%+ 相邻年不可达,原 A 级结论不变)",
+        "supplement_share_erratum": {
+            "trailing_S_single_digit": f"{int(s_single.sum())}/{len(ph)}={s_single.mean():.3f}",
+            "trailing_S_any_length": f"{int(s_anylen.sum())}/{len(ph)}={s_anylen.mean():.3f}",
+            "S_anywhere": f"{int(s_anywhere.sum())}/{len(ph)}={s_anywhere.mean():.3f}",
+            "note": "旧口述「18.8%」=尾部任意长度 S 后缀行份额;8.8%=单数字后缀口径;"
+                    "两值并存系后缀位数定义差,登记以运行时重算为准",
+        },
+        "inputs_sha256": {"s0_corpus.parquet": sha256(DATA / "s0_corpus.parquet")},
+    }
+
+
 def main() -> int:
     t0 = time.time()
     config.ensure_dirs()
@@ -352,12 +448,15 @@ def main() -> int:
     }
 
     # ---------------- 数据质量 ----------------
+    print("[S24] $1 占位资助相邻年登记(构造 A 正典)...", flush=True)
+    ph_reg = _register_placeholder_usd1()
     dq = {
         "bridge_s21": get(s21r, "bridge", src="s21r"),
         "cordis_errata_11": "output/reports/cordis_source_errata_11.json(11 行字段错位;"
                             "1 入 S3 已剔 FY 轨迹;v3.1 输入勘误补丁时点应用)",
         "fy2026_incomplete": "RCDC 全空 vintage;旗标敏感性专用(sources README #8)",
         "amount_rule": get(s20, "amount_rule", src="s20"),
+        "placeholder_usd1": ph_reg,
     }
 
     # ---------------- G-S24-2 互洽对账 ----------------
@@ -393,6 +492,10 @@ def main() -> int:
         f"NIH S1 份额 2014={s14_share} 2025={s25_share}(F9:16.4%→8.0%)")
     chk("l3_rcdc_margin_self_computed", 0.60 < se_rcdc < 0.75,
         f"M1 RCDC Se 边际={se_rcdc:.4f}(F2 0.33→E6)")
+    chk("placeholder_adjacency_registered",
+        ph_reg["affected_projects"] == 1737 and abs(ph_reg["adjacent_share"] - 0.8849) < 0.001,
+        f"$1 占位相邻年={ph_reg['adjacent_share']}(构造 A,projects={ph_reg['affected_projects']},"
+        f"任意年={ph_reg['any_year_share_aux']})")
     chk("s23_nih_g1_typed", s23["counts"]["NIH|G1"]["typed_pct"] > 98,
         f"NIH G1 typed={s23['counts']['NIH|G1']['typed_pct']}%")
     if abstract_arm is not None:
