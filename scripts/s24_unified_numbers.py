@@ -90,10 +90,9 @@ def _register_placeholder_usd1() -> dict:
       单位  = 项目级(distinct base);
       相邻  = 严格 |ΔFY|=1(任一 $1 年的 ±1 财年存在真实资助行);
       分母  = 全部受影响项目(存在 award==1 行的 base)。
-    敏感性(强制披露):相邻年份额对基础号构造敏感,合理构造下实测 77–91%
-      (D 构造=补充后缀键不归并≈76.5%;v4 分析集限定分母≈90.8–92.9%,属分母
-      口径变体非基础号构造变体);全构造上界 92.9%<94%,原 A 级结论
-      (94%+ 相邻年不可达)不变。
+    敏感性(强制披露):该份额对基础号构造与分母口径敏感——登记变体实测
+      76.5%(D 构造=补充后缀键不归并)–92.9%(v4 分析集限定分母,分母口径变体);
+      正典登记值(构造 A)≈88%;全部变体<94%(94%+ 相邻年不可达,原 A 级结论不变)。
     勘误(2026-08-01):旧口述「18.8% 的 $1 行带补充后缀」口径含混,精确值全部
       运行时重算(见 supplement_share_erratum):尾部单数字 S 后缀(S\\d$)
       185/2,099=8.8%;尾部任意长度 S 后缀(S\\d+$)395/2,099=18.8%;
@@ -135,6 +134,25 @@ def _register_placeholder_usd1() -> dict:
     nih["bd"] = nih.project_key.map(base_d)
     adj_d, any_d, n_d = shares(nih, "bd")
 
+    # v4 分析集限定分母变体(分母口径变体;管线 core_project_num 对齐项目核)
+    core_fn = tp_p0.core_project_num
+    v4 = pd.read_parquet(DATA / "analytical_dataset_v4.parquet",
+                         columns=["system", "project_num"], engine="fastparquet")
+    v4bases = {core_fn(p) for p in v4[v4.system == "nih"].project_num.dropna()}
+    v4bases.discard(None)
+    py_a = nih[nih.award == 1].groupby("b").fy.apply(set)
+    ry_a = nih[nih.award > 1].groupby("b").fy.apply(set)
+    py_v4 = {b: ys for b, ys in py_a.items() if b in v4bases}
+    a_v4 = y_v4 = 0
+    for b, ys in py_v4.items():
+        r = ry_a.get(b)
+        if r is None:
+            continue
+        if any((y - 1) in r or (y + 1) in r for y in ys):
+            a_v4 += 1
+        y_v4 += 1
+    adj_v4, any_v4 = a_v4 / len(py_v4), y_v4 / len(py_v4)
+
     ph = nih[nih.award == 1]
     s_single = ph.project_key.fillna("").str.contains(r"S\d$")
     s_anylen = ph.project_key.fillna("").str.contains(r"S\d+$")
@@ -158,11 +176,15 @@ def _register_placeholder_usd1() -> dict:
         "variants": {
             "D_sup_keys_unmerged": {"adjacent": round(adj_d, 4), "any": round(any_d, 4),
                                     "projects": int(n_d)},
-            "v4_limited_denominator_note": "≈0.908–0.929(分母限定 v4 分析集项目;分母"
-                                           "口径变体,非基础号构造变体)",
+            "v4_limited_denominator": {"adjacent": round(adj_v4, 4), "any": round(any_v4, 4),
+                                       "projects": int(len(py_v4)),
+                                       "note": "分母口径变体(限定 v4 分析集项目核,"
+                                               "core_project_num 对齐),非基础号构造变体"},
         },
-        "sensitivity_disclosure": "相邻年份额对基础号构造敏感,合理构造下实测 77–91%;"
-                                  "全构造上界 92.9%<94%(94%+ 相邻年不可达,原 A 级结论不变)",
+        "sensitivity_disclosure": (
+            f"该份额对基础号构造与分母口径敏感:登记变体实测 {adj_d*100:.1f}%"
+            f"(D 构造=补充后缀键不归并)–{adj_v4*100:.1f}%(v4 分析集限定分母);"
+            "正典登记值(构造 A)≈88%;全部变体<94%(94%+ 相邻年不可达,原 A 级结论不变)"),
         "supplement_share_erratum": {
             "trailing_S_single_digit": f"{int(s_single.sum())}/{len(ph)}={s_single.mean():.3f}",
             "trailing_S_any_length": f"{int(s_anylen.sum())}/{len(ph)}={s_anylen.mean():.3f}",
@@ -493,9 +515,12 @@ def main() -> int:
     chk("l3_rcdc_margin_self_computed", 0.60 < se_rcdc < 0.75,
         f"M1 RCDC Se 边际={se_rcdc:.4f}(F2 0.33→E6)")
     chk("placeholder_adjacency_registered",
-        ph_reg["affected_projects"] == 1737 and abs(ph_reg["adjacent_share"] - 0.8849) < 0.001,
+        ph_reg["affected_projects"] == 1737 and abs(ph_reg["adjacent_share"] - 0.8849) < 0.001
+        and abs(ph_reg["variants"]["D_sup_keys_unmerged"]["adjacent"] - 0.7648) < 0.001
+        and abs(ph_reg["variants"]["v4_limited_denominator"]["adjacent"] - 0.9287) < 0.001,
         f"$1 占位相邻年={ph_reg['adjacent_share']}(构造 A,projects={ph_reg['affected_projects']},"
-        f"任意年={ph_reg['any_year_share_aux']})")
+        f"任意年={ph_reg['any_year_share_aux']};D={ph_reg['variants']['D_sup_keys_unmerged']['adjacent']},"
+        f"v4限定={ph_reg['variants']['v4_limited_denominator']['adjacent']})")
     chk("s23_nih_g1_typed", s23["counts"]["NIH|G1"]["typed_pct"] > 98,
         f"NIH G1 typed={s23['counts']['NIH|G1']['typed_pct']}%")
     if abstract_arm is not None:
