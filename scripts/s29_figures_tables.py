@@ -77,8 +77,15 @@ def save_fig(fig, name, h):
     assert h <= FIG_H_MAX + 1e-6, f"{name} 高超限 {h:.2f}>{FIG_H_MAX:.2f}"
     fig.set_size_inches(FIG_W, h)
     fig.savefig(FIGD / f"{name}.eps", format="eps")
-    fig.savefig(FIGD / f"{name}.tiff", format="tiff", dpi=DPI_TIFF,
+    tp = FIGD / f"{name}.tiff"
+    fig.savefig(tp, format="tiff", dpi=DPI_TIFF,
                 pil_kwargs={"compression": "tiff_lzw"})
+    # 期刊合规(2026-08-01):彩色图须 RGB 8bit/通道——压平 RGBA alpha
+    from PIL import Image
+    im = Image.open(tp)
+    if im.mode != "RGB":
+        im.convert("RGB").save(tp, dpi=im.info.get("dpi", (DPI_TIFF, DPI_TIFF)),
+                               compression="tiff_lzw")
     plt.close(fig)
 
 
@@ -131,7 +138,7 @@ def fig1(d):
                 edgecolor="black", linewidth=0.5, label="CORDIS")
     for b in list(b1) + list(b2):
         ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.02,
-                f"{b.get_height():.2f}", ha="center", fontsize=7)
+                f"{b.get_height():.2f}", ha="center", fontsize=8)
     ax.set_xticks(x, [n for n, _ in nih_ch])
     ax.set_ylim(0, 1.18)
     style_ax(ax, "channel sensitivity (Se)")
@@ -159,7 +166,7 @@ def fig1(d):
     ax.set_ylim(5e-4, 2)
     for r, (nm, v) in zip(b, post):
         ax.text(r.get_x() + r.get_width() / 2, v * 1.25, f"{v:.3f}" if v >= 0.01 else f"{v:.4f}",
-                ha="center", fontsize=7)
+                ha="center", fontsize=8)
     ax.set_xticks(x, [n for n, _ in post], rotation=18, ha="right")
     style_ax(ax, "posterior involvement (log)")
     ax.text(0.98, 0.97, "(b)", transform=ax.transAxes, fontsize=9,
@@ -180,7 +187,7 @@ def fig2(d):
     for i, (lab, v, ci, c, m) in enumerate(pts):
         ax.errorbar(i, v, yerr=[[v - ci[0]], [ci[1] - v]], fmt=m, color=c,
                     ecolor=c, elinewidth=0.8, capsize=3, markersize=5)
-        ax.text(i, ci[1] + 0.0022, f"{v:.4f}", ha="center", fontsize=7)
+        ax.text(i, ci[1] + 0.0022, f"{v:.4f}", ha="center", fontsize=8)
     ax.set_xticks(range(4), [p[0] for p in pts])
     ax.set_ylim(0, 0.085)
     style_ax(ax, "latent involvement share (pi, M1)")
@@ -196,10 +203,10 @@ def fig2(d):
                 linewidth=0.9, label=lab)
     r25 = next(r for r in nih if r["fy"] == 2025)
     ax.text(2025, r25["s1_share"] * 100 + 0.5, f"{r25['s1_share']*100:.1f}% (2025)",
-            fontsize=7, ha="right")
+            fontsize=8, ha="right")
     ax.text(2014, nih[0]["s1_share"] * 100 + 0.6, f"{nih[0]['s1_share']*100:.1f}%",
-            fontsize=7, ha="left")
-    ax.text(2026, nih[-1]["s1_share"] * 100 - 1.3, "2026\nincomplete", fontsize=6,
+            fontsize=8, ha="left")
+    ax.text(2026, nih[-1]["s1_share"] * 100 - 1.3, "2026\nincomplete", fontsize=8,
             ha="center", va="top", color=C_MUT)
     style_ax(ax, "share of S3 (%)", "fiscal year")
     ax.legend(frameon=False, loc="upper right", handlelength=1.6)
@@ -226,7 +233,7 @@ def fig3(d):
         ax.plot([i - 0.12, i + 0.12], [lo, lo], color=cs[i], linewidth=0.8, zorder=1)
         ax.plot([i - 0.12, i + 0.12], [hi, hi], color=cs[i], linewidth=0.8, zorder=1)
         ax.plot(i, e["value"], "o", color=cs[i], markersize=4, zorder=2)
-    ax.set_xticks(xs, [n.replace("_", "\n") for n in cells], fontsize=6.5)
+    ax.set_xticks(xs, [n.replace("_", "\n") for n in cells], fontsize=8)
     style_ax(ax, "SW2 (equal), cross-system")
     panel_tag(ax, "a")
     ax = axes[1]
@@ -236,7 +243,7 @@ def fig3(d):
             markersize=3.5, linewidth=0.9)
     ax.text(0.03, 0.08, f"slope = {fy['slope_per_year']:.2e}/yr; "
             f"circular-block perm p = {fy['circblock']['p_censored']:.4f}",
-            transform=ax.transAxes, fontsize=7.5)
+            transform=ax.transAxes, fontsize=8)
     style_ax(ax, "SW2 by FY (NIH vs CORDIS pool)", "fiscal year")
     ax.text(0.06, 0.97, "(b)", transform=ax.transAxes, fontsize=9,
             fontweight="bold", va="top", ha="left")
@@ -257,7 +264,7 @@ def fig3(d):
                 linestyle="--")
         ax.plot([i - 0.28, i + 0.28], [vc, vc], color=C_COR, linewidth=1.4,
                 linestyle=":")
-        ax.text(i + 0.33, max(vn, vc) + 0.00005, f"nest {lab}", fontsize=6.5)
+        ax.text(i + 0.33, max(vn, vc) + 0.00005, f"nest {lab}", fontsize=8)
     ax.set_xticks(x, ["S1", "S2", "S3"])
     style_ax(ax, "SW2: era drift (bars) and nesting (lines)")
     ax.legend(frameon=False, loc="upper center", handlelength=1.4, borderaxespad=0.1)
@@ -281,8 +288,8 @@ def fig4(d):
         ax.plot(x_["A_equal"], yi, "o", color="black", markersize=4, zorder=2)
         ax.plot(x_["B1_equal"], yi, "s", color=C_ACC, markersize=4, zorder=2)
         ax.text(max(x_["A_equal"], x_["B1_equal"]) * 1.012, yi,
-                f"{x_['dB1_equal_pct']:+.1f}%", fontsize=6.5, va="center")
-    ax.set_yticks(y, names, fontsize=6.5)
+                f"{x_['dB1_equal_pct']:+.1f}%", fontsize=8, va="center")
+    ax.set_yticks(y, names, fontsize=8)
     style_ax(ax, "SW2 equal: ArmA (circle) vs B1 genre-excluded (square)")
     ax.set_xlim(left=0.0015)
     panel_tag(ax, "a")
@@ -304,18 +311,19 @@ def fig4(d):
            color=[C_NIH, C_MUT, C_COR] * 2, edgecolor="black", linewidth=0.5,
            hatch=["//", "..", "\\\\"] * 2)
     for xi, (cn, arm, v) in zip(x2, b_main):
-        ax.text(xi, 0.25, arm, ha="center", fontsize=6.5)
-        ax.text(xi, v - 0.35, f"{v:.1f}%", ha="center", va="top", fontsize=6.5)
-    ax.text(5, 1.4, "S2_all", ha="center", fontsize=7)
-    ax.text(8, 1.4, "S3_all", ha="center", fontsize=7)
+        ax.text(xi, 0.25, arm, ha="center", fontsize=8)
+        ax.text(xi, v - 0.35, f"{v:.1f}%", ha="center", va="top", fontsize=8)
+    ax.text(5, 1.4, "S2_all", ha="center", fontsize=8)
+    ax.text(8, 1.4, "S3_all", ha="center", fontsize=8)
     for xi, g in zip(x, gns):
-        ax.text(xi, g + 0.15, f"{g:.1f}%", ha="center", fontsize=7)
+        ax.text(xi, g + 0.15, f"{g:.1f}%", ha="center", fontsize=8)
     ax.set_xticks(list(x) + list(x2), ["S1", "S2", "S3", "B1", "B2", "B3",
-                                       "B1", "B2", "B3"], fontsize=6.5)
+                                       "B1", "B2", "B3"], fontsize=8)
     ax.axhline(0, color="black", linewidth=0.6)
     style_ax(ax, "genre share (left) and arm deltas (right)")
     panel_tag(ax, "b")
-    save_fig(fig, "Fig4", 3.1)
+    # 期刊合规(2026-08-01 图序):定位图=Fig4(§4.4 先引),体裁图=Fig5(§4.5 后引)
+    save_fig(fig, "Fig5", 3.1)
 
 
 def fig5(d):
@@ -340,13 +348,13 @@ def fig5(d):
             hatch=[H_NIH if v > 0 else H_COR for v in vals])
     for yi, v in zip(yv, vals):
         ax.text(v + (0.0012 if v > 0 else -0.0012), yi, f"{v:+.3f}",
-                va="center", ha="left" if v > 0 else "right", fontsize=6)
-    ax.set_yticks(yv, labs, fontsize=6)
+                va="center", ha="left" if v > 0 else "right", fontsize=8)
+    ax.set_yticks(yv, labs, fontsize=8)
     ax.axvline(0, color="black", linewidth=0.6)
-    style_ax(ax, "signed OT cost share (NIH-over vs CORDIS-over)")
+    style_ax(ax, "signed optimal-transport cost share (NIH-over vs CORDIS-over)")
     ax.set_xlim(min(vals) * 1.35, max(vals) * 1.45)
     fig.subplots_adjust(left=0.44, right=0.97, top=0.98, bottom=0.10)
-    save_fig(fig, "Fig5", 4.6)
+    save_fig(fig, "Fig4", 4.6)
 
 
 def fig6(d):
@@ -367,8 +375,8 @@ def fig6(d):
         ax.plot([o, n_], [yi, yi], color=C_MUT, linewidth=0.7, zorder=1)
         ax.plot(o, yi, "o", color="black", markersize=4.5, zorder=2)
         ax.plot(n_, yi, "s", color=C_ACC if n_ >= o else C_COR, markersize=4.5, zorder=2)
-        ax.text(max(o, n_) * 1.08, yi, f"x{r:.2f}", fontsize=6.5, va="center")
-    ax.set_yticks(yv, [r[0] for r in rows], fontsize=7)
+        ax.text(max(o, n_) * 1.08, yi, f"x{r:.2f}", fontsize=8, va="center")
+    ax.set_yticks(yv, [r[0] for r in rows], fontsize=8)
     ax.set_xscale("log")
     style_ax(ax, xlab="post-weighted records (log scale)")
     ax.plot([], [], "o", color="black", markersize=4.5, label="era old (2014-2020)")
@@ -586,17 +594,17 @@ CAPTIONS = [
      "circular-block permutation p (R=400). (c) Within-system era drift (bars, hatched = NIH, "
      "cross-hatched = CORDIS) and nesting distances S1-S2 and S2-S3 (dashed = NIH, "
      "dotted = CORDIS)"),
-    ("Fig. 4", "Genre dual-arm decomposition. (a) Dumbbell of equal-weight SW2 for nine "
-     "contrasts: circles = ArmA (all records), squares = Arm B1 (22-flag genre union "
-     "excluded); printed values = signed percentage change. (b) Left bars: genre net "
-     "share of the top OT clusters by set (S1/S2/S3); right bars: signed percentage "
-     "change of S2_all and S3_all under arms B1 (union), B2 (admin_core only), and B3 "
-     "(original 2026-07-29 flags)"),
-    ("Fig. 5", "Localization of cross-system semantic divergence (S3_all, k=200, equal): "
-     "top 10 NIH-overweight themes (positive signed OT cost share) and top 10 "
+    ("Fig. 4", "Localization of cross-system semantic divergence (S3_all, k=200, equal): "
+     "top 10 NIH-overweight themes (positive signed optimal-transport (OT) cost share) and top 10 "
      "CORDIS-overweight themes (negative share). Bar labels = first witness titles of "
      "each centroid cluster (manual theme naming worksheet pending); printed values = "
      "signed cost shares"),
+    ("Fig. 5", "Genre dual-arm decomposition. (a) Dumbbell of equal-weight SW2 for nine "
+     "contrasts: circles = ArmA (all records), squares = Arm B1 (22-flag genre union "
+     "excluded); printed values = signed percentage change. (b) Left bars: genre net "
+     "share of the top optimal-transport (OT) clusters by set (S1/S2/S3); right bars: signed percentage "
+     "change of S2_all and S3_all under arms B1 (union), B2 (admin_core only), and B3 "
+     "(original 2026-07-29 flags)"),
     ("Fig. 6", "Stem cell type lifecycle (NIH, post-weighted records, log scale): major "
      "type families in the old era (circles) vs the new era (squares); green squares = "
      "increase, red squares = decrease; printed values = new/old ratio. Post weights = "
