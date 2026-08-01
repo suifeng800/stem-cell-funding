@@ -188,10 +188,14 @@ def fig2(d):
            ("CORDIS old", traj["CORDIS"]["pi_M1"][0], traj["CORDIS"]["pi_ci95"][0], C_COR, "o"),
            ("CORDIS new", traj["CORDIS"]["pi_M1"][1], traj["CORDIS"]["pi_ci95"][1], C_COR, "s")]
     for i, (lab, v, ci, c, m) in enumerate(pts):
-        ax.errorbar(i, v, yerr=[[v - ci[0]], [ci[1] - v]], fmt=m, color=c,
-                    ecolor=c, elinewidth=0.8, capsize=3, markersize=5)
+        # 误差线压于点标记之上(2026-08-01 评估:NIH CI 物理上小于标记,
+        # 无法以纵轴缩放解决→加粗误差束+盖帽置顶,NIH 窄 CI 入图注披露)
+        ax.plot(i, v, m, color=c, markersize=4.5, zorder=2)
+        ax.errorbar(i, v, yerr=[[v - ci[0]], [ci[1] - v]], fmt="none", ecolor=c,
+                    elinewidth=1.4, capsize=4, zorder=3)
         ax.text(i, ci[1] + 0.0022, f"{v:.4f}", ha="center", fontsize=8)
-    ax.set_xticks(range(4), [p[0] for p in pts])
+    ax.set_xticks(range(4), [p[0].replace(" ", "\n") for p in pts])  # 两行标签防相邻碰撞
+    ax.set_xlim(-0.6, 3.6)  # 左界放宽:0.0622 值签收入轴内(原自动界致其出轴)
     ax.set_ylim(0, 0.085)
     style_ax(ax, "latent involvement share (pi, M1)")
     panel_tag(ax, "A")
@@ -204,15 +208,13 @@ def fig2(d):
                             ("subproject_share", "subproject-generic", C_ACC, "^")):
         ax.plot(fy, [r[key] * 100 for r in nih], marker=mk, color=c, markersize=3,
                 linewidth=0.9, label=lab)
-    r25 = next(r for r in nih if r["fy"] == 2025)
-    ax.text(2025, r25["s1_share"] * 100 + 0.5, f"{r25['s1_share']*100:.1f}% (2025)",
-            fontsize=8, ha="right")
-    ax.text(2014, nih[0]["s1_share"] * 100 + 0.6, f"{nih[0]['s1_share']*100:.1f}%",
-            fontsize=8, ha="left")
-    ax.text(2026, nih[-1]["s1_share"] * 100 - 1.3, "2026\nincomplete", fontsize=8,
-            ha="center", va="top", color=C_MUT)
+    # 2026 在序列中(fy≤2026 已含);端点/不完整年注记移出图→入图注(2026-08-01 用户裁定)
     style_ax(ax, "share of S3 (%)", "fiscal year")
-    ax.legend(frameon=False, loc="upper right", handlelength=1.6)
+    ax.set_ylim(0, 18)
+    ax.set_yticks(range(0, 19, 3))
+    # 图示贴轴内最顶右上(0-18 刻度下线条 ≤13,上方为空区;外置顶裁两轮,改为内贴顶)
+    ax.legend(frameon=False, loc="upper right", bbox_to_anchor=(1.0, 0.99),
+              handlelength=1.6)
     panel_tag(ax, "B")
     save_fig(fig, "Fig2", 2.7)
 
@@ -220,8 +222,9 @@ def fig2(d):
 def fig3(d):
     """SW2 主比较: (a) 9 格跨体系+CI; (b) FY 轨迹; (c) 漂移与嵌套。"""
     C = d["s21m"]["comparisons"]
-    cells = ["S1_all", "S1_era_old", "S1_era_new", "S2_era_old", "S2_era_new",
-             "S2_all", "S3_era_old", "S3_era_new", "S3_all"]
+    # 2026-08-01 用户裁定:各集横轴统一 all/old/new 序(仅呈现序调整,值不变)
+    cells = ["S1_all", "S1_era_old", "S1_era_new", "S2_all", "S2_era_old", "S2_era_new",
+             "S3_all", "S3_era_old", "S3_era_new"]
     fig, axes = plt.subplots(3, 1, gridspec_kw={"left": 0.10, "right": 0.97,
                                                 "top": 0.94, "bottom": 0.10, "hspace": 0.62})
     ax = axes[0]
@@ -237,11 +240,6 @@ def fig3(d):
         ax.plot(i, e["value"], "o", color=cs[i], markersize=4, zorder=2)
     ax.set_xticks(xs, [n.replace("_", "\n") for n in cells], fontsize=8)
     style_ax(ax, "SW2 (equal), cross-system")
-    # 三组颜色图示(>2 组强制):轴外右上,避 CI 段
-    for j, (lab, cj) in enumerate([("S1", C_NIH), ("S2", C_ACC), ("S3", C_COR)]):
-        ax.plot([], [], "o", color=cj, label=lab)
-    ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 1.01),
-              ncol=3, fontsize=8, handlelength=1.0, columnspacing=1.0)
     panel_tag(ax, "A")
     ax = axes[1]
     fy = C["fy_traj"]
@@ -265,12 +263,14 @@ def fig3(d):
            edgecolor="black", linewidth=0.5, label="era drift NIH")
     ax.bar(x + 0.19, drift[1][1], 0.36, color=C_COR,
            edgecolor="black", linewidth=0.5, label="era drift CORDIS")
-    for i, (lab, vn, vc) in enumerate(nest):
-        ax.plot([i - 0.28, i + 0.28], [vn, vn], color=C_NIH, linewidth=1.4,
+    # 嵌套距离线置于组间空档(2026-08-01 核准:嵌套距属集间量,置于 S1↔S2、S2↔S3
+    # 组间 x=0.5/1.5 语义最贴;跨度收窄 ±0.12 全留空档;图内不置签,说明入图注)
+    for xi, (lab, vn, vc) in zip((0.5, 1.5), nest):
+        ax.plot([xi - 0.12, xi + 0.12], [vn, vn], color=C_NIH, linewidth=1.4,
                 linestyle="--")
-        ax.plot([i - 0.28, i + 0.28], [vc, vc], color=C_COR, linewidth=1.4,
+        ax.plot([xi - 0.12, xi + 0.12], [vc, vc], color=C_COR, linewidth=1.4,
                 linestyle=":")
-        ax.text(i + 0.33, max(vn, vc) + 0.00005, f"nest {lab}", fontsize=8)
+    ax.set_xlim(-0.6, 2.6)
     ax.set_xticks(x, ["S1", "S2", "S3"])
     style_ax(ax, "SW2: era drift (bars) and nesting (lines)")
     ax.legend(frameon=False, loc="upper right", handlelength=1.4, borderaxespad=0.1)
@@ -296,7 +296,7 @@ def fig4(d):
                 f"{x_['dB1_equal_pct']:+.1f}%", fontsize=8, va="center")
     ax.set_yticks(y, names, fontsize=8)
     style_ax(ax, "SW2 (equal)")
-    ax.set_xlim(left=0.0015)
+    ax.set_xlim(left=0.0017)  # 2026-08-01 用户裁定:左界 0.0017(0.0015 留空过大;最小值 0.001758 不裁)
     # 两组图示(轴外右上,轴内与 S1 行数据碰撞,上移避覆盖)
     ax.plot([], [], "o", color="black", markersize=4, label="ArmA (all records)")
     ax.plot([], [], "s", color=C_ACC, markersize=4, label="Arm B1 (genre excluded)")
@@ -331,13 +331,15 @@ def fig4(d):
                                        "B1", "B2", "B3"], fontsize=8)
     ax.axhline(0, color="black", linewidth=0.6)
     style_ax(ax, "genre share (left) and arm deltas (right)")
-    # 四组图示(>2 组强制):轴内右上(正 y 区无数据);Patch 代理确保取色确定
+    # 四组图示(>2 组强制):轴外右上(整体上移;2×2 排布);Patch 代理确保取色确定
     from matplotlib.patches import Patch
     handles = [Patch(facecolor=C_ACC, edgecolor="black", label="genre net share (%)"),
                Patch(facecolor=C_NIH, edgecolor="black", label="B1 (union)"),
                Patch(facecolor=C_MUT, edgecolor="black", label="B2 (admin_core)"),
                Patch(facecolor=C_COR, edgecolor="black", label="B3 (original flags)")]
-    ax.legend(handles=handles, frameon=False, loc="upper right", handlelength=1.2)
+    ax.legend(handles=handles, frameon=False, loc="lower right",
+              bbox_to_anchor=(1.0, 1.04), ncol=2, handlelength=1.2,
+              columnspacing=1.0)
     panel_tag(ax, "B")
     # 期刊合规(2026-08-01 图序):定位图=Fig4(§4.4 先引),体裁图=Fig5(§4.5 后引)
     save_fig(fig, "Fig5", 3.1)
@@ -600,23 +602,24 @@ CAPTIONS = [
     ("Fig. 1", "Iceberg structure of stem cell funding records. (a) Channel sensitivity "
      "(Se) of the L3 latent-class model by system: title, RePORTER terms (NIH) / euroSciVoc "
      "and topics (CORDIS), RCDC classification (NIH), and abstract/objective channels; "
-     "bars with left hatch = NIH, right hatch = CORDIS; values printed above bars. "
+     "bars: blue = NIH, orange = CORDIS; values printed above bars. "
      "(b) Posterior latent-involvement share by screening group and G2 channel cell "
      "(log scale): G1 = title self-declared; G2 = official-channel capture (double, "
      "terms-only, classifier-only); G3 = weak anchors; OUT = background"),
     ("Fig. 2", "Latent involvement prevalence and visibility dynamics. (a) Era-stratified "
      "L3 M1 prevalence with 95% bootstrap CIs for NIH and CORDIS (old = 2014-2020/H2020, "
-     "new = 2021-2026/Horizon Europe). (b) NIH fiscal-year trajectories of the S1 "
-     "(title-self-declared) share of S3, the genre-flag union share, and the "
-     "subproject-generic share; endpoints printed for 2014 and 2025"),
+     "new = 2021-2026/Horizon Europe); NIH CIs are narrower than the point markers. "
+     "(b) NIH fiscal-year trajectories of the S1 (title-self-declared) share of S3, "
+     "the genre-flag union share, and the subproject-generic share; FY2026 is shown "
+     "and flagged as an incomplete year (RCDC not yet coded by the source)"),
     ("Fig. 3", "Semantic comparison (sliced W2, equal weights). (a) Cross-system SW2 for "
      "nine nested-set contrasts (points) with cluster-bootstrap 95% CIs (vertical segments); "
      "for S1_era_new the CI segment lies above the point estimate, a bootstrap finite-sample "
      "shift in the small CORDIS cell disclosed in Methods (point estimates are canonical). "
      "(b) Fiscal-year SW2 trajectory of NIH yearly sets vs the CORDIS pooled set with "
-     "circular-block permutation p (R=400). (c) Within-system era drift (bars, hatched = NIH, "
-     "cross-hatched = CORDIS) and nesting distances S1-S2 and S2-S3 (dashed = NIH, "
-     "dotted = CORDIS)"),
+     "circular-block permutation p (R=400). (c) Within-system era drift (bars: blue = NIH, "
+     "orange = CORDIS) and nesting distances S1-S2 and S2-S3 (dashed = NIH, "
+     "dotted = CORDIS; segments drawn in the gaps between set groups)"),
     ("Fig. 4", "Localization of cross-system semantic divergence (S3_all, k=200, equal): "
      "top 10 NIH-overweight themes (positive signed optimal-transport (OT) cost share) and top 10 "
      "CORDIS-overweight themes (negative share). Bar labels = first witness titles of "
@@ -713,7 +716,7 @@ def main() -> int:
            "purpose": "P1 图表生产(#10;目标刊 官方规格 fund/目标刊.txt)",
            "spec": {"figures": "EPS 矢量+TrueType 嵌入/174mm 宽/Arial/图内无标题/色盲图案化",
                     "tables": "python-docx 真 w:tbl/caption 上置/Times 10pt",
-                    "palette": "Okabe-Ito(色盲安全)+hatch 双编码"},
+                    "palette": "Okabe-Ito(色盲安全)纯色"},
            "deliverables": {"figures": [f"Fig{i}.eps/Fig{i}.tiff" for i in range(1, 7)],
                             "captions": "output/figures/captions.md",
                             "tables": ["P1_tables.docx"] + [f"Tab{i}.csv" for i in range(1, 8)]},
