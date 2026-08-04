@@ -1,10 +1,10 @@
 # stem_cell — Reproducibility Pipeline (NIH vs CORDIS, 2014–2026)
 
-Analysis pipeline for the stem cell funding comparison paper (P1, submitted to
-*目标刊*): screening of stem cell funding records (v3.0 three-group
-structure), L3 latent-class machine validity, era-stratified prevalence, and
-cross-system semantic comparison (sliced Wasserstein SW2) with genre dual-arm
-decomposition and robustness package.
+Analysis pipeline for the stem cell funding comparison paper (P1): screening
+of stem cell funding records (v3.0 three-group structure), L3 latent-class
+machine validity, era-stratified prevalence, and cross-system semantic
+comparison (sliced Wasserstein SW2) with genre dual-arm decomposition and
+robustness package.
 
 All numbers in the paper are computed at runtime from the registered JSON
 reports under `output/reports/` — nothing is hard-coded.
@@ -32,10 +32,11 @@ number table digit-for-digit), G-S29-2 (journal artwork spec), G-S29-3
 
 ### Path 2 — Full chain (requires the companion data record)
 
-Requires the Zenodo data record **DOI-2 (TBD, ~25 GB)** containing the frozen
+Requires the Zenodo data record **DOI-2 (TBD, ~27 GB)** containing the frozen
 inputs: title_pipeline intermediate products, embedding tensors (6 × 1.14 GB +
-6 extension tensors), the `sources/` canonical data library subset, and key
-`stem_cell/data` intermediates.
+6 extension tensors), the `sources/` canonical data library subset, key
+`stem_cell/data` intermediates, and the formal v2 full-corpus CSV
+(`formal/data/nih_all_2017-2026_v2.csv`, 2.05 GB, s26 gate baseline).
 
 Layout: unpack DOI-2 so that `title_pipeline/`, `formal/`, `cordis_data/` sit
 as **sibling directories of this clone**, and point the sources root at the
@@ -98,7 +99,7 @@ Not tracked (regenerable): `data/`, `cache/`, `output/figures/`,
 ## Data availability
 
 - Code (this repository): archived at Zenodo, **DOI-1 (TBD)**.
-- Frozen inputs (~25 GB): companion Zenodo record, **DOI-2 (TBD)**.
+- Frozen inputs (~27 GB): companion Zenodo record, **DOI-2 (TBD)**.
 - Source data are public: NIH RePORTER/ExPORTER (U.S. federal public domain,
   17 U.S.C. §105; pulled 2026-07-18/2026-07-20) and CORDIS official dumps
   (© European Union, CC BY 4.0; dump vintage 2026-06-12). Per-file SHA256 and

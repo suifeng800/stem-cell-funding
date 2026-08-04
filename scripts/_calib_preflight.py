@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = r'D:\education\sources'
+SRC = os.environ.get('STEM_CELL_SOURCES', r'D:\education\sources')  # sources 正本库根(归档复现:设环境变量指向 DOI-2 解包目录)
 GS = os.path.join(BASE, 'output', 'gate_samples')
 RPT = os.path.join(BASE, 'output', 'reports')
 SC_PHRASE = re.compile(r'\bstem[ -]?cell|pluripotent', re.I)
