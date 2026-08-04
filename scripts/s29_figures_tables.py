@@ -120,15 +120,36 @@ def gather() -> dict:
 
 # ================================================================= 图
 def fig1(d):
-    """冰山: (a) 通道 Se/Sp 双体系; (b) 组/格后验。"""
+    """潜涉率 + 通道 Se(2026-08-04 用户裁定重排:原 Fig2A 提为 Fig1A,
+    原 Fig1A 降为 Fig1B;面板内部参数逐字保留,仅画布级排版适配新组合)。"""
     ch = d["u"]["lca"]["global_M1"]["channels"]
     m1c = load("lca_report.json")["structures"]["M1_main"]["CORDIS"]["tests"]
     cor_se = {"title": m1c["t0"]["se"], "escv": m1c["q(1,2)"]["z1"][2] + m1c["q(1,2)"]["z1"][3],
               "topic": m1c["q(1,2)"]["z1"][1] + m1c["q(1,2)"]["z1"][3],
               "objective": m1c["t3"]["se"]}
-    fig, axes = plt.subplots(1, 2, gridspec_kw={"wspace": 0.32, "left": 0.09,
-                                                "right": 0.98, "top": 0.90, "bottom": 0.22})
+    fig, axes = plt.subplots(1, 2, gridspec_kw={"wspace": 0.30, "left": 0.09,
+                                                "right": 0.98, "top": 0.90, "bottom": 0.18})
+    # (a) 时代分层潜涉率(原 Fig2A,代码逐字)
+    traj = d["u"]["lca"]["era_M1"]["pi_trajectory"]
     ax = axes[0]
+    pts = [("NIH old", traj["NIH"]["pi_M1"][0], traj["NIH"]["pi_ci95"][0], C_NIH, "o"),
+           ("NIH new", traj["NIH"]["pi_M1"][1], traj["NIH"]["pi_ci95"][1], C_NIH, "s"),
+           ("CORDIS old", traj["CORDIS"]["pi_M1"][0], traj["CORDIS"]["pi_ci95"][0], C_COR, "o"),
+           ("CORDIS new", traj["CORDIS"]["pi_M1"][1], traj["CORDIS"]["pi_ci95"][1], C_COR, "s")]
+    for i, (lab, v, ci, c, m) in enumerate(pts):
+        # 误差线压于点标记之上(2026-08-01 评估:NIH CI 物理上小于标记,
+        # 无法以纵轴缩放解决→加粗误差束+盖帽置顶,NIH 窄 CI 入图注披露)
+        ax.plot(i, v, m, color=c, markersize=4.5, zorder=2)
+        ax.errorbar(i, v, yerr=[[v - ci[0]], [ci[1] - v]], fmt="none", ecolor=c,
+                    elinewidth=1.4, capsize=4, zorder=3)
+        ax.text(i, ci[1] + 0.0022, f"{v:.4f}", ha="center", fontsize=8)
+    ax.set_xticks(range(4), [p[0].replace(" ", "\n") for p in pts])  # 两行标签防相邻碰撞
+    ax.set_xlim(-0.6, 3.6)  # 左界放宽:0.0622 值签收入轴内(原自动界致其出轴)
+    ax.set_ylim(0, 0.085)
+    style_ax(ax, "latent involvement share (pi, M1)")
+    panel_tag(ax, "A")
+    # (b) 通道 Se(原 Fig1A,代码逐字)
+    ax = axes[1]
     nih_ch = [("title", ch["title"]["se"]), ("terms", ch["terms"]["se"]),
               ("RCDC", ch["rcdc"]["se"]), ("abstract", ch["abstract"]["se"])]
     cor_ch = [("title", cor_se["title"]), ("euroSciVoc", cor_se["escv"]),
@@ -147,9 +168,17 @@ def fig1(d):
     # 图示轴外右上(轴内与 0.96 值签碰撞,上移避覆盖;与面板标签同行不冲突)
     ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 1.01),
               ncol=2, handlelength=1.2, columnspacing=1.0)
-    panel_tag(ax, "A")
-    # (b) 组/格后验
-    ax = axes[1]
+    panel_tag(ax, "B")
+    save_fig(fig, "Fig1", 2.7)
+
+
+def fig2(d):
+    """组/格后验 + S1 份额轨迹(2026-08-04 用户裁定重排:原 Fig1B 提为 Fig2A,
+    原 Fig2B 保持 Fig2B 不变;面板内部参数逐字保留,仅画布级排版适配新组合)。"""
+    fig, axes = plt.subplots(1, 2, gridspec_kw={"wspace": 0.32, "left": 0.09,
+                                                "right": 0.98, "top": 0.90, "bottom": 0.22})
+    # (a) 组/格后验(原 Fig1B,代码逐字)
+    ax = axes[0]
     post = [("G1", 0.9621), ("G2 double", 0.744), ("G2 terms", 0.403),
             ("G2 cls", 0.125), ("G3", 0.0016), ("OUT", 0.0007)]
     # 精确值:by_group/lca cells 运行时读
@@ -173,32 +202,8 @@ def fig1(d):
                 ha="center", fontsize=8)
     ax.set_xticks(x, [n for n, _ in post], rotation=18, ha="right")
     style_ax(ax, "posterior involvement (log)")
-    panel_tag(ax, "B")
-    save_fig(fig, "Fig1", 2.6)
-
-
-def fig2(d):
-    """潜涉率轨迹 + S1 份额轨迹。"""
-    fig, axes = plt.subplots(1, 2, gridspec_kw={"wspace": 0.30, "left": 0.09,
-                                                "right": 0.98, "top": 0.90, "bottom": 0.18})
-    traj = d["u"]["lca"]["era_M1"]["pi_trajectory"]
-    ax = axes[0]
-    pts = [("NIH old", traj["NIH"]["pi_M1"][0], traj["NIH"]["pi_ci95"][0], C_NIH, "o"),
-           ("NIH new", traj["NIH"]["pi_M1"][1], traj["NIH"]["pi_ci95"][1], C_NIH, "s"),
-           ("CORDIS old", traj["CORDIS"]["pi_M1"][0], traj["CORDIS"]["pi_ci95"][0], C_COR, "o"),
-           ("CORDIS new", traj["CORDIS"]["pi_M1"][1], traj["CORDIS"]["pi_ci95"][1], C_COR, "s")]
-    for i, (lab, v, ci, c, m) in enumerate(pts):
-        # 误差线压于点标记之上(2026-08-01 评估:NIH CI 物理上小于标记,
-        # 无法以纵轴缩放解决→加粗误差束+盖帽置顶,NIH 窄 CI 入图注披露)
-        ax.plot(i, v, m, color=c, markersize=4.5, zorder=2)
-        ax.errorbar(i, v, yerr=[[v - ci[0]], [ci[1] - v]], fmt="none", ecolor=c,
-                    elinewidth=1.4, capsize=4, zorder=3)
-        ax.text(i, ci[1] + 0.0022, f"{v:.4f}", ha="center", fontsize=8)
-    ax.set_xticks(range(4), [p[0].replace(" ", "\n") for p in pts])  # 两行标签防相邻碰撞
-    ax.set_xlim(-0.6, 3.6)  # 左界放宽:0.0622 值签收入轴内(原自动界致其出轴)
-    ax.set_ylim(0, 0.085)
-    style_ax(ax, "latent involvement share (pi, M1)")
     panel_tag(ax, "A")
+    # (b) NIH FY 轨迹(原 Fig2B,代码逐字)
     ax = axes[1]
     share = d["s27"]["s1_share_trajectory"]
     nih = sorted([r for r in share if r["system"] == "NIH"], key=lambda r: r["fy"])
@@ -213,7 +218,9 @@ def fig2(d):
     ax.set_ylim(0, 18)
     ax.set_yticks(range(0, 19, 3))
     # 图示贴轴内最顶右上(0-18 刻度下线条 ≤13,上方为空区;外置顶裁两轮,改为内贴顶)
-    ax.legend(frameon=False, loc="upper right", bbox_to_anchor=(1.0, 0.99),
+    # 2026-08-04 用户裁定:锚点上移 0.99→1.05(图示下缘与 2018 年线峰 ~13 过近;
+    # 顶 1.05 轴幅=0.934 图幅<1.0 不裁,与左上 B 标签横向无涉)
+    ax.legend(frameon=False, loc="upper right", bbox_to_anchor=(1.0, 1.05),
               handlelength=1.6)
     panel_tag(ax, "B")
     save_fig(fig, "Fig2", 2.7)
@@ -588,7 +595,7 @@ def make_tables(d) -> list[dict]:
                       f"{x_['dB3_equal_pct']:+.2f}%"])
     t4 = {"no": 4, "caption": "Genre dual-arm decomposition (equal weight)",
           "header": ["Contrast", "ArmA (all)", "B1 (22-flag union excluded)",
-                     "dB1", "dB2 (admin_core only)", "dB3 (2026-07-29 flags)"],
+                     "dB1", "dB2 (admin_core only)", "dB3 (all medicine flags)"],
           "rows": rows4,
           "foot": "18/18 cells negative for S2/S3 across three weights (pre-registered H2); "
                   "B3 < B1 confirms stem-calibrated flags capture +40.4% genre mass."}
@@ -645,16 +652,17 @@ def make_tables(d) -> list[dict]:
 
 # ================================================================= captions
 CAPTIONS = [
-    ("Fig. 1", "Iceberg structure of stem cell funding records. (a) Channel sensitivity "
-     "(Se) of the L3 latent-class model by system: title, RePORTER terms (NIH) / euroSciVoc "
-     "and topics (CORDIS), RCDC classification (NIH), and abstract/objective channels; "
-     "bars: blue = NIH, orange = CORDIS; values printed above bars. "
-     "(b) Posterior latent-involvement share by screening group and G2 channel cell "
+    ("Fig. 1", "Latent involvement prevalence and L3 channel sensitivity. "
+     "(a) Era-stratified L3 M1 prevalence with 95% bootstrap CIs for NIH and CORDIS "
+     "(old = 2014-2020/H2020, new = 2021-2026/Horizon Europe); NIH CIs are narrower "
+     "than the point markers. (b) Channel sensitivity (Se) of the L3 latent-class "
+     "model by system: title, RePORTER terms (NIH) / euroSciVoc and topics (CORDIS), "
+     "RCDC classification (NIH), and abstract/objective channels; bars: blue = NIH, "
+     "orange = CORDIS; values printed above bars"),
+    ("Fig. 2", "Posterior latent-involvement structure and NIH visibility dynamics. "
+     "(a) Posterior latent-involvement share by screening group and G2 channel cell "
      "(log scale): G1 = title self-declared; G2 = official-channel capture (double, "
-     "terms-only, classifier-only); G3 = weak anchors; OUT = background"),
-    ("Fig. 2", "Latent involvement prevalence and visibility dynamics. (a) Era-stratified "
-     "L3 M1 prevalence with 95% bootstrap CIs for NIH and CORDIS (old = 2014-2020/H2020, "
-     "new = 2021-2026/Horizon Europe); NIH CIs are narrower than the point markers. "
+     "terms-only, classifier-only); G3 = weak anchors; OUT = background. "
      "(b) NIH fiscal-year trajectories of the S1 (title-self-declared) share of S3, "
      "the genre-flag union share, and the subproject-generic share; FY2026 is shown "
      "and flagged as an incomplete year (RCDC not yet coded by the source)"),
@@ -676,7 +684,7 @@ CAPTIONS = [
      "excluded); printed values = signed percentage change. (b) Left bars: genre net "
      "share of the top optimal-transport (OT) clusters by set (S1/S2/S3); right bars: signed percentage "
      "change of S2_all and S3_all under arms B1 (union), B2 (admin_core only), and B3 "
-     "(original 2026-07-29 flags)"),
+     "(original all medicine flags)"),
     ("Fig. 6", "Stem cell type lifecycle (NIH, post-weighted records, log scale): major "
      "type families in the old era (circles) vs the new era (squares); green squares = "
      "increase, red squares = decrease; printed values = new/old ratio. Post weights = "
