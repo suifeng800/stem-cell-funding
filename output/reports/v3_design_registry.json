@@ -1,0 +1,50 @@
+{
+  "created": "2026-07-26",
+  "design_version": "筛选稿 v3.0(三组结构)",
+  "doc": "fund/title_pipeline/STEM_CELL_2x2_SCREENING_V3_2026-07-26.md",
+  "status": "已生效(用户确认四清单+四条件);物化 8/8 断言通过",
+  "supersedes": {
+    "doc": "STEM_CELL_2x2_SCREENING_V2_2026-07-23.md §6.1 全节 + D1 裁定体系 + 试点门",
+    "pilot_gate_round1": {
+      "result": "FAIL(exact_3way=0.69, binary=0.70, kappa=0.182, n=100)",
+      "report": "output/gate_samples/pilot_d1_100_compare_report.json",
+      "gold_status": "superseded(用户声明捞回口径误解,留档不删除)",
+      "diagnosis": "分歧 29:1 单向;震中=双通道标题沉默记录;构念效度问题非标注噪声"
+    }
+  },
+  "groups": {
+    "G1": {"n": 13949, "def": "标题级干词自证(原 core)", "legal_name": "干细胞项目(标题自证型)"},
+    "G2": {"n": 81028, "def": "标题沉默但 ≥1 官方通道含干词(terms/RCDC/euroSciVoc)",
+           "legal_name": "干细胞证据项目(标题沉默型)",
+           "cells": {"channel_terms_only": 41662, "channel_double": 36138, "channel_cls_only": 3228}},
+    "G3": {"n": 21863, "def": "仅弱锚(轨B/T2/acro残留/topic真锚)",
+           "legal_name": "弱锚候选组(永不计入干细胞总量)",
+           "cells": {"track_b": 19798, "t2_only": 2015, "acro_residue": 31, "topic_phrase": 18, "abstract_only": 1}},
+    "PURGED": {"n": 1892, "classes": {"topic_a_substring": 1857, "acro_false": 35}},
+    "OUT": {"n": 873646}
+  },
+  "nested_sets": {"S1": "G1(头版/跨体系对比)", "S2": "G1+G2(组合规模,校正值呈报)",
+                  "S3": "G1+G2+G3(最大召回/涌现分析)", "G3_alone": "外围分析"},
+  "tags": ["track_b_tag", "t2_tag", "acro_tag", "abstract_tag", "topic_tag",
+           "flag_gene_edit", "flag_reprog_method", "flag_chem_reprog", "flag_exosome", "flag_universal"],
+  "calibration": {
+    "n": 266, "seed": 20260726, "status": "待人工标注",
+    "strata": {"cal_double": 40, "cal_terms": 60, "cal_cls": 25, "cal_trackb": 60,
+               "cal_t2": 25, "cal_acro": 31, "cal_topic": 25},
+    "protocol": "两阶段验证;非门无LLM单人;序贯截断(CI≤12%/15%);报告 s16_calib_report.py"
+  },
+  "conditions": [
+    "①校准按设计执行并诚实呈报",
+    "②嵌套集声明纪律落实到每一个数字",
+    "③v3.0 修订页预注册+留痕链完整",
+    "④头版规模数字一律校准校正值+CI"
+  ],
+  "canceled": ["v2.3 §6.1 缩减方案", "D1 裁定 468", "D1 门", "re-pilot",
+               "LLM 全量标池+PPI", "M1 金标 800 D1 份额", "四门 PPI 化备选分支"],
+  "artifacts": {
+    "groups": "data/screening_groups_v3.parquet",
+    "report": "output/reports/groups_v3_report.json",
+    "purge_registry": "output/reports/purge_registry_v3.json",
+    "calib_tool": "output/gate_samples/calib_v3_annotation_tool.html"
+  }
+}

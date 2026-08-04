@@ -1,0 +1,530 @@
+record_id,system,fy,era,tier,title,_lang,hit_classes
+8629706,NIH,2014,NIH_2014_2020,tier1,Multipotential mesenchymal stem cell-like cells in pancreatic tumorigenesis,it,MSC;generic
+8585032,NIH,2014,NIH_2014_2020,tier1,MOLECULAR STUDIES OF BONE MARROW FAILURE,de,T2
+8765182,NIH,2014,NIH_2014_2020,tier2,VACCINE AND CELL THERAPY CORE LABORATORY,vi,T2
+8677718,NIH,2014,NIH_2014_2020,tier1,BONE MARROW MICROENVIRONMENT AND NEUROBLASTOMA PROGRESSION,vi,T2
+8680158,NIH,2014,NIH_2014_2020,tier2,ES Cell & Transgenic,ca,ESC
+8724175,NIH,2014,NIH_2014_2020,tier2,T CELL THERAPY TARGETING MULTIPLE TUMOR ANTIGENS IN HODGKIN LYMPHOMA,vi,T2
+8947616,NIH,2014,NIH_2014_2020,tier2,Nano-particles Eradicating Leukemia Stem Cells,ca,CSC;generic
+8760722,NIH,2014,NIH_2014_2020,tier1,Targeting Stem-Cell Dependent Drug Resistance in Human MCL,de,generic
+8784783,NIH,2014,NIH_2014_2020,tier2,Targeting epigenetic regulation to disrupt glioma stem cell maintenance.,it,generic
+8685163,NIH,2014,NIH_2014_2020,tier2,Hematopoetic,it,HSC
+8745154,NIH,2014,NIH_2014_2020,tier1,CELL THERAPY CORE,vi,T2
+8644392,NIH,2014,NIH_2014_2020,tier2,Investigating LGR5/Wnt signaling in Ewing sarcoma pathogenesis,tl,ISC
+8633436,NIH,2014,NIH_2014_2020,tier2,Lgr5+ stem-like colon cancer cells contribute to chemoresistance,it,ISC
+8655886,NIH,2014,NIH_2014_2020,tier1,SOX2 maintains quiescent progenitor cell state of retinal Muller glia,it,T1
+8593308,NIH,2014,NIH_2014_2020,tier1,Hematopoietic stem cell cytokine control of developmental vascularization,it,HSC;generic
+8716811,NIH,2014,NIH_2014_2020,tier1,Stem Cells in Vascular Remodeling,de,generic
+8603284,NIH,2014,NIH_2014_2020,tier1,Regenerating Blood Vessels Using iPS Cells,de,iPSC
+8677620,NIH,2014,NIH_2014_2020,tier2,Cord Blood Biomarkers for Engraftment,no,T2
+8661256,NIH,2014,NIH_2014_2020,tier1,Cardiovascular Regenerative Medicine,it,T2
+8681503,NIH,2014,NIH_2014_2020,tier1,iPS cells-derived progenitor cells for angiomyogenesis,da,iPSC
+8652492,NIH,2014,NIH_2014_2020,tier1,Epigenetic control of multipotent cardiac progenitor cell differentiation,it,pluripotency;organ_specific
+8677958,NIH,2014,NIH_2014_2020,tier1,Wnt11 signaling in stem cell survival and cardiac regeneration,it,generic
+8700293,NIH,2014,NIH_2014_2020,tier1,CELL AUTONOMOUS AND NON-AUTONOMOUS MECHANISMS OF STEM CELL DEFECTS WITH AGING,de,generic
+8931509,NIH,2014,NIH_2014_2020,tier2,Stem Cells And Neurogenesis,de,generic
+8572052,NIH,2014,NIH_2014_2020,tier2,Tis11 mediated mRNA degradation regulates intestinal stem cell quiescence,it,ISC;generic
+8683048,NIH,2014,NIH_2014_2020,tier1,Wnt signaling in muscle stem cell aging,it,muscle;generic
+8851073,NIH,2014,NIH_2014_2020,tier1,Myogenic stem cells in extraocular muscles,ca,generic
+8659761,NIH,2014,NIH_2014_2020,tier1,Hematopoietic stem/progenitor cell reservoirs,it,HSC;generic
+8708495,NIH,2014,NIH_2014_2020,tier1,Hydrogels for hMSC delivery & engraftment,da,acro_MSC
+8916875,NIH,2014,NIH_2014_2020,tier1,Hydrogels for hMSC delivery & engraftment,da,acro_MSC
+8753410,NIH,2014,NIH_2014_2020,tier2,Skin Tissue Engineering,af,T2
+8632995,NIH,2014,NIH_2014_2020,tier1,Articular cartilage stem cells,ro,generic
+8697945,NIH,2014,NIH_2014_2020,tier1,Meniscus Regeneration by Endogenous Stem/Progenitor Cells,de,generic
+8692659,NIH,2014,NIH_2014_2020,tier1,An RA immune system derived from patient's stem cells,da,generic
+8665828,NIH,2014,NIH_2014_2020,tier2,Frontiers in Stem Cells and Regeneration Course,de,generic
+8704971,NIH,2014,NIH_2014_2020,tier1,Developmental regulation of neural stem cell elimination,it,NSC;generic
+8708916,NIH,2014,NIH_2014_2020,tier2,Stem Cells,de,generic
+8722223,NIH,2014,NIH_2014_2020,tier1,A quiescent G0-like cell state as a barrier to eradication oral cancer stem cells,it,CSC;generic
+8678551,NIH,2014,NIH_2014_2020,tier2,REGULATION OF STAGE SPECIFIC PROCESSES DURING STEM CELL BASED DENTAL RENEWAL,de,generic
+8960391,NIH,2014,NIH_2014_2020,tier1,OSTEOGENIC AND IMMUNOMODULATORY PROPERTIES OF DECIDUOUS TOOTH STEM CELLS,de,generic
+8658421,NIH,2014,NIH_2014_2020,tier1,OSTEOGENIC AND IMMUNOMODULATORY PROPERTIES OF DECIDUOUS TOOTH STEM CELLS,de,generic
+8689005,NIH,2014,NIH_2014_2020,tier1,Endodermal progenitor cell characterization,it,T1
+8813227,NIH,2014,NIH_2014_2020,tier2,Biomarkers for Diabetes Using Stem Cell-Derived Beta Cells,da,generic
+8818515,NIH,2014,NIH_2014_2020,tier1,"Genes, environment & neural stem cell transplantation in the gut",fr,NSC;generic
+8636469,NIH,2014,NIH_2014_2020,tier2,Inter-individual epigenetic variation in hematopoietic progenitor cells,it,HSC
+8686857,NIH,2014,NIH_2014_2020,tier1,Environmental toxins and stem cell epigenetic remodeling,ca,generic
+8712947,NIH,2014,NIH_2014_2020,tier2,Kidney Progenitor Cells in Regenerative Medicine,de,T2
+8641831,NIH,2014,NIH_2014_2020,tier1,Pluripotent stem cell core,ro,pluripotency;generic
+8730192,NIH,2014,NIH_2014_2020,tier2,STRUCTURAL BASIS FOR SCAP/SREBP INTERACTION,de,dental_sub
+8762788,NIH,2014,NIH_2014_2020,tier2,PREDICTING OUTCOME IN CHILDREN WITH TIC DISORDERS USING NEUROIMAGING DATA,de,T1
+8835450,NIH,2014,NIH_2014_2020,tier2,Single-cell dissection of neural stem cell heterogeneity in vivo,it,NSC;generic
+8940173,NIH,2014,NIH_2014_2020,tier2,Human pluripotent stem cells,ro,pluripotency;generic
+8663343,NIH,2014,NIH_2014_2020,tier2,Transgenic Human Stem Cell Lines and Reagents,de,generic
+8585941,NIH,2014,NIH_2014_2020,tier1,"DERIVATION, PROPAGATION AND GENETIC MODIFICATION OF RAT EMBRYONIC STEM CELLS",de,ESC;generic
+8832570,NIH,2015,NIH_2014_2020,tier2,A novel hematopoietic stem cell population,it,HSC;generic
+8827265,NIH,2015,NIH_2014_2020,tier1,Multipotential mesenchymal stem cell-like cells in pancreatic tumorigenesis,it,MSC;generic
+8837473,NIH,2015,NIH_2014_2020,tier2,VACCINE AND CELL THERAPY CORE LABORATORY,vi,T2
+9149770,NIH,2015,NIH_2014_2020,tier2,ES Cell & Transgenics,ca,ESC
+8921119,NIH,2015,NIH_2014_2020,tier2,T CELL THERAPY TARGETING MULTIPLE TUMOR ANTIGENS IN HODGKIN LYMPHOMA,vi,T2
+8884564,NIH,2015,NIH_2014_2020,tier1,Targeting Stem-Cell Dependent Drug Resistance in Human MCL,de,generic
+8900746,NIH,2015,NIH_2014_2020,tier2,Targeting epigenetic regulation to disrupt glioma stem cell maintenance.,it,generic
+8929170,NIH,2015,NIH_2014_2020,tier1,CELL THERAPY CORE,vi,T2
+8822724,NIH,2015,NIH_2014_2020,tier2,Investigating LGR5/Wnt signaling in Ewing sarcoma pathogenesis,tl,ISC
+8852699,NIH,2015,NIH_2014_2020,tier1,Stem Cells in Vascular Remodeling,de,generic
+8787149,NIH,2015,NIH_2014_2020,tier1,Regenerating Blood Vessels Using iPS Cells,de,iPSC
+8882521,NIH,2015,NIH_2014_2020,tier2,Cord Blood Biomarkers for Engraftment,no,T2
+8847772,NIH,2015,NIH_2014_2020,tier1,Cardiovascular Regenerative Medicine,it,T2
+8852679,NIH,2015,NIH_2014_2020,tier1,iPS cells-derived progenitor cells for angiomyogenesis,da,iPSC
+8827406,NIH,2015,NIH_2014_2020,tier1,Epigenetic control of multipotent cardiac progenitor cell differentiation,it,pluripotency;organ_specific
+8849261,NIH,2015,NIH_2014_2020,tier2,Core F: iPS Cell Core,it,iPSC
+8907882,NIH,2015,NIH_2014_2020,tier1,CELL AUTONOMOUS AND NON-AUTONOMOUS MECHANISMS OF STEM CELL DEFECTS WITH AGING,de,generic
+8774142,NIH,2015,NIH_2014_2020,tier2,Tis11 mediated mRNA degradation regulates intestinal stem cell quiescence,it,ISC;generic
+8907861,NIH,2015,NIH_2014_2020,tier1,Wnt signaling in muscle stem cell aging,it,muscle;generic
+8774192,NIH,2015,NIH_2014_2020,tier1,Hematopoietic stem/progenitor cell reservoirs,it,HSC;generic
+8900758,NIH,2015,NIH_2014_2020,tier1,Hydrogels for hMSC delivery & engraftment,da,acro_MSC
+8901929,NIH,2015,NIH_2014_2020,tier2,Skin Tissue Engineering,af,T2
+8838048,NIH,2015,NIH_2014_2020,tier1,Meniscus Regeneration by Endogenous Stem/Progenitor Cells,de,generic
+8848097,NIH,2015,NIH_2014_2020,tier2,Frontiers in Stem Cells and Regeneration Course,de,generic
+8906532,NIH,2015,NIH_2014_2020,tier1,Developmental regulation of neural stem cell elimination,it,NSC;generic
+8887327,NIH,2015,NIH_2014_2020,tier1,A quiescent G0-like cell state as a barrier to eradication oral cancer stem cells,it,CSC;generic
+8831640,NIH,2015,NIH_2014_2020,tier2,REGULATION OF STAGE SPECIFIC PROCESSES DURING STEM CELL BASED DENTAL RENEWAL,de,generic
+8824917,NIH,2015,NIH_2014_2020,tier1,OSTEOGENIC AND IMMUNOMODULATORY PROPERTIES OF DECIDUOUS TOOTH STEM CELLS,de,generic
+8874210,NIH,2015,NIH_2014_2020,tier1,Endodermal progenitor cell characterization,it,T1
+8926953,NIH,2015,NIH_2014_2020,tier1,"Genes, environment & neural stem cell transplantation in the gut",fr,NSC;generic
+8822357,NIH,2015,NIH_2014_2020,tier1,Embryonic Arsenic Exposure Impacts Satellite Cells,ca,muscle
+8850441,NIH,2015,NIH_2014_2020,tier1,Environmental toxins and stem cell epigenetic remodeling,ca,generic
+8881211,NIH,2015,NIH_2014_2020,tier1,Pluripotent stem cell core,ro,pluripotency;generic
+8880293,NIH,2015,NIH_2014_2020,tier2,PREDICTING OUTCOME IN CHILDREN WITH TIC DISORDERS USING NEUROIMAGING DATA,de,T1
+8959896,NIH,2015,NIH_2014_2020,tier2,Single-cell dissection of neural stem cell heterogeneity in vivo,it,NSC;generic
+9157598,NIH,2015,NIH_2014_2020,tier2,Human pluripotent stem cells,ro,pluripotency;generic
+8812913,NIH,2015,NIH_2014_2020,tier2,Transgenic Human Stem Cell Lines and Reagents,de,generic
+9036338,NIH,2016,NIH_2014_2020,tier2,A novel hematopoietic stem cell population,it,HSC;generic
+9108912,NIH,2016,NIH_2014_2020,tier2,VACCINE AND CELL THERAPY CORE LABORATORY,vi,T2
+9178088,NIH,2016,NIH_2014_2020,tier1,HSC-Independent Mechanisms Underlying JMML,de,acro_confirmed
+9172584,NIH,2016,NIH_2014_2020,tier1,(1) Intestinal Organoid Models for APC LOH,ca,T2
+9149832,NIH,2016,NIH_2014_2020,tier2,ES Cell & Transgenics,ca,ESC
+9118094,NIH,2016,NIH_2014_2020,tier2,T CELL THERAPY TARGETING MULTIPLE TUMOR ANTIGENS IN HODGKIN LYMPHOMA,vi,T2
+9065514,NIH,2016,NIH_2014_2020,tier1,Targeting Stem-Cell Dependent Drug Resistance in Human MCL,de,generic
+9079428,NIH,2016,NIH_2014_2020,tier2,Targeting epigenetic regulation to disrupt glioma stem cell maintenance.,it,generic
+9000673,NIH,2016,NIH_2014_2020,tier2,Investigating LGR5/Wnt signaling in Ewing sarcoma pathogenesis,tl,ISC
+9037276,NIH,2016,NIH_2014_2020,tier1,PEG hydrogels for progenitor cell delivery,da,T1
+9065606,NIH,2016,NIH_2014_2020,tier1,Stem Cells in Vascular Remodeling,de,generic
+9618779,NIH,2016,NIH_2014_2020,tier1,Stem Cells in Vascular Remodeling,de,generic
+8979712,NIH,2016,NIH_2014_2020,tier1,Regenerating Blood Vessels Using iPS Cells,de,iPSC
+9128382,NIH,2016,NIH_2014_2020,tier1,E2F1 in BM progenitor cell differentiation and cardiovascular repair,it,T1
+9163859,NIH,2016,NIH_2014_2020,tier2,Improving haploidentical stem cell engraftment in sickle cell disease using autologous mesenchymal stromal cells,it,MSC;generic
+9043929,NIH,2016,NIH_2014_2020,tier1,Epigenetic control of multipotent cardiac progenitor cell differentiation,it,pluripotency;organ_specific
+9053427,NIH,2016,NIH_2014_2020,tier2,Core F: iPS Cell Core,it,iPSC
+9066109,NIH,2016,NIH_2014_2020,tier1,CELL AUTONOMOUS AND NON-AUTONOMOUS MECHANISMS OF STEM CELL DEFECTS WITH AGING,de,generic
+8962146,NIH,2016,NIH_2014_2020,tier1,Hematopoietic stem/progenitor cell reservoirs,it,HSC;generic
+9112785,NIH,2016,NIH_2014_2020,tier1,Hydrogels for hMSC delivery & engraftment,da,acro_MSC
+9145633,NIH,2016,NIH_2014_2020,tier1,Meniscus Regeneration by Endogenous Stem/Progenitor Cells,de,generic
+9117969,NIH,2016,NIH_2014_2020,tier2,Skin Tissue Engineering,af,T2
+9057886,NIH,2016,NIH_2014_2020,tier2,Frontiers in Stem Cells and Regeneration Course,de,generic
+9258591,NIH,2016,NIH_2014_2020,tier2,Sonic Hedgehog Signaling in Inner Ear Organoid Development,nl,T2
+9036998,NIH,2016,NIH_2014_2020,tier1,OSTEOGENIC AND IMMUNOMODULATORY PROPERTIES OF DECIDUOUS TOOTH STEM CELLS,de,generic
+9098728,NIH,2016,NIH_2014_2020,tier1,"Genes, environment & neural stem cell transplantation in the gut",fr,NSC;generic
+8989536,NIH,2016,NIH_2014_2020,tier1,Embryonic Arsenic Exposure Impacts Satellite Cells,ca,muscle
+9326729,NIH,2016,NIH_2014_2020,tier1,Environmental toxins and stem cell epigenetic remodeling,ca,generic
+9041603,NIH,2016,NIH_2014_2020,tier1,Pluripotent stem cell core,ro,pluripotency;generic
+9175731,NIH,2016,NIH_2014_2020,tier1,Modeling epithelial stem cell competition in a dynamic drosophila ovarian niche,it,epithelial_skin;generic
+9095826,NIH,2016,NIH_2014_2020,tier1,Spermatogonial Stem Cell Establishment,it,germ;generic
+9091641,NIH,2016,NIH_2014_2020,tier2,PREDICTING OUTCOME IN CHILDREN WITH TIC DISORDERS USING NEUROIMAGING DATA,de,T1
+9173969,NIH,2016,NIH_2014_2020,tier1,Glioblastoma stem cell-derived pericytes and cancer invasion,it,generic
+9192392,NIH,2016,NIH_2014_2020,tier2,RNA localization in neural stem cells during cortical development,it,NSC;generic
+9136232,NIH,2016,NIH_2014_2020,tier2,Single-cell dissection of neural stem cell heterogeneity in vivo,it,NSC;generic
+9358623,NIH,2016,NIH_2014_2020,tier2,Human pluripotent stem cells,ro,pluripotency;generic
+9219722,NIH,2016,NIH_2014_2020,tier1,MODELING ENTERIC NERVOUS SYSTEM DEVELOPMENT AND HIRSCHSPRUNG'S DISASE IN HUMAN PLURIPOTENT STEM CELLS,de,pluripotency;generic
+9037074,NIH,2016,NIH_2014_2020,tier2,Transgenic Human Stem Cell Lines and Reagents,de,generic
+9104636,NIH,2016,NIH_2014_2020,tier1,Improved Animal Models for Cell-Specific Regenerative Medicine Paradigms,it,T2
+9260796,NIH,2017,NIH_2014_2020,tier2,VACCINE AND CELL THERAPY CORE LABORATORY,vi,T2
+9337412,NIH,2017,NIH_2014_2020,tier1,(1) Intestinal Organoid Models for APC LOH,ca,T2
+9282617,NIH,2017,NIH_2014_2020,tier2,ES Cell & Transgenics,ca,ESC
+9306798,NIH,2017,NIH_2014_2020,tier1,HSC-Independent Mechanisms Underlying JMML,de,acro_confirmed
+9384599,NIH,2017,NIH_2014_2020,tier1,Targeting microRNAs to eradicate leukemia stem cells,it,CSC;generic
+9263689,NIH,2017,NIH_2014_2020,tier1,Targeting Stem-Cell Dependent Drug Resistance in Human MCL,de,generic
+9703058,NIH,2017,NIH_2014_2020,tier2,Targeting epigenetic regulation to disrupt glioma stem cell maintenance.,it,generic
+9316541,NIH,2017,NIH_2014_2020,tier2,Targeting epigenetic regulation to disrupt glioma stem cell maintenance.,it,generic
+9257660,NIH,2017,NIH_2014_2020,tier2,Serotonin drives cancer stem cell maintenance and glioblastoma progression,it,CSC;generic
+9207784,NIH,2017,NIH_2014_2020,tier1,PEG hydrogels for progenitor cell delivery,da,T1
+9357855,NIH,2017,NIH_2014_2020,tier1,Cortical bone stem cell-derived exosomes augment cardiac repair,ca,generic
+9389067,NIH,2017,NIH_2014_2020,tier1,E2F1 in BM progenitor cell differentiation and cardiovascular repair,it,T1
+9333428,NIH,2017,NIH_2014_2020,tier2,Improving haploidentical stem cell engraftment in sickle cell disease using autologous mesenchymal stromal cells,it,MSC;generic
+9256420,NIH,2017,NIH_2014_2020,tier2,Core F: iPS Cell Core,it,iPSC
+9272342,NIH,2017,NIH_2014_2020,tier1,CELL AUTONOMOUS AND NON-AUTONOMOUS MECHANISMS OF STEM CELL DEFECTS WITH AGING,de,generic
+9360740,NIH,2017,NIH_2014_2020,tier1,iPSC Modeling of AD Using Progerin,da,iPSC
+9171938,NIH,2017,NIH_2014_2020,tier1,Hematopoietic stem/progenitor cell reservoirs,it,HSC;generic
+9238864,NIH,2017,NIH_2014_2020,tier1,Tetraspanin CD82 in muscle satellite cells quiescence and differentiation,it,muscle
+9283228,NIH,2017,NIH_2014_2020,tier1,Meniscus Regeneration by Endogenous Stem/Progenitor Cells,de,generic
+9336688,NIH,2017,NIH_2014_2020,tier2,Skin Tissue Engineering,af,T2
+9375817,NIH,2017,NIH_2014_2020,tier1,Artificial Stromal Cell for Hematopoietic Stem Cell Expansion,it,HSC;generic
+9266680,NIH,2017,NIH_2014_2020,tier2,Frontiers in Stem Cells and Regeneration Course,de,generic
+9214594,NIH,2017,NIH_2014_2020,tier1,Modeling Genetic Inner Ear Disorders with Human Pluripotent Stem Cells,de,pluripotency;generic
+9336149,NIH,2017,NIH_2014_2020,tier2,Sonic Hedgehog Signaling in Inner Ear Organoid Development,nl,T2
+9246485,NIH,2017,NIH_2014_2020,tier1,OSTEOGENIC AND IMMUNOMODULATORY PROPERTIES OF DECIDUOUS TOOTH STEM CELLS,de,generic
+9380263,NIH,2017,NIH_2014_2020,tier2,Niche signals in HSC genesis,de,acro_confirmed
+9313244,NIH,2017,NIH_2014_2020,tier1,"Genes, environment & neural stem cell transplantation in the gut",fr,NSC;generic
+9234022,NIH,2017,NIH_2014_2020,tier1,Pluripotent stem cell core,ro,pluripotency;generic
+9438355,NIH,2017,NIH_2014_2020,tier1,Modeling epithelial stem cell competition in a dynamic drosophila ovarian niche,it,epithelial_skin;generic
+9330863,NIH,2017,NIH_2014_2020,tier1,Modeling epithelial stem cell competition in a dynamic drosophila ovarian niche,it,epithelial_skin;generic
+9251326,NIH,2017,NIH_2014_2020,tier1,Spermatogonial Stem Cell Establishment,it,germ;generic
+9312314,NIH,2017,NIH_2014_2020,tier2,PREDICTING OUTCOME IN CHILDREN WITH TIC DISORDERS USING NEUROIMAGING DATA,de,T1
+9315938,NIH,2017,NIH_2014_2020,tier1,Glioblastoma stem cell-derived pericytes and cancer invasion,it,generic
+9313132,NIH,2017,NIH_2014_2020,tier2,RNA localization in neural stem cells during cortical development,it,NSC;generic
+9557324,NIH,2017,NIH_2014_2020,tier2,Human pluripotent stem cells,ro,pluripotency;generic
+9317830,NIH,2017,NIH_2014_2020,tier1,Post-transcriptional RNA regulation in mammalian neural stem cells,it,NSC;generic
+9358351,NIH,2017,NIH_2014_2020,tier1,MODELING ENTERIC NERVOUS SYSTEM DEVELOPMENT AND HIRSCHSPRUNG'S DISASE IN HUMAN PLURIPOTENT STEM CELLS,de,pluripotency;generic
+9249683,NIH,2017,NIH_2014_2020,tier2,Transgenic Human Stem Cell Lines and Reagents,de,generic
+9206193,NIH,2017,NIH_2014_2020,tier1,Improved Animal Models for Cell-Specific Regenerative Medicine Paradigms,it,T2
+9582417,NIH,2018,NIH_2014_2020,tier2,Investigating L1CAM-dependent stem cell regeneration in metastasis,da,generic
+9487931,NIH,2018,NIH_2014_2020,tier2,ES Cell & Transgenics,ca,ESC
+9532125,NIH,2018,NIH_2014_2020,tier1,Targeting microRNAs to eradicate leukemia stem cells,it,CSC;generic
+9487685,NIH,2018,NIH_2014_2020,tier1,Targeting Stem-Cell Dependent Drug Resistance in Human MCL,de,generic
+9437559,NIH,2018,NIH_2014_2020,tier2,Serotonin drives cancer stem cell maintenance and glioblastoma progression,it,CSC;generic
+9403218,NIH,2018,NIH_2014_2020,tier1,PEG hydrogels for progenitor cell delivery,da,T1
+9551067,NIH,2018,NIH_2014_2020,tier1,Cortical bone stem cell-derived exosomes augment cardiac repair,ca,generic
+9238796,NIH,2018,NIH_2014_2020,tier1,E2F1 in BM progenitor cell differentiation and cardiovascular repair,it,T1
+9526013,NIH,2018,NIH_2014_2020,tier2,Improving haploidentical stem cell engraftment in sickle cell disease using autologous mesenchymal stromal cells,it,MSC;generic
+9462793,NIH,2018,NIH_2014_2020,tier2,Core F: iPS Cell Core,it,iPSC
+9533360,NIH,2018,NIH_2014_2020,tier1,iPSC Modeling of AD Using Progerin,da,iPSC
+9379440,NIH,2018,NIH_2014_2020,tier1,Hematopoietic stem/progenitor cell reservoirs,it,HSC;generic
+9768010,NIH,2018,NIH_2014_2020,tier1,Muscle stem cell heterogeneity,nl,muscle;generic
+9457625,NIH,2018,NIH_2014_2020,tier1,Hydrogels for hMSC delivery & engraftment,da,acro_MSC
+9504592,NIH,2018,NIH_2014_2020,tier1,Tetraspanin CD82 in muscle satellite cells quiescence and differentiation,it,muscle
+9503694,NIH,2018,NIH_2014_2020,tier1,Meniscus Regeneration by Endogenous Stem/Progenitor Cells,de,generic
+9538060,NIH,2018,NIH_2014_2020,tier2,Skin Tissue Engineering,af,T2
+9534095,NIH,2018,NIH_2014_2020,tier1,Artificial Stromal Cell for Hematopoietic Stem Cell Expansion,it,HSC;generic
+9577498,NIH,2018,NIH_2014_2020,tier1,Hematopoietic stem cell gene therapy for infantile neuronal ceroid lipofuscinosis,it,HSC;generic
+9477358,NIH,2018,NIH_2014_2020,tier2,Frontiers in Stem Cells and Regeneration Course,de,generic
+9393257,NIH,2018,NIH_2014_2020,tier1,Modeling Genetic Inner Ear Disorders with Human Pluripotent Stem Cells,de,pluripotency;generic
+9544924,NIH,2018,NIH_2014_2020,tier2,Sonic Hedgehog Signaling in Inner Ear Organoid Development,nl,T2
+9547399,NIH,2018,NIH_2014_2020,tier2,Niche signals in HSC genesis,de,acro_confirmed
+9697203,NIH,2018,NIH_2014_2020,tier1,Engineering human islet-like organoids for transplantation,da,anchor_entity;entity_dict
+9440640,NIH,2018,NIH_2014_2020,tier2,Transgenic & ES Cell,ca,ESC
+9441789,NIH,2018,NIH_2014_2020,tier1,Pluripotent stem cell core,ro,pluripotency;generic
+9494595,NIH,2018,NIH_2014_2020,tier1,Modeling epithelial stem cell competition in a dynamic drosophila ovarian niche,it,epithelial_skin;generic
+9693093,NIH,2018,NIH_2014_2020,tier1,Modeling epithelial stem cell competition in a dynamic drosophila ovarian niche,it,epithelial_skin;generic
+9497808,NIH,2018,NIH_2014_2020,tier1,Spermatogonial Stem Cell Establishment,it,germ;generic
+9504522,NIH,2018,NIH_2014_2020,tier2,PREDICTING OUTCOME IN CHILDREN WITH TIC DISORDERS USING NEUROIMAGING DATA,de,T1
+9476375,NIH,2018,NIH_2014_2020,tier1,Glioblastoma stem cell-derived pericytes and cancer invasion,it,generic
+9436400,NIH,2018,NIH_2014_2020,tier1,Human iPSC-based DJ1-Parkinsonism Disease Modeling,af,iPSC
+9653766,NIH,2018,NIH_2014_2020,tier1,Piezo1 in neural stem cell mechano-regulation,it,NSC;generic
+9782663,NIH,2018,NIH_2014_2020,tier2,Human pluripotent stem cells,ro,pluripotency;generic
+9438413,NIH,2018,NIH_2014_2020,tier1,Post-transcriptional RNA regulation in mammalian neural stem cells,it,NSC;generic
+9526042,NIH,2018,NIH_2014_2020,tier1,MODELING ENTERIC NERVOUS SYSTEM DEVELOPMENT AND HIRSCHSPRUNG'S DISASE IN HUMAN PLURIPOTENT STEM CELLS,de,pluripotency;generic
+9406058,NIH,2018,NIH_2014_2020,tier1,Improved Animal Models for Cell-Specific Regenerative Medicine Paradigms,it,T2
+9759841,NIH,2019,NIH_2014_2020,tier2,Investigating L1CAM-dependent stem cell regeneration in metastasis,da,generic
+9693621,NIH,2019,NIH_2014_2020,tier2,ES Cell & Transgenics,ca,ESC
+9753734,NIH,2019,NIH_2014_2020,tier1,Targeting microRNAs to eradicate leukemia stem cells,it,CSC;generic
+10131482,NIH,2019,NIH_2014_2020,tier1,Trp63 in limbal stem cell deficiency,it,epithelial_skin;generic
+9822288,NIH,2019,NIH_2014_2020,tier1,Trp63 in limbal stem cell deficiency,it,epithelial_skin;generic
+9629732,NIH,2019,NIH_2014_2020,tier1,PEG hydrogels for progenitor cell delivery,da,T1
+9768525,NIH,2019,NIH_2014_2020,tier1,Cortical bone stem cell-derived exosomes augment cardiac repair,ca,generic
+9677084,NIH,2019,NIH_2014_2020,tier1,E2F1 in BM progenitor cell differentiation and cardiovascular repair,it,T1
+9854332,NIH,2019,NIH_2014_2020,tier2,Improving haploidentical stem cell engraftment in sickle cell disease using autologous mesenchymal stromal cells,it,MSC;generic
+9686522,NIH,2019,NIH_2014_2020,tier2,Core F: iPS Cell Core,it,iPSC
+9990279,NIH,2019,NIH_2014_2020,tier1,Mechanisms Underlying Adult Neural Stem Cell Homeostasis,de,NSC;generic
+9730715,NIH,2019,NIH_2014_2020,tier1,Modeling Alzheimer's disease genetic variants in hiPSC,nl,acro_iPSC
+9824635,NIH,2019,NIH_2014_2020,tier1,Endogenous barcoding to reveal neural stem cell lineage,it,NSC;generic
+9712046,NIH,2019,NIH_2014_2020,tier2,iPSC,tl,iPSC
+9703835,NIH,2019,NIH_2014_2020,tier1,iPSC Modeling of AD Using Progerin,da,iPSC
+9893083,NIH,2019,NIH_2014_2020,tier1,Using donor dendritic cells to optimize GvHD and GvL in allogeneic stem cell transplantation,it,generic
+9745532,NIH,2019,NIH_2014_2020,tier1,Hydrogels for hMSC delivery & engraftment,da,acro_MSC
+9723018,NIH,2019,NIH_2014_2020,tier1,Tetraspanin CD82 in muscle satellite cells quiescence and differentiation,it,muscle
+9689005,NIH,2019,NIH_2014_2020,tier1,Artificial Stromal Cell for Hematopoietic Stem Cell Expansion,it,HSC;generic
+9767237,NIH,2019,NIH_2014_2020,tier1,Hematopoietic stem cell gene therapy for infantile neuronal ceroid lipofuscinosis,it,HSC;generic
+9704782,NIH,2019,NIH_2014_2020,tier2,Frontiers in Stem Cells and Regeneration Course,de,generic
+9592982,NIH,2019,NIH_2014_2020,tier1,Modeling Genetic Inner Ear Disorders with Human Pluripotent Stem Cells,de,pluripotency;generic
+9736697,NIH,2019,NIH_2014_2020,tier2,Niche signals in HSC genesis,de,acro_confirmed
+9788431,NIH,2019,NIH_2014_2020,tier1,Engineering human islet-like organoids for transplantation,da,anchor_entity;entity_dict
+9657021,NIH,2019,NIH_2014_2020,tier2,Transgenic & ES Cell,ca,ESC
+9712079,NIH,2019,NIH_2014_2020,tier1,Adipose progenitor cell dynamics,it,T1
+9819232,NIH,2019,NIH_2014_2020,tier1,Cell competition and stem cell parasitism in a basal chordate,it,generic
+9903025,NIH,2019,NIH_2014_2020,tier1,Modeling epithelial stem cell competition in a dynamic drosophila ovarian niche,it,epithelial_skin;generic
+9702837,NIH,2019,NIH_2014_2020,tier1,Modeling epithelial stem cell competition in a dynamic drosophila ovarian niche,it,epithelial_skin;generic
+9801579,NIH,2019,NIH_2014_2020,tier1,Gene regulation for stem cell differentiation,it,generic
+9690097,NIH,2019,NIH_2014_2020,tier1,Spermatogonial Stem Cell Establishment,it,germ;generic
+9660101,NIH,2019,NIH_2014_2020,tier1,Control of spermatogonial stem cell formation,it,germ;generic
+9691511,NIH,2019,NIH_2014_2020,tier1,Glioblastoma stem cell-derived pericytes and cancer invasion,it,generic
+9609551,NIH,2019,NIH_2014_2020,tier1,Human iPSC-based DJ1-Parkinsonism Disease Modeling,af,iPSC
+9788548,NIH,2019,NIH_2014_2020,tier1,Piezo1 in neural stem cell mechano-regulation,it,NSC;generic
+10016963,NIH,2019,NIH_2014_2020,tier2,Human pluripotent stem cells,ro,pluripotency;generic
+9746777,NIH,2019,NIH_2014_2020,tier1,MODELING ENTERIC NERVOUS SYSTEM DEVELOPMENT AND HIRSCHSPRUNG'S DISASE IN HUMAN PLURIPOTENT STEM CELLS,de,pluripotency;generic
+9618894,NIH,2019,NIH_2014_2020,tier1,Improved Animal Models for Cell-Specific Regenerative Medicine Paradigms,it,T2
+10067781,NIH,2020,NIH_2014_2020,tier2,CAR T cells for tumor drug delivery,da,T2
+10281352,NIH,2020,NIH_2014_2020,tier2,PREDICTIVE DRUG TESTING IN ORGANOID MODELS,de,T2
+10051623,NIH,2020,NIH_2014_2020,tier1,Modeling Retinoblastoma Initiation Using 3D-Retinal Organoids,it,anchor_entity;entity_dict
+9982809,NIH,2020,NIH_2014_2020,tier2,Investigating L1CAM-dependent stem cell regeneration in metastasis,da,generic
+10127996,NIH,2020,NIH_2014_2020,tier2,Investigating L1CAM-dependent stem cell regeneration in metastasis,da,generic
+9987547,NIH,2020,NIH_2014_2020,tier1,Targeting microRNAs to eradicate leukemia stem cells,it,CSC;generic
+10262547,NIH,2020,NIH_2014_2020,tier2,Reprogramming hematopoietic stem cell (HSC) differentiation via metabolic condit,it,HSC;generic
+9986767,NIH,2020,NIH_2014_2020,tier1,Trp63 in limbal stem cell deficiency,it,epithelial_skin;generic
+9980471,NIH,2020,NIH_2014_2020,tier1,Cortical bone stem cell-derived exosomes augment cardiac repair,ca,generic
+9923537,NIH,2020,NIH_2014_2020,tier1,Modeling Alzheimer's disease genetic variants in hiPSC,nl,acro_iPSC
+9979726,NIH,2020,NIH_2014_2020,tier1,Endogenous barcoding to reveal neural stem cell lineage,it,NSC;generic
+9924549,NIH,2020,NIH_2014_2020,tier2,iPSC,tl,iPSC
+10048364,NIH,2020,NIH_2014_2020,tier1,iPSC Modeling of AD Using Progerin,da,iPSC
+9926785,NIH,2020,NIH_2014_2020,tier1,iPSC Modeling of AD Using Progerin,da,iPSC
+9958472,NIH,2020,NIH_2014_2020,tier1,Stem cell origins of human fetal/neonatal B cell subsets,it,generic
+10052895,NIH,2020,NIH_2014_2020,tier1,Using donor dendritic cells to optimize GvHD and GvL in allogeneic stem cell transplantation,it,generic
+9986641,NIH,2020,NIH_2014_2020,tier1,Hydrogels for hMSC delivery & engraftment,da,acro_MSC
+9912790,NIH,2020,NIH_2014_2020,tier1,Hematopoietic stem cell gene therapy for infantile neuronal ceroid lipofuscinosis,it,HSC;generic
+10029883,NIH,2020,NIH_2014_2020,tier1,Spermatogonial Stem Cell Maintenance,it,germ;generic
+9978847,NIH,2020,NIH_2014_2020,tier2,Frontiers in Stem Cells and Regeneration Course,de,generic
+9986156,NIH,2020,NIH_2014_2020,tier1,Myometrial stem cells,ca,generic
+10051557,NIH,2020,NIH_2014_2020,tier1,Stem cell epigenetics in uterine fibroids,it,generic
+9811816,NIH,2020,NIH_2014_2020,tier1,Modeling Genetic Inner Ear Disorders with Human Pluripotent Stem Cells,de,pluripotency;generic
+10039689,NIH,2020,NIH_2014_2020,tier1,Polarization of dental pulp stem cells,it,organ_specific;generic
+9979872,NIH,2020,NIH_2014_2020,tier2,Niche signals in HSC genesis,de,acro_confirmed
+9970225,NIH,2020,NIH_2014_2020,tier1,Engineering human islet-like organoids for transplantation,da,anchor_entity;entity_dict
+9851904,NIH,2020,NIH_2014_2020,tier2,Transgenic & ES Cell,ca,ESC
+9912148,NIH,2020,NIH_2014_2020,tier1,Adipose progenitor cell dynamics,it,T1
+9992991,NIH,2020,NIH_2014_2020,tier2,Intestinal stem cell control of regional secretory cell specialization,it,ISC;generic
+10017299,NIH,2020,NIH_2014_2020,tier1,Cell competition and stem cell parasitism in a basal chordate,it,generic
+10001557,NIH,2020,NIH_2014_2020,tier1,Gene regulation for stem cell differentiation,it,generic
+10130752,NIH,2020,NIH_2014_2020,tier1,Control of spermatogonial stem cell formation,it,germ;generic
+9841946,NIH,2020,NIH_2014_2020,tier1,Control of spermatogonial stem cell formation,it,germ;generic
+9926320,NIH,2020,NIH_2014_2020,tier1,Glioblastoma stem cell-derived pericytes and cancer invasion,it,generic
+10055084,NIH,2020,NIH_2014_2020,tier2,Modeling genetic risk for epilepsy using IPSC and animal models.,da,iPSC
+9971911,NIH,2020,NIH_2014_2020,tier1,iPSC-derived Neurovascular Organoids,ca,iPSC
+10072127,NIH,2020,NIH_2014_2020,tier1,"In-line, Non-invasive, Real-time 3D Quantitative Phase Microscopy for Organoids",it,anchor_entity;entity_dict
+9971603,NIH,2020,NIH_2014_2020,tier1,Piezo1 in neural stem cell mechano-regulation,it,NSC;generic
+10092758,NIH,2020,NIH_2014_2020,tier1,Piezo1 in neural stem cell mechano-regulation,it,NSC;generic
+10123359,NIH,2020,NIH_2014_2020,tier1,Piezo1 in neural stem cell mechano-regulation,it,NSC;generic
+10263065,NIH,2020,NIH_2014_2020,tier2,Human pluripotent stem cells,ro,pluripotency;generic
+9966046,NIH,2020,NIH_2014_2020,tier1,MODELING ENTERIC NERVOUS SYSTEM DEVELOPMENT AND HIRSCHSPRUNG'S DISASE IN HUMAN PLURIPOTENT STEM CELLS,de,pluripotency;generic
+10110458,NIH,2020,NIH_2014_2020,tier1,Non-apoptotic neural stem cell loss,it,NSC;generic
+9843533,NIH,2020,NIH_2014_2020,tier1,Improved Animal Models for Cell-Specific Regenerative Medicine Paradigms,it,T2
+10118568,NIH,2021,NIH_2021_2026,tier1,Leukemia stem cell regulation and resistance,it,CSC;generic
+10217035,NIH,2021,NIH_2021_2026,tier2,CAR T cells for tumor drug delivery,da,T2
+10165672,NIH,2021,NIH_2021_2026,tier1,Modeling Retinoblastoma Initiation Using 3D-Retinal Organoids,it,anchor_entity;entity_dict
+10227184,NIH,2021,NIH_2021_2026,tier2,Investigating L1CAM-dependent stem cell regeneration in metastasis,da,generic
+10202498,NIH,2021,NIH_2021_2026,tier1,Targeting microRNAs to eradicate leukemia stem cells,it,CSC;generic
+10487061,NIH,2021,NIH_2021_2026,tier2,Reprogramming hematopoietic stem cell (HSC) differentiation via metabolic condit,it,HSC;generic
+10141127,NIH,2021,NIH_2021_2026,tier2,iPSC-derived cardiac fibroblast extracellular matrix for cardiac cell therapy,ca,iPSC
+10087382,NIH,2021,NIH_2021_2026,tier2,Human iPSC Models Core,ca,iPSC
+10122883,NIH,2021,NIH_2021_2026,tier1,Modeling Alzheimer's disease genetic variants in hiPSC,nl,acro_iPSC
+10131118,NIH,2021,NIH_2021_2026,tier2,iPSC,tl,iPSC
+10153610,NIH,2021,NIH_2021_2026,tier1,iPSC Modeling of AD Using Progerin,da,iPSC
+10159198,NIH,2021,NIH_2021_2026,tier1,Stem cell origins of human fetal/neonatal B cell subsets,it,generic
+10174718,NIH,2021,NIH_2021_2026,tier1,Using donor dendritic cells to optimize GvHD and GvL in allogeneic stem cell transplantation,it,generic
+10450936,NIH,2021,NIH_2021_2026,tier1,Hydrogels for hMSC delivery & engraftment,da,acro_MSC
+10259694,NIH,2021,NIH_2021_2026,tier1,Hydrogels for hMSC delivery & engraftment,da,acro_MSC
+9937662,NIH,2021,NIH_2021_2026,tier1,Tetraspanin CD82 in muscle satellite cells quiescence and differentiation,it,muscle
+10234123,NIH,2021,NIH_2021_2026,tier1,Spermatogonial Stem Cell Maintenance,it,germ;generic
+10228794,NIH,2021,NIH_2021_2026,tier1,Neurotransmitter signaling controls stem cell fate,it,generic
+10142520,NIH,2021,NIH_2021_2026,tier1,Myometrial stem cells,ca,generic
+10200875,NIH,2021,NIH_2021_2026,tier1,Stem cell epigenetics in uterine fibroids,it,generic
+10197176,NIH,2021,NIH_2021_2026,tier1,Hematopoietic stem cell gene therapy for infantile neuronal ceroid lipofuscinosis,it,HSC;generic
+10062940,NIH,2021,NIH_2021_2026,tier1,Modeling Genetic Inner Ear Disorders with Human Pluripotent Stem Cells,de,pluripotency;generic
+10180940,NIH,2021,NIH_2021_2026,tier1,Polarization of dental pulp stem cells,it,organ_specific;generic
+10389343,NIH,2021,NIH_2021_2026,tier2,Extensible Collagen Hydrogels for Cartilage Tissue Engineering,da,T2
+10224676,NIH,2021,NIH_2021_2026,tier2,Niche signals in HSC genesis,de,acro_confirmed
+10161781,NIH,2021,NIH_2021_2026,tier1,Engineering human islet-like organoids for transplantation,da,anchor_entity;entity_dict
+10075914,NIH,2021,NIH_2021_2026,tier2,Transgenic & ES Cell,ca,ESC
+10087926,NIH,2021,NIH_2021_2026,tier1,Adipose progenitor cell dynamics,it,T1
+10174967,NIH,2021,NIH_2021_2026,tier1,Gene regulation for stem cell differentiation,it,generic
+10363959,NIH,2021,NIH_2021_2026,tier1,Gene regulation for stem cell differentiation,it,generic
+10181469,NIH,2021,NIH_2021_2026,tier1,Engineering microscale hydrogel deposition to direct single stem cell differentiation,it,generic
+10079498,NIH,2021,NIH_2021_2026,tier1,Control of spermatogonial stem cell formation,it,germ;generic
+10313884,NIH,2021,NIH_2021_2026,tier1,Lineage progression of cortical neural stem cells,it,NSC;generic
+10197233,NIH,2021,NIH_2021_2026,tier2,Modeling genetic risk for epilepsy using IPSC and animal models.,da,iPSC
+10137330,NIH,2021,NIH_2021_2026,tier1,iPSC-derived Neurovascular Organoids,ca,iPSC
+10311686,NIH,2021,NIH_2021_2026,tier2,Neural stem cells proteomic contribution to glioblastoma malignancy,it,NSC;generic
+10207802,NIH,2021,NIH_2021_2026,tier1,Piezo1 in neural stem cell mechano-regulation,it,NSC;generic
+10482015,NIH,2021,NIH_2021_2026,tier2,Human pluripotent stem cells,ro,pluripotency;generic
+10350652,NIH,2022,NIH_2021_2026,tier1,Leukemia stem cell regulation and resistance,it,CSC;generic
+10702892,NIH,2022,NIH_2021_2026,tier2,Adult pluripotent stem cell specification during planarian embryogenesis,ro,pluripotency;generic
+10390344,NIH,2022,NIH_2021_2026,tier1,Modeling Retinoblastoma Initiation Using 3D-Retinal Organoids,it,anchor_entity;entity_dict
+10452652,NIH,2022,NIH_2021_2026,tier2,Investigating L1CAM-dependent stem cell regeneration in metastasis,da,generic
+10702754,NIH,2022,NIH_2021_2026,tier2,Reprogramming hematopoietic stem cell (HSC) differentiation via metabolic      condit,it,HSC;generic
+10537391,NIH,2022,NIH_2021_2026,tier2,REGULATION OF BONE MARROW MESENCHYMAL STEM CELLS BY VCAM1,de,MSC;generic
+10370655,NIH,2022,NIH_2021_2026,tier2,Lung Allograft Stem Cell Regeneration and Immune Destruction,de,generic
+10525437,NIH,2022,NIH_2021_2026,tier1,Protein homeostasis in a frontotemporal dementia iPSC model,pt,iPSC
+10374953,NIH,2022,NIH_2021_2026,tier1,Modeling Alzheimer's disease genetic variants in hiPSC,nl,acro_iPSC
+10494660,NIH,2022,NIH_2021_2026,tier1,Stem Cell Integral Membrane Transporter ABCB5 and Dermal Regeneration,de,generic
+10407986,NIH,2022,NIH_2021_2026,tier2,iPSC,tl,iPSC
+10407940,NIH,2022,NIH_2021_2026,tier2,Human iPSC Models Core,ca,iPSC
+10515240,NIH,2022,NIH_2021_2026,tier1,PLURIPOTENCY OF NOVEL TICK CYSTEINE PROTEASE INHIBITORS DURING HEMATOPHAGY,vi,pluripotency
+10514322,NIH,2022,NIH_2021_2026,tier2,Animal and Organoid Model Core,it,T2
+10402871,NIH,2022,NIH_2021_2026,tier1,Using donor dendritic cells to optimize GvHD and GvL in allogeneic stem cell transplantation,it,generic
+10390539,NIH,2022,NIH_2021_2026,tier1,Ex vivo expansion of skeletal muscle satellite cells,it,muscle
+10451597,NIH,2022,NIH_2021_2026,tier1,Hydrogels for hMSC delivery & engraftment,da,acro_MSC
+10665854,NIH,2022,NIH_2021_2026,tier1,Hydrogels for hMSC delivery & engraftment,da,acro_MSC
+10362518,NIH,2022,NIH_2021_2026,tier1,Tetraspanin CD82 in muscle satellite cells quiescence and differentiation,it,muscle
+10464291,NIH,2022,NIH_2021_2026,tier2,FASEB SRC: Skeletal Muscle Stem Cells and Regeneration,de,muscle;generic
+10379572,NIH,2022,NIH_2021_2026,tier1,Blastema-independent Mechanism for Regeneration in Salamanders,de,animal_model
+10443739,NIH,2022,NIH_2021_2026,tier1,Spermatogonial Stem Cell Maintenance,it,germ;generic
+10141276,NIH,2022,NIH_2021_2026,tier2,Frontiers in Stem Cells and Regeneration Course,de,generic
+10386874,NIH,2022,NIH_2021_2026,tier1,Neurotransmitter signaling controls stem cell fate,it,generic
+10439768,NIH,2022,NIH_2021_2026,tier1,Hematopoietic stem cell gene therapy for infantile neuronal ceroid lipofuscinosis,it,HSC;generic
+10604551,NIH,2022,NIH_2021_2026,tier2,Transcriptional regulation of progenitor cell fate in craniofacial ligament regeneration,it,T1
+10429511,NIH,2022,NIH_2021_2026,tier2,A multi-stem cell basis for Craniosynostosis,it,generic
+10553608,NIH,2022,NIH_2021_2026,tier2,Extensible Collagen Hydrogels for Cartilage Tissue Engineering,da,T2
+10316190,NIH,2022,NIH_2021_2026,tier2,Transgenic & ES Cell,ca,ESC
+10341052,NIH,2022,NIH_2021_2026,tier1,Adipose progenitor cell dynamics,it,T1
+10405085,NIH,2022,NIH_2021_2026,tier1,Gene regulation for stem cell differentiation,it,generic
+10629691,NIH,2022,NIH_2021_2026,tier1,Gene regulation for stem cell differentiation,it,generic
+10370437,NIH,2022,NIH_2021_2026,tier1,Engineering microscale hydrogel deposition to direct single stem cell differentiation,it,generic
+10582026,NIH,2022,NIH_2021_2026,tier1,Engineering microscale hydrogel deposition to direct single stem cell differentiation,it,generic
+10492250,NIH,2022,NIH_2021_2026,tier1,Mitochondrial dynamics in spermatogonial differentiation,it,germ
+10323256,NIH,2022,NIH_2021_2026,tier1,Control of spermatogonial stem cell formation,it,germ;generic
+10594741,NIH,2022,NIH_2021_2026,tier1,BIOLOGICAL EMBEDDING OF SOCIAL DISADVANTAGE IN HUMAN STEM CELLS: IMPLICATIONS FOR HEALTH DISPARITIES,de,generic
+10414035,NIH,2022,NIH_2021_2026,tier2,Modeling genetic risk for epilepsy using IPSC and animal models.,da,iPSC
+10373981,NIH,2022,NIH_2021_2026,tier1,iPSC-derived Neurovascular Organoids,ca,iPSC
+10683029,NIH,2022,NIH_2021_2026,tier1,iPSC-derived Neurovascular Organoids,ca,iPSC
+10458526,NIH,2022,NIH_2021_2026,tier2,Neural stem cells proteomic contribution to glioblastoma malignancy,it,NSC;generic
+10441343,NIH,2022,NIH_2021_2026,tier1,Piezo1 in neural stem cell mechano-regulation,it,NSC;generic
+10691970,NIH,2022,NIH_2021_2026,tier2,Human pluripotent stem cells,ro,pluripotency;generic
+10483956,NIH,2022,NIH_2021_2026,tier2,Neural Stem Cell Extracellular Vesicle Treatment for Traumatic Brain Injury,ro,NSC;generic
+10708659,NIH,2022,NIH_2021_2026,tier2,Neurodifferentiation/Stem Cell Unit,it,generic
+10584374,NIH,2023,NIH_2021_2026,tier1,Stem cell-derived exosomes to ameliorate chemobrain,it,generic
+10551284,NIH,2023,NIH_2021_2026,tier1,Leukemia stem cell regulation and resistance,it,CSC;generic
+10926523,NIH,2023,NIH_2021_2026,tier2,Adult pluripotent stem cell specification during planarian embryogenesis,ro,pluripotency;generic
+10611878,NIH,2023,NIH_2021_2026,tier1,Modeling Retinoblastoma Initiation Using 3D-Retinal Organoids,it,anchor_entity;entity_dict
+10722045,NIH,2023,NIH_2021_2026,tier1,Eradicating leukemic stem cells in juvenile myelomonocytic leukemia,fr,CSC;generic
+10893658,NIH,2023,NIH_2021_2026,tier2,FURTHER DEVELOPMENT OF IPSC-BASED VACCINE FOR COLON CANCER PREVENTION,de,iPSC
+10660687,NIH,2023,NIH_2021_2026,tier1,Dissecting stress granule dependencies in leukemia stem cells,fr,CSC;generic
+10594844,NIH,2023,NIH_2021_2026,tier1,Placental Organoids to Model Preeclampsia,ca,anchor_entity;entity_dict
+10545033,NIH,2023,NIH_2021_2026,tier2,Lung Allograft Stem Cell Regeneration and Immune Destruction,de,generic
+10660334,NIH,2023,NIH_2021_2026,tier1,Intestinal microbiome restoration in allogeneic stem cell transplantation,it,generic
+10560727,NIH,2023,NIH_2021_2026,tier1,Defining PRC2 complex epigenomic control in alveolar progenitor cells,it,organ_specific
+10594510,NIH,2023,NIH_2021_2026,tier1,Modeling Alzheimer's disease genetic variants in hiPSC,nl,acro_iPSC
+10707397,NIH,2023,NIH_2021_2026,tier1,Stem Cell Integral Membrane Transporter ABCB5 and Dermal Regeneration,de,generic
+10667452,NIH,2023,NIH_2021_2026,tier2,Human iPSC Models Core,ca,iPSC
+10615175,NIH,2023,NIH_2021_2026,tier2,iPSC,tl,iPSC
+10645013,NIH,2023,NIH_2021_2026,tier1,Using donor dendritic cells to optimize GvHD and GvL in allogeneic stem cell transplantation,it,generic
+10592777,NIH,2023,NIH_2021_2026,tier1,Bat pluripotent stem cells as a novel experimental system,ca,pluripotency;generic
+10570269,NIH,2023,NIH_2021_2026,tier1,Ex vivo expansion of skeletal muscle satellite cells,it,muscle
+10553618,NIH,2023,NIH_2021_2026,tier1,Blastema-independent Mechanism for Regeneration in Salamanders,de,animal_model
+10612942,NIH,2023,NIH_2021_2026,tier1,Spermatogonial Stem Cell Maintenance,it,germ;generic
+10646136,NIH,2023,NIH_2021_2026,tier2,Frontiers in Stem Cells and Regeneration Course,de,generic
+10656855,NIH,2023,NIH_2021_2026,tier1,Epigenetic control of spermatogonial stem cell self-renewal,it,germ;generic
+10709889,NIH,2023,NIH_2021_2026,tier2,Transcriptional regulation of progenitor cell fate in craniofacial ligament regeneration,it,T1
+10571841,NIH,2023,NIH_2021_2026,tier2,A multi-stem cell basis for Craniosynostosis,it,generic
+10795693,NIH,2023,NIH_2021_2026,tier1,Blending Dentin to Dentin:  Biometric Hydrogels for Dentin Tissue Engineering,nl,T2
+10669263,NIH,2023,NIH_2021_2026,tier2,Extensible Collagen Hydrogels for Cartilage Tissue Engineering,da,T2
+10630103,NIH,2023,NIH_2021_2026,tier1,Gene regulation for stem cell differentiation,it,generic
+10725041,NIH,2023,NIH_2021_2026,tier1,Gene regulation for stem cell differentiation,it,generic
+10548197,NIH,2023,NIH_2021_2026,tier1,Engineering microscale hydrogel deposition to direct single stem cell differentiation,it,generic
+10685938,NIH,2023,NIH_2021_2026,tier1,Mitochondrial dynamics in spermatogonial differentiation,it,germ
+10710216,NIH,2023,NIH_2021_2026,tier1,BIOLOGICAL EMBEDDING OF SOCIAL DISADVANTAGE IN HUMAN STEM CELLS: IMPLICATIONS FOR HEALTH DISPARITIES,de,generic
+10641806,NIH,2023,NIH_2021_2026,tier2,Modeling genetic risk for epilepsy using IPSC and animal models.,da,iPSC
+10599940,NIH,2023,NIH_2021_2026,tier1,iPSC-derived Neurovascular Organoids,ca,iPSC
+10775461,NIH,2023,NIH_2021_2026,tier1,iPSC-derived Neurovascular Organoids,ca,iPSC
+10930592,NIH,2023,NIH_2021_2026,tier2,Human pluripotent stem cells,ro,pluripotency;generic
+10916077,NIH,2023,NIH_2021_2026,tier2,Neurodifferentiation/Stem Cell Unit,it,generic
+10816899,NIH,2023,NIH_2021_2026,tier1,SCH: Al-driven Flexible Electronics for Cardiac Organoid Maturation,ca,T2
+10575092,NIH,2023,NIH_2021_2026,tier1,Targeting beta1 integrin in JAK2V617F+ stem cells,de,generic
+10808059,NIH,2024,NIH_2021_2026,tier1,Stem cell-derived exosomes to ameliorate chemobrain,it,generic
+10772976,NIH,2024,NIH_2021_2026,tier1,Leukemia stem cell regulation and resistance,it,CSC;generic
+11195485,NIH,2024,NIH_2021_2026,tier2,PREDICTIVE DRUG TESTING IN ORGANOID MODELS,de,T2
+10834132,NIH,2024,NIH_2021_2026,tier1,Modeling Retinoblastoma Initiation Using 3D-Retinal Organoids,it,anchor_entity;entity_dict
+10873251,NIH,2024,NIH_2021_2026,tier1,Eradicating leukemic stem cells in juvenile myelomonocytic leukemia,fr,CSC;generic
+10982682,NIH,2024,NIH_2021_2026,tier1,Targeting Glioblastoma Stem Cells,sv,generic
+11330379,NIH,2024,NIH_2021_2026,tier1,Targeting Glioblastoma Stem Cells,sv,generic
+11046957,NIH,2024,NIH_2021_2026,tier2,PROSPECT - Stem cell models,ca,generic
+10877718,NIH,2024,NIH_2021_2026,tier1,Dissecting stress granule dependencies in leukemia stem cells,fr,CSC;generic
+10786890,NIH,2024,NIH_2021_2026,tier1,Stem cell approaches to normal tension glaucoma,it,generic
+10827103,NIH,2024,NIH_2021_2026,tier1,In vivo hematopoietic stem cell genetic modification by viral particles,it,HSC;generic
+10802105,NIH,2024,NIH_2021_2026,tier2,REGULATION OF BONE MARROW MESENCHYMAL STEM CELLS BY VCAM1,de,MSC;generic
+10748388,NIH,2024,NIH_2021_2026,tier1,Placental Organoids to Model Preeclampsia,ca,anchor_entity;entity_dict
+11004179,NIH,2024,NIH_2021_2026,tier1,Lung Allograft Stem Cell Regeneration and Immune Destruction,de,generic
+10903198,NIH,2024,NIH_2021_2026,tier2,Stem Cell Model of Varicose Veins,de,generic
+10823927,NIH,2024,NIH_2021_2026,tier1,Erythroid Self-Renewal,cy,T1
+10824345,NIH,2024,NIH_2021_2026,tier1,Intestinal microbiome restoration in allogeneic stem cell transplantation,it,generic
+10828111,NIH,2024,NIH_2021_2026,tier2,Stem Cells and Regeneration,de,generic
+10752611,NIH,2024,NIH_2021_2026,tier1,Defining PRC2 complex epigenomic control in alveolar progenitor cells,it,organ_specific
+10801170,NIH,2024,NIH_2021_2026,tier1,Neural Stem Cell Aging and Neurodegeneration,de,NSC;generic
+10884378,NIH,2024,NIH_2021_2026,tier1,Stem Cell Integral Membrane Transporter ABCB5 and Dermal Regeneration,de,generic
+10850849,NIH,2024,NIH_2021_2026,tier2,Human iPSC Models Core,ca,iPSC
+10867184,NIH,2024,NIH_2021_2026,tier2,Core I: iPSC Core,it,iPSC
+11170828,NIH,2024,NIH_2021_2026,tier1,"Glutamine-driven ""bidirectional"" metabolism regulates muscle stem cell function",fr,muscle;generic
+10896196,NIH,2024,NIH_2021_2026,tier1,Using donor dendritic cells to optimize GvHD and GvL in allogeneic stem cell transplantation,it,generic
+10906740,NIH,2024,NIH_2021_2026,tier1,Bat pluripotent stem cells as a novel experimental system,ca,pluripotency;generic
+10825601,NIH,2024,NIH_2021_2026,tier1,Spermatogonial Stem Cell Maintenance,it,germ;generic
+10895105,NIH,2024,NIH_2021_2026,tier1,A skeletal stem cell orchestrating limb regeneration,da,generic
+10832093,NIH,2024,NIH_2021_2026,tier2,Frontiers in Stem Cells and Regeneration Course,de,generic
+10854935,NIH,2024,NIH_2021_2026,tier1,Epigenetic control of spermatogonial stem cell self-renewal,it,germ;generic
+11219860,NIH,2024,NIH_2021_2026,tier2,TRANSCRIPTOME PROFILING IN BAIN TYPE X-LINKED MENTAL RETARDATION SYNDROME (MRXSB) PATIENT'S IPSC-GENERATED BRAIN ORGANIODS BY USING SCRNA-SEQ,de,iPSC
+10981671,NIH,2024,NIH_2021_2026,tier1,Engineering multi-lineage inner ear organoids,no,anchor_entity;entity_dict
+10908411,NIH,2024,NIH_2021_2026,tier2,Transcriptional regulation of progenitor cell fate in craniofacial ligament regeneration,it,T1
+10878019,NIH,2024,NIH_2021_2026,tier1,Regulation of dental pulp stem cell fate,it,organ_specific;generic
+10944412,NIH,2024,NIH_2021_2026,tier1,Extracellular matrix in vertebrate hematopoietic stem cell specification,ro,HSC;generic
+11018912,NIH,2024,NIH_2021_2026,tier1,Skeletal heterogeneity of bone marrow stress responses.,no,T2
+10761721,NIH,2024,NIH_2021_2026,tier1,Engineering microscale hydrogel deposition to direct single stem cell differentiation,it,generic
+10895967,NIH,2024,NIH_2021_2026,tier1,Mitochondrial dynamics in spermatogonial differentiation,it,germ
+10862390,NIH,2024,NIH_2021_2026,tier2,Neurodevelopmental Stem Cell core,it,generic
+10873922,NIH,2024,NIH_2021_2026,tier1,BIOLOGICAL EMBEDDING OF SOCIAL DISADVANTAGE IN HUMAN STEM CELLS: IMPLICATIONS FOR HEALTH DISPARITIES,de,generic
+10889240,NIH,2024,NIH_2021_2026,tier2,Modeling genetic risk for epilepsy using IPSC and animal models.,da,iPSC
+10814345,NIH,2024,NIH_2021_2026,tier1,iPSC-derived Neurovascular Organoids,ca,iPSC
+11194865,NIH,2024,NIH_2021_2026,tier2,Human pluripotent stem cells,ro,pluripotency;generic
+10816836,NIH,2024,NIH_2021_2026,tier1,Patterned optogenetic neuromodulation to reprogram glioma stem cells,it,generic
+10626952,NIH,2024,NIH_2021_2026,tier2,Neural Stem Cell Extracellular Vesicle Treatment for Traumatic Brain Injury,ro,NSC;generic
+11194876,NIH,2024,NIH_2021_2026,tier2,Neurodifferentiation/Stem Cell Unit,it,generic
+10892985,NIH,2024,NIH_2021_2026,tier1,SCH: Al-driven Flexible Electronics for Cardiac Organoid Maturation,ca,T2
+11216565,NIH,2024,NIH_2021_2026,tier2,FORUM ON REGENERATIVE MEDICINE - Aging,tl,T2
+10754908,NIH,2024,NIH_2021_2026,tier1,Targeting beta1 integrin in JAK2V617F+ stem cells,de,generic
+11412143,NIH,2025,NIH_2021_2026,tier2,3D neural spheroid models,it,T2
+11039931,NIH,2025,NIH_2021_2026,tier1,Stem cell-derived exosomes to ameliorate chemobrain,it,generic
+11014050,NIH,2025,NIH_2021_2026,tier1,Leukemia stem cell regulation and resistance,it,CSC;generic
+11239192,NIH,2025,NIH_2021_2026,tier2,PROSPECT - Stem cell models,ca,generic
+11123333,NIH,2025,NIH_2021_2026,tier1,Dissecting stress granule dependencies in leukemia stem cells,fr,CSC;generic
+11047948,NIH,2025,NIH_2021_2026,tier1,Alloimmune-compatible stem cells for ocular diseases,fr,generic
+11004256,NIH,2025,NIH_2021_2026,tier1,Stem cell approaches to normal tension glaucoma,it,generic
+11189727,NIH,2025,NIH_2021_2026,tier1,In vivo hematopoietic stem cell genetic modification by viral particles,it,HSC;generic
+10987020,NIH,2025,NIH_2021_2026,tier2,REGULATION OF BONE MARROW MESENCHYMAL STEM CELLS BY VCAM1,de,MSC;generic
+11001931,NIH,2025,NIH_2021_2026,tier1,Placental Organoids to Model Preeclampsia,ca,anchor_entity;entity_dict
+11380084,NIH,2025,NIH_2021_2026,tier2,BIOREPOSITORY OF LUNG DISEASE-SPECIFIC HUMAN INDUCED PLURIPOTENT STEM CELLS (BHIPSC-LUNG). IPSC TASK AREA B - SCIENTIFIC PROJECTS,de,pluripotency;iPSC;generic
+11114033,NIH,2025,NIH_2021_2026,tier1,Lung Allograft Stem Cell Regeneration and Immune Destruction,de,generic
+11138605,NIH,2025,NIH_2021_2026,tier1,Erythroid Self-Renewal,cy,T1
+11092862,NIH,2025,NIH_2021_2026,tier1,Intestinal microbiome restoration in allogeneic stem cell transplantation,it,generic
+10983305,NIH,2025,NIH_2021_2026,tier1,Defining PRC2 complex epigenomic control in alveolar progenitor cells,it,organ_specific
+11037927,NIH,2025,NIH_2021_2026,tier1,Neural Stem Cell Aging and Neurodegeneration,de,NSC;generic
+11112478,NIH,2025,NIH_2021_2026,tier1,Stem Cell Integral Membrane Transporter ABCB5 and Dermal Regeneration,de,generic
+11105811,NIH,2025,NIH_2021_2026,tier2,Human iPSC Models Core,ca,iPSC
+11113945,NIH,2025,NIH_2021_2026,tier2,Core I: iPSC Core,it,iPSC
+11064839,NIH,2025,NIH_2021_2026,tier1,A skeletal stem cell orchestrating limb regeneration,da,generic
+11050840,NIH,2025,NIH_2021_2026,tier1,Spermatogonial stem cell transplantation and culture in patients,it,germ;generic
+11065547,NIH,2025,NIH_2021_2026,tier1,Epigenetic control of spermatogonial stem cell self-renewal,it,germ;generic
+11191013,NIH,2025,NIH_2021_2026,tier1,Engineering multi-lineage inner ear organoids,no,anchor_entity;entity_dict
+11114023,NIH,2025,NIH_2021_2026,tier1,Engineering multi-lineage inner ear organoids,no,anchor_entity;entity_dict
+11077876,NIH,2025,NIH_2021_2026,tier1,Regulation of dental pulp stem cell fate,it,organ_specific;generic
+11167752,NIH,2025,NIH_2021_2026,tier1,Extracellular matrix in vertebrate hematopoietic stem cell specification,ro,HSC;generic
+11194461,NIH,2025,NIH_2021_2026,tier1,Skeletal heterogeneity of bone marrow stress responses.,no,T2
+11021358,NIH,2025,NIH_2021_2026,tier1,Vasculogenic Regenerative Medicine Technology,ro,T2
+11165461,NIH,2025,NIH_2021_2026,tier2,How do stem cells decode proto-oncogenic Ras signaling to eliminate hyper-proliferative cells in vivo?,it,generic
+11091071,NIH,2025,NIH_2021_2026,tier1,Epigenetic gene regulation for stem cell fates,da,generic
+11158885,NIH,2025,NIH_2021_2026,tier1,Mitochondrial dynamics in spermatogonial differentiation,it,germ
+11077247,NIH,2025,NIH_2021_2026,tier2,Neurodevelopmental Stem Cell core,it,generic
+11134415,NIH,2025,NIH_2021_2026,tier1,BIOLOGICAL EMBEDDING OF CONTEXTUAL FACTORS IN HUMAN STEM CELLS: IMPLICATIONS FOR POPULATION HEALTH DIFFERENCES,de,generic
+11407209,NIH,2025,NIH_2021_2026,tier2,Human pluripotent stem cells,ro,pluripotency;generic
+11196574,NIH,2025,NIH_2021_2026,tier2,Glioblastoma stem cell vaccine for the prevention and control of glioblastoma,it,generic
+11418656,NIH,2025,NIH_2021_2026,tier2,Neurodifferentiation/Stem Cell Unit,it,generic
+11097336,NIH,2025,NIH_2021_2026,tier1,SCH: Al-driven Flexible Electronics for Cardiac Organoid Maturation,ca,T2
+11262900,NIH,2026,NIH_2021_2026,tier1,Stem cell-derived exosomes to ameliorate chemobrain,it,generic
+11176350,NIH,2026,NIH_2021_2026,tier1,Targeting Glioblastoma Stem Cells,sv,generic
+11384137,NIH,2026,NIH_2021_2026,tier1,Dissecting stress granule dependencies in leukemia stem cells,fr,CSC;generic
+11514463,NIH,2026,NIH_2021_2026,tier2,PROSPECT - Stem cell models,ca,generic
+11251986,NIH,2026,NIH_2021_2026,tier1,Alloimmune-compatible stem cells for ocular diseases,fr,generic
+11390169,NIH,2026,NIH_2021_2026,tier1,iPSC-derived retina,da,iPSC
+11248035,NIH,2026,NIH_2021_2026,tier1,Placental Organoids to Model Preeclampsia,ca,anchor_entity;entity_dict
+11328824,NIH,2026,NIH_2021_2026,tier1,Lung Allograft Stem Cell Regeneration and Immune Destruction,de,generic
+11332270,NIH,2026,NIH_2021_2026,tier1,Intestinal microbiome restoration in allogeneic stem cell transplantation,it,generic
+11233269,NIH,2026,NIH_2021_2026,tier1,Defining PRC2 complex epigenomic control in alveolar progenitor cells,it,organ_specific
+11238554,NIH,2026,NIH_2021_2026,tier1,Neural Stem Cell Aging and Neurodegeneration,de,NSC;generic
+11378144,NIH,2026,NIH_2021_2026,tier2,Core I: iPSC Core,it,iPSC
+11380418,NIH,2026,NIH_2021_2026,tier1,Syndecan-4 regulates satellite cell activity via dynamic multiprotein complexes,ro,muscle
+11318361,NIH,2026,NIH_2021_2026,tier2,Mechanosensation in Muscle-Resident Mesenchymal Stromal Cells during Regeneration,de,MSC
+11321479,NIH,2026,NIH_2021_2026,tier2,Skeletal Muscle Stem Cells and Regeneration,de,muscle;generic
+11293137,NIH,2026,NIH_2021_2026,tier1,Transposable Elements as Mechano-Response Enhancer Elements Regulating hESC Fate,ca,acro_ESC
+11312588,NIH,2026,NIH_2021_2026,tier1,A skeletal stem cell orchestrating limb regeneration,da,generic
+11345160,NIH,2026,NIH_2021_2026,tier1,Spermatogonial stem cell transplantation and culture in patients,it,germ;generic
+11319011,NIH,2026,NIH_2021_2026,tier1,Epigenetic control of spermatogonial stem cell self-renewal,it,germ;generic
+11359592,NIH,2026,NIH_2021_2026,tier1,Engineering multi-lineage inner ear organoids,no,anchor_entity;entity_dict
+11307073,NIH,2026,NIH_2021_2026,tier1,Regulation of dental pulp stem cell fate,it,organ_specific;generic
+11360727,NIH,2026,NIH_2021_2026,tier1,Extracellular matrix in vertebrate hematopoietic stem cell specification,ro,HSC;generic
+11366875,NIH,2026,NIH_2021_2026,tier1,Engineering human islet-like organoids to treat diabetes,af,anchor_entity;entity_dict
+11352641,NIH,2026,NIH_2021_2026,tier1,Skeletal heterogeneity of bone marrow stress responses.,no,T2
+11242021,NIH,2026,NIH_2021_2026,tier1,Vasculogenic Regenerative Medicine Technology,ro,T2
+11345377,NIH,2026,NIH_2021_2026,tier1,Epigenetic gene regulation for stem cell fates,da,generic
+11418333,NIH,2026,NIH_2021_2026,tier2,Neurodevelopmental Stem Cell core,it,generic
+11370134,NIH,2026,NIH_2021_2026,tier1,SCH: Al-driven Flexible Electronics for Cardiac Organoid Maturation,ca,T2
+753186,CORDIS,2017,H2020,tier2,FLEXOELECTRIC SCAFFOLDS FOR BONE TISSUE ENGINEERING,de,T2
+843499,CORDIS,2019,H2020,tier2,Intracellular ERK signalling dynamics mediated epidermal stem cell fate control,it,epithelial_skin;generic
+850691,CORDIS,2020,H2020,tier1,Retina Organoid Mechanobiology,es,T2
+101040951,CORDIS,2022,HE,tier1,Radial Glia as Neurodevelopmental Mediators Of Gut Microbiota Signals,ca,T1
+101123031,CORDIS,2023,HE,tier2,AI Organoid Image Analysis,tl,T2
+101161296,CORDIS,2024,HE,tier1,Nanorobotic microgels to control stem cell fate,it,generic

@@ -1,0 +1,147 @@
+{
+  "vocab_version": "vocab_v3.2_2026-07-24",
+  "generated": "2026-07-23 12:42:02",
+  "era_def": {
+    "NIH_2014_2020": "NIH 伪时代1 = FY2014–2020(对齐 H2020 时代;含 2014–2016 全段)",
+    "NIH_2021_2026": "NIH 伪时代2 = FY2021–2026(对齐 Horizon Europe 时代;2022 规模化作敏感性)",
+    "H2020/HE": "CORDIS 框架归属(project.csv frameworkProgramme 字段归一;12 条误植 call 码记录已归位)"
+  },
+  "n_total": 992378,
+  "by_system_layer": {
+    "('CORDIS', 'core')": 290,
+    "('CORDIS', 'd1_pool')": 2539,
+    "('CORDIS', 'flag')": 191,
+    "('CORDIS', 'out')": 54897,
+    "('NIH', 'core')": 13659,
+    "('NIH', 'd1_pool')": 97636,
+    "('NIH', 'flag')": 4417,
+    "('NIH', 'out')": 818749
+  },
+  "by_system_era_layer": {
+    "('CORDIS', 'H2020', 'core')": 195,
+    "('CORDIS', 'H2020', 'd1_pool')": 1672,
+    "('CORDIS', 'H2020', 'flag')": 109,
+    "('CORDIS', 'H2020', 'out')": 33413,
+    "('CORDIS', 'HE', 'core')": 95,
+    "('CORDIS', 'HE', 'd1_pool')": 867,
+    "('CORDIS', 'HE', 'flag')": 82,
+    "('CORDIS', 'HE', 'out')": 21484,
+    "('NIH', 'NIH_2014_2020', 'core')": 8119,
+    "('NIH', 'NIH_2014_2020', 'd1_pool')": 46897,
+    "('NIH', 'NIH_2014_2020', 'flag')": 1864,
+    "('NIH', 'NIH_2014_2020', 'out')": 445977,
+    "('NIH', 'NIH_2021_2026', 'core')": 5540,
+    "('NIH', 'NIH_2021_2026', 'd1_pool')": 50739,
+    "('NIH', 'NIH_2021_2026', 'flag')": 2553,
+    "('NIH', 'NIH_2021_2026', 'out')": 372772
+  },
+  "t0_class_top": {
+    "generic": 4157,
+    "HSC;generic": 1482,
+    "iPSC": 1194,
+    "CSC;generic": 701,
+    "MSC;generic": 507,
+    "NSC;generic": 490,
+    "pluripotency;generic": 470,
+    "ISC;generic": 412,
+    "pluripotency;iPSC;generic": 370,
+    "pluripotency": 316,
+    "epithelial_skin;generic": 282,
+    "HSC": 249,
+    "muscle;generic": 221,
+    "ESC;generic": 203,
+    "CSC": 195,
+    "MSC": 144,
+    "organ_specific": 142,
+    "muscle": 139,
+    "NSC": 112,
+    "transplant;generic": 105
+  },
+  "conflict_n": 10,
+  "excl_rules": {
+    "red": 15182,
+    "nsclc": 685,
+    "brainstem": 546,
+    "stem_edu": 79,
+    "conflict": 10,
+    "non_bio": 9,
+    "rna_loop": 6,
+    "astro": 3
+  },
+  "anchor_capture": {
+    "nih_trackA_captured_by_title": 12941,
+    "nih_trackA_total": 93719,
+    "cordis_trackA_captured_by_title": 222,
+    "cordis_trackA_total": 2698
+  },
+  "abstract_channel": {
+    "out_with_abstract_hit": 2043
+  },
+  "nonascii_candidates": 1,
+  "s4b_entity_channel": {
+    "conv_d1_to_core": 15,
+    "conv_d1_to_flag": 504,
+    "out_entity_candidates": 1,
+    "dict_names_total": 123,
+    "dict_names_used_core": 79,
+    "dict_names_used_flag": 7,
+    "dict_names_filtered_out": 37,
+    "layer_after": {
+      "out": 873646,
+      "d1_pool": 100175,
+      "core": 13949,
+      "flag": 4608
+    }
+  },
+  "enrichment_flags": {
+    "vocab_version": "vocab_v3.2_2026-07-24",
+    "gene_edit": {
+      "core+flag": 179,
+      "delta_vs_v31": 0,
+      "by_layer": {
+        "core": 130,
+        "flag": 49,
+        "d1_pool": 0,
+        "out": 0
+      }
+    },
+    "reprog_method": {
+      "core+flag": 2,
+      "delta_vs_v31": 0,
+      "by_layer": {
+        "core": 2,
+        "flag": 0,
+        "d1_pool": 0,
+        "out": 0
+      }
+    },
+    "chem_reprog": {
+      "core+flag": 1,
+      "by_layer": {
+        "core": 1,
+        "flag": 0,
+        "d1_pool": 0,
+        "out": 0
+      }
+    },
+    "exosome": {
+      "core+flag": 257,
+      "by_layer": {
+        "core": 211,
+        "flag": 46,
+        "d1_pool": 0,
+        "out": 0
+      }
+    },
+    "universal_hypoimmune": {
+      "core+flag": 22,
+      "by_layer": {
+        "core": 13,
+        "flag": 9,
+        "d1_pool": 0,
+        "out": 0
+      }
+    },
+    "note": "v3.2 五组(筛选稿 §4.6);标题-only 下界,完整分层延至 B1 全文层;PASTE 大小写敏感(大写词边界);EV/B2M/CIITA 按共现/大写守卫"
+  }
+}

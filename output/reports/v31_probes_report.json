@@ -1,0 +1,906 @@
+{
+  "created": "2026-07-27T20:03:03.378336",
+  "probe1_redline_l3_audit": {
+    "n_red": 15182,
+    "total": {
+      "n": 15182,
+      "post_sum": 213.7,
+      "n_post_gt_0.5": 199,
+      "n_post_gt_0.1": 218,
+      "n_t0_title": 35,
+      "post_q50": 0.0001,
+      "post_q90": 0.0001
+    },
+    "t0_recomputed_n": 35,
+    "t0_red_block": {
+      "n": 35,
+      "post_sum": 31.4,
+      "n_post_gt_0.5": 31,
+      "n_post_gt_0.1": 32,
+      "n_t0_title": 35,
+      "post_q50": 1.0,
+      "post_q90": 1.0
+    },
+    "by_rule_word": {
+      "algae": {
+        "n": 66,
+        "post_sum": 0.0,
+        "n_post_gt_0.5": 0,
+        "n_post_gt_0.1": 0,
+        "n_t0_title": 0,
+        "post_q50": 0.0001,
+        "post_q90": 0.0004
+      },
+      "arabidopsis": {
+        "n": 211,
+        "post_sum": 15.1,
+        "n_post_gt_0.5": 15,
+        "n_post_gt_0.1": 16,
+        "n_t0_title": 5,
+        "post_q50": 0.0001,
+        "post_q90": 0.0559
+      },
+      "bacteria": {
+        "n": 1992,
+        "post_sum": 15.8,
+        "n_post_gt_0.5": 14,
+        "n_post_gt_0.1": 15,
+        "n_t0_title": 0,
+        "post_q50": 0.0001,
+        "post_q90": 0.0001
+      },
+      "bacterial": {
+        "n": 4367,
+        "post_sum": 28.1,
+        "n_post_gt_0.5": 24,
+        "n_post_gt_0.1": 31,
+        "n_t0_title": 7,
+        "post_q50": 0.0001,
+        "post_q90": 0.0001
+      },
+      "cambium": {
+        "n": 1,
+        "post_sum": 0.5,
+        "n_post_gt_0.5": 1,
+        "n_post_gt_0.1": 1,
+        "n_t0_title": 0,
+        "post_q50": 0.5052,
+        "post_q90": 0.5052
+      },
+      "crop": {
+        "n": 95,
+        "post_sum": 0.5,
+        "n_post_gt_0.5": 1,
+        "n_post_gt_0.1": 1,
+        "n_t0_title": 0,
+        "post_q50": 0.0001,
+        "post_q90": 0.0004
+      },
+      "fungal": {
+        "n": 943,
+        "post_sum": 25.1,
+        "n_post_gt_0.5": 23,
+        "n_post_gt_0.1": 25,
+        "n_t0_title": 0,
+        "post_q50": 0.0001,
+        "post_q90": 0.0001
+      },
+      "fungus": {
+        "n": 25,
+        "post_sum": 2.0,
+        "n_post_gt_0.5": 2,
+        "n_post_gt_0.1": 2,
+        "n_t0_title": 0,
+        "post_q50": 0.0001,
+        "post_q90": 0.0004
+      },
+      "maize": {
+        "n": 15,
+        "post_sum": 0.3,
+        "n_post_gt_0.5": 0,
+        "n_post_gt_0.1": 0,
+        "n_t0_title": 0,
+        "post_q50": 0.0004,
+        "post_q90": 0.0767
+      },
+      "meristem": {
+        "n": 5,
+        "post_sum": 4.0,
+        "n_post_gt_0.5": 4,
+        "n_post_gt_0.1": 4,
+        "n_t0_title": 4,
+        "post_q50": 1.0,
+        "post_q90": 1.0
+      },
+      "microbial": {
+        "n": 2723,
+        "post_sum": 32.4,
+        "n_post_gt_0.5": 29,
+        "n_post_gt_0.1": 34,
+        "n_t0_title": 1,
+        "post_q50": 0.0001,
+        "post_q90": 0.0001
+      },
+      "moss": {
+        "n": 11,
+        "post_sum": 0.0,
+        "n_post_gt_0.5": 0,
+        "n_post_gt_0.1": 0,
+        "n_t0_title": 0,
+        "post_q50": 0.0001,
+        "post_q90": 0.0004
+      },
+      "phloem": {
+        "n": 1,
+        "post_sum": 0.0,
+        "n_post_gt_0.5": 0,
+        "n_post_gt_0.1": 0,
+        "n_t0_title": 0,
+        "post_q50": 0.0001,
+        "post_q90": 0.0001
+      },
+      "phytoplankton": {
+        "n": 20,
+        "post_sum": 0.0,
+        "n_post_gt_0.5": 0,
+        "n_post_gt_0.1": 0,
+        "n_t0_title": 0,
+        "post_q50": 0.0001,
+        "post_q90": 0.0004
+      },
+      "plant": {
+        "n": 906,
+        "post_sum": 27.7,
+        "n_post_gt_0.5": 27,
+        "n_post_gt_0.1": 30,
+        "n_t0_title": 13,
+        "post_q50": 0.0001,
+        "post_q90": 0.0004
+      },
+      "plants": {
+        "n": 348,
+        "post_sum": 18.5,
+        "n_post_gt_0.5": 18,
+        "n_post_gt_0.1": 18,
+        "n_t0_title": 1,
+        "post_q50": 0.0001,
+        "post_q90": 0.0004
+      },
+      "pollen tube": {
+        "n": 1,
+        "post_sum": 0.0,
+        "n_post_gt_0.5": 0,
+        "n_post_gt_0.1": 0,
+        "n_t0_title": 0,
+        "post_q50": 0.0001,
+        "post_q90": 0.0001
+      },
+      "rice": {
+        "n": 49,
+        "post_sum": 5.0,
+        "n_post_gt_0.5": 5,
+        "n_post_gt_0.1": 5,
+        "n_t0_title": 0,
+        "post_q50": 0.0001,
+        "post_q90": 0.1995
+      },
+      "shoot apical": {
+        "n": 4,
+        "post_sum": 3.8,
+        "n_post_gt_0.5": 4,
+        "n_post_gt_0.1": 4,
+        "n_t0_title": 1,
+        "post_q50": 0.9997,
+        "post_q90": 1.0
+      },
+      "tobacco": {
+        "n": 2195,
+        "post_sum": 5.3,
+        "n_post_gt_0.5": 4,
+        "n_post_gt_0.1": 4,
+        "n_t0_title": 0,
+        "post_q50": 0.0001,
+        "post_q90": 0.0001
+      },
+      "wheat": {
+        "n": 38,
+        "post_sum": 0.0,
+        "n_post_gt_0.5": 0,
+        "n_post_gt_0.1": 0,
+        "n_t0_title": 0,
+        "post_q50": 0.0001,
+        "post_q90": 0.0004
+      },
+      "xylem": {
+        "n": 2,
+        "post_sum": 0.0,
+        "n_post_gt_0.5": 0,
+        "n_post_gt_0.1": 0,
+        "n_t0_title": 0,
+        "post_q50": 0.0002,
+        "post_q90": 0.0004
+      },
+      "yeast": {
+        "n": 1164,
+        "post_sum": 29.6,
+        "n_post_gt_0.5": 28,
+        "n_post_gt_0.1": 28,
+        "n_t0_title": 3,
+        "post_q50": 0.0001,
+        "post_q90": 0.0001
+      }
+    },
+    "top15_posterior": [
+      {
+        "record_id": "101147406",
+        "rule_word": "plant",
+        "post_M1_era": 0.9999998211860657,
+        "title": "Investigation of host factors regulating virus proliferation in plant stem cells and germline"
+      },
+      {
+        "record_id": "101276624",
+        "rule_word": "shoot apical",
+        "post_M1_era": 0.9999998211860657,
+        "title": "Linking Brassinosteroid Signaling to Stem Cell Homeostasis in the Shoot Apical Meristem"
+      },
+      {
+        "record_id": "8681289",
+        "rule_word": "yeast",
+        "post_M1_era": 0.9999997615814209,
+        "title": "Molecular Dissection of Synucleinopathies Using Yeast, Rodent and Human iPS Cells"
+      },
+      {
+        "record_id": "8688277",
+        "rule_word": "plant",
+        "post_M1_era": 0.9999997615814209,
+        "title": "Feedback between multiple signaling modes in control of a plant stem cell niche"
+      },
+      {
+        "record_id": "8978907",
+        "rule_word": "yeast",
+        "post_M1_era": 0.9999997615814209,
+        "title": "Developin in-vitro models of A beta toxicity:  Complementary yeast and human stem cell approaches"
+      },
+      {
+        "record_id": "8877973",
+        "rule_word": "plant",
+        "post_M1_era": 0.9999997615814209,
+        "title": "Mechanisms Controlling Cellular Differentiation and Proliferation in a Plant Stem Cell Microenvironment"
+      },
+      {
+        "record_id": "8894020",
+        "rule_word": "plant",
+        "post_M1_era": 0.9999997615814209,
+        "title": "Feedback between multiple signaling modes in control of a plant stem cell niche"
+      },
+      {
+        "record_id": "8981338",
+        "rule_word": "bacterial",
+        "post_M1_era": 0.9999997615814209,
+        "title": "Expressing humanized bacterial luciferase in stem cells: Moving beyond firefly luciferase to expand the informational capacity of animal models for regenerative medicine"
+      },
+      {
+        "record_id": "8965310",
+        "rule_word": "meristem",
+        "post_M1_era": 0.9999997615814209,
+        "title": "A novel genetic network controlling meristem initiation and stem cell patterning"
+      },
+      {
+        "record_id": "9126958",
+        "rule_word": "yeast",
+        "post_M1_era": 0.9999997615814209,
+        "title": "Developin in-vitro models of A beta toxicity:  Complementary yeast and human stem cell approaches"
+      },
+      {
+        "record_id": "9116216",
+        "rule_word": "plant",
+        "post_M1_era": 0.9999997615814209,
+        "title": "Feedback between multiple signaling modes in control of a plant stem cell niche"
+      },
+      {
+        "record_id": "9347378",
+        "rule_word": "bacterial",
+        "post_M1_era": 0.9999997615814209,
+        "title": "Expressing humanized bacterial luciferase in stem cells: Moving beyond fireflyluciferase to expand the informational capacity of animal models for regenerativemedicine"
+      },
+      {
+        "record_id": "9293317",
+        "rule_word": "meristem",
+        "post_M1_era": 0.9999997615814209,
+        "title": "A novel genetic network controlling meristem initiation and stem cell patterning"
+      },
+      {
+        "record_id": "9554997",
+        "rule_word": "bacterial",
+        "post_M1_era": 0.9999997615814209,
+        "title": "Expressing humanized bacterial luciferase in stem cells: Moving beyond fireflyluciferase to expand the informational capacity of animal models for regenerativemedicine"
+      },
+      {
+        "record_id": "9494601",
+        "rule_word": "meristem",
+        "post_M1_era": 0.9999997615814209,
+        "title": "A novel genetic network controlling meristem initiation and stem cell patterning"
+      }
+    ],
+    "note": "red 无条件排除(先于 t0);t0_recomputed=标题自证重算;高后验+t0 集=假排除主力候选,v3.1 降冲突轨评估对象"
+  },
+  "probe2_bmt_transplant_families": {
+    "families": {
+      "t0_transplant_class(现行词表)": {
+        "n_hit": 275,
+        "by_group": {
+          "G1": 275
+        },
+        "out_n": 0,
+        "out_post_sum": 0.0,
+        "out_n_post_gt_0.5": 0,
+        "sample_out_titles": []
+      },
+      "bone marrow transplant": {
+        "n_hit": 108,
+        "by_group": {
+          "G1": 55,
+          "G2": 53
+        },
+        "out_n": 0,
+        "out_post_sum": 0.0,
+        "out_n_post_gt_0.5": 0,
+        "sample_out_titles": []
+      },
+      "BMT(裸缩写,cs)": {
+        "n_hit": 168,
+        "by_group": {
+          "G2": 148,
+          "OUT": 10,
+          "G3": 6,
+          "G1": 4
+        },
+        "out_n": 10,
+        "out_post_sum": 0.0,
+        "out_n_post_gt_0.5": 0,
+        "sample_out_titles": [
+          "Parent and Family Responses to a Child Undergoing BMT During Transitions in Care",
+          "Parent and Family Responses to a Child Undergoing BMT During Transitions in Care",
+          "Mount Sinai Core Clinical Consortium for the BMT Clinical Trials Network",
+          "Using Polyclonal Tregs to Develop a Compressed BMT Regiment for Deceased Donor Islets and Kidneys",
+          "Mount Sinai Core Clinical Consortium for the BMT Clinical Trials Network"
+        ]
+      },
+      "HSCT(cs)": {
+        "n_hit": 47,
+        "by_group": {
+          "G1": 47
+        },
+        "out_n": 0,
+        "out_post_sum": 0.0,
+        "out_n_post_gt_0.5": 0,
+        "sample_out_titles": []
+      },
+      "HCT(cs)": {
+        "n_hit": 141,
+        "by_group": {
+          "G2": 90,
+          "OUT": 33,
+          "G3": 17,
+          "G1": 1
+        },
+        "out_n": 33,
+        "out_post_sum": 0.0,
+        "out_n_post_gt_0.5": 0,
+        "sample_out_titles": [
+          "Immune Mediated Disorders After Allogeneic Hematopoietic Cell Transplants (HCT)",
+          "Clinical Significance of MHC Haplotypes in HCT",
+          "Whole Genome Association Analysis of Hematopoietic Cell Transplant (HCT) Outcome",
+          "Hispanic Clinical and Translational Research Education and Career Development(HCT",
+          "Clinical Significance of MHC Haplotypes in HCT"
+        ]
+      },
+      "hematopoietic (stem) cell transplant": {
+        "n_hit": 491,
+        "by_group": {
+          "G1": 241,
+          "OUT": 121,
+          "G2": 114,
+          "G3": 15
+        },
+        "out_n": 121,
+        "out_post_sum": 0.2,
+        "out_n_post_gt_0.5": 0,
+        "sample_out_titles": [
+          "A Bedside Relational Agent to Improve Hematopoietic Cell Transplantation Outcomes in Cancer Patients",
+          "Immune Mediated Disorders After Allogeneic Hematopoietic Cell Transplants (HCT)",
+          "Genetic Basis for KIR Effects in Hematopoietic Cell Transplantation",
+          "Manipulation of Immune Responsiveness after Hematopoietic Cell Transplantation",
+          "Whole Genome Association Analysis of Hematopoietic Cell Transplant (HCT) Outcome"
+        ]
+      },
+      "marrow transplant/graft": {
+        "n_hit": 245,
+        "by_group": {
+          "G2": 176,
+          "G1": 55,
+          "OUT": 8,
+          "G3": 6
+        },
+        "out_n": 8,
+        "out_post_sum": 0.0,
+        "out_n_post_gt_0.5": 0,
+        "sample_out_titles": [
+          "The Ohio State Blood and Marrow Transplant Reseach Consortium",
+          "Blood and Marrow Transplant Clinical Research Network",
+          "The Ohio State Blood and Marrow Transplant Reseach Consortium",
+          "Blood and Marrow Transplant Clinical Research Network",
+          "The Ohio State Blood and Marrow Transplant Reseach Consortium"
+        ]
+      },
+      "cord blood transplant": {
+        "n_hit": 25,
+        "by_group": {
+          "G1": 13,
+          "G2": 12
+        },
+        "out_n": 0,
+        "out_post_sum": 0.0,
+        "out_n_post_gt_0.5": 0,
+        "sample_out_titles": []
+      },
+      "allogeneic transplant(宽)": {
+        "n_hit": 63,
+        "by_group": {
+          "G2": 53,
+          "G1": 4,
+          "G3": 3,
+          "OUT": 3
+        },
+        "out_n": 3,
+        "out_post_sum": 0.2,
+        "out_n_post_gt_0.5": 0,
+        "sample_out_titles": [
+          "Novel Intervention Approaches to Alleviate Allogeneic Transplant-Related Morbidity and Mortality",
+          "ALT-803 (IL-15/IL-15Rα-Fc) maintenance after allogeneic transplantation for AML",
+          "ALT-803 (IL-15/IL-15Rα-Fc) maintenance after allogeneic transplantation for AML"
+        ]
+      },
+      "stem cell transplant(对照,现行 G1 覆盖)": {
+        "n_hit": 546,
+        "by_group": {
+          "G1": 546
+        },
+        "out_n": 0,
+        "out_post_sum": 0.0,
+        "out_n_post_gt_0.5": 0,
+        "sample_out_titles": []
+      }
+    },
+    "t0_transplant_terms": [
+      "stem cell transplant",
+      "HSCT",
+      "hematopoietic transplant",
+      "bone marrow transplant",
+      "stem cell graft"
+    ],
+    "note": "OUT 且高后验=现行词表漏网;候选进 v3.1(transplant 组扩词或 T1 移植类)"
+  },
+  "probe3_anchor_unit_tests": {
+    "version": "anchor_unit_tests_v1_2026-07-27",
+    "n_tests": 43,
+    "n_pass": 32,
+    "violations": [
+      {
+        "id": "T1_DIRECT.reject.tic_disorder",
+        "type": "must_reject",
+        "string": "New Advances in Research for Tourette Syndrome and Tic Disorders",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "T1_DIRECT.reject.tic_disorder",
+        "type": "must_reject",
+        "string": "microbiota and inflammation in tic fluctuations",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "T1_DIRECT.reject.tic_disorder",
+        "type": "must_reject",
+        "string": "Linking Brain and Behavior in Chronic Tic Disorders",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "T0_dental_sub.reject.scap_protein",
+        "type": "must_reject",
+        "string": "High Throughput Screening for SCAP Inhibitors as Pancreas Cancer Therapeutics",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "BARE_ACRO_NSC.reject.compound_number",
+        "type": "must_reject",
+        "string": "NSC-681239 derivatives as antitumor agents",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "BARE_ACRO_NSC.reject.compound_number",
+        "type": "must_reject",
+        "string": "NSC 733504 screening",
+        "hit": true,
+        "pass": false
+      }
+    ],
+    "candidate_reject_fails": [
+      {
+        "id": "T1_REPROG.candidate_reject.metabolic_epigenetic",
+        "type": "candidate_reject",
+        "string": "Metabolic and epigenetic reprogramming of vital organs in SARS-CoV-2 induced sys",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "T1_REPROG.candidate_reject.metabolic_epigenetic",
+        "type": "candidate_reject",
+        "string": "Early Life Stress Induced Reprogramming of Vascular Function by the Endothelium",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "T1_REPROG.candidate_reject.metabolic_epigenetic",
+        "type": "candidate_reject",
+        "string": "SUV420H2-mediated reprogramming in the epithelial to mesenchymal transition",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "EXCL_RED.candidate_reject.biomedical_cooccur",
+        "type": "candidate_reject",
+        "string": "mesenchymal stem cell therapy for bacterial sepsis",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "EXCL_RED.candidate_reject.biomedical_cooccur",
+        "type": "candidate_reject",
+        "string": "hematopoietic stem cell transplantation in fungal infection",
+        "hit": true,
+        "pass": false
+      }
+    ],
+    "all": [
+      {
+        "id": "SC_PHRASE.accept.core",
+        "type": "must_hit",
+        "string": "Mesenchymal stem cells in regenerative therapy",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "SC_PHRASE.accept.core",
+        "type": "must_hit",
+        "string": "stem-cell derived neurons",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "SC_PHRASE.accept.core",
+        "type": "must_hit",
+        "string": "pluripotent states in early embryo",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "SC_PHRASE.reject.bare_stem",
+        "type": "must_reject",
+        "string": "Systems biology of cancer",
+        "hit": false,
+        "pass": true
+      },
+      {
+        "id": "SC_PHRASE.reject.bare_stem",
+        "type": "must_reject",
+        "string": "findings stem from prior work",
+        "hit": false,
+        "pass": true
+      },
+      {
+        "id": "SC_PHRASE.reject.bare_stem",
+        "type": "must_reject",
+        "string": "ecosystem services",
+        "hit": false,
+        "pass": true
+      },
+      {
+        "id": "TOPIC_A.reject.system_substring",
+        "type": "must_reject",
+        "string": "System-level analysis of immune signaling",
+        "hit": false,
+        "pass": true
+      },
+      {
+        "id": "TOPIC_A.reject.system_substring",
+        "type": "must_reject",
+        "string": "Ecosystem dynamics in coastal wetlands",
+        "hit": false,
+        "pass": true
+      },
+      {
+        "id": "TOPIC_A.reject.system_substring",
+        "type": "must_reject",
+        "string": "regenerative braking system efficiency",
+        "hit": false,
+        "pass": true
+      },
+      {
+        "id": "TOPIC_A.accept.phrase",
+        "type": "must_hit",
+        "string": "stem cell niche engineering",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "TOPIC_A.accept.phrase",
+        "type": "must_hit",
+        "string": "Regenerative medicine for cardiac repair",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "TOPIC_A.accept.phrase",
+        "type": "must_hit",
+        "string": "organoid platform",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "TOPIC_A.accept.phrase",
+        "type": "must_hit",
+        "string": "cell therapy manufacturing",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "T1_DIRECT.reject.tic_disorder",
+        "type": "must_reject",
+        "string": "New Advances in Research for Tourette Syndrome and Tic Disorders",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "T1_DIRECT.reject.tic_disorder",
+        "type": "must_reject",
+        "string": "microbiota and inflammation in tic fluctuations",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "T1_DIRECT.reject.tic_disorder",
+        "type": "must_reject",
+        "string": "Linking Brain and Behavior in Chronic Tic Disorders",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "T1_DIRECT.accept.tumor_initiating",
+        "type": "must_hit",
+        "string": "TIC frequency predicts relapse in acute myeloid leukemia",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "T1_DIRECT.accept.tumor_initiating",
+        "type": "must_hit",
+        "string": "side population cells in glioma",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "T1_DIRECT.accept.tumor_initiating",
+        "type": "must_hit",
+        "string": "CFU-S colonies after irradiation",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "T1_REPROG.accept.cellular",
+        "type": "must_hit",
+        "string": "direct reprogramming of fibroblasts to neurons",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "T1_REPROG.accept.cellular",
+        "type": "must_hit",
+        "string": "cellular reprogramming efficiency",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "T1_REPROG.candidate_reject.metabolic_epigenetic",
+        "type": "candidate_reject",
+        "string": "Metabolic and epigenetic reprogramming of vital organs in SARS-CoV-2 induced sys",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "T1_REPROG.candidate_reject.metabolic_epigenetic",
+        "type": "candidate_reject",
+        "string": "Early Life Stress Induced Reprogramming of Vascular Function by the Endothelium",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "T1_REPROG.candidate_reject.metabolic_epigenetic",
+        "type": "candidate_reject",
+        "string": "SUV420H2-mediated reprogramming in the epithelial to mesenchymal transition",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "T0_dental_sub.reject.scap_protein",
+        "type": "must_reject",
+        "string": "High Throughput Screening for SCAP Inhibitors as Pancreas Cancer Therapeutics",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "T0_dental_sub.accept.scap_dental",
+        "type": "must_hit",
+        "string": "SCAP (stem cells from apical papilla) odontogenic differentiation",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "T0_dental_sub.accept.scap_dental",
+        "type": "must_hit",
+        "string": "dental follicle stem cell niches",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "BARE_ACRO_NSC.reject.compound_number",
+        "type": "must_reject",
+        "string": "NSC-681239 derivatives as antitumor agents",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "BARE_ACRO_NSC.reject.compound_number",
+        "type": "must_reject",
+        "string": "NSC 733504 screening",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "BARE_ACRO_MSC.reject.degree",
+        "type": "must_hit",
+        "string": "MSc degree program in bioinformatics",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "BARE_ACRO_MSC.reject.degree",
+        "type": "must_hit",
+        "string": "master of science training",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "EXCL_RED.accept.plant_microbe_context",
+        "type": "must_hit",
+        "string": "root apical meristem development in Arabidopsis",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "EXCL_RED.accept.plant_microbe_context",
+        "type": "must_hit",
+        "string": "STEMCELL Technologies supplier catalog",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "EXCL_RED.candidate_reject.biomedical_cooccur",
+        "type": "candidate_reject",
+        "string": "mesenchymal stem cell therapy for bacterial sepsis",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "EXCL_RED.candidate_reject.biomedical_cooccur",
+        "type": "candidate_reject",
+        "string": "hematopoietic stem cell transplantation in fungal infection",
+        "hit": true,
+        "pass": false
+      },
+      {
+        "id": "EXCL_BRAIN.accept.brainstem",
+        "type": "must_hit",
+        "string": "brainstem glioma prognosis",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "EXCL_RNA.accept.stemloop",
+        "type": "must_hit",
+        "string": "stem-loop structure of the riboswitch",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "EXCL_ASTRO.accept.progenitor_star",
+        "type": "must_hit",
+        "string": "progenitor stars of supernova remnants",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "EXCL_ASTRO.accept.progenitor_star",
+        "type": "must_hit",
+        "string": "stellar precursor evolution",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "EXCL_ASTRO.reject.medical_progenitor",
+        "type": "must_reject",
+        "string": "cardiac progenitor cell therapy",
+        "hit": false,
+        "pass": true
+      },
+      {
+        "id": "T0_ML.accept.multilingual",
+        "type": "must_hit",
+        "string": "Stammzellen im Knochenmark",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "T0_CORE.accept.canonical",
+        "type": "must_hit",
+        "string": "mesenchymal stem cell therapy",
+        "hit": true,
+        "pass": true
+      },
+      {
+        "id": "T0_CORE.accept.canonical",
+        "type": "must_hit",
+        "string": "bone marrow mesenchymal stromal cells",
+        "hit": true,
+        "pass": true
+      }
+    ]
+  },
+  "l3_blindspot_note": "L3 与词表共享证据通道(title/terms/rcdc/abstract/escv/topic),对词表漏网的短语变体 L3 结构性同盲——OUT 的 Σpost≈0 只证「无通道」不证「非干」;短语变体召回须独立证据(摘要/人工),不得以 L3 验证召回",
+  "v31_governance_list": [
+    {
+      "item": "TIC case 守卫(added_v3.1)",
+      "evidence": "腿1 FALSE×3 + 锚单测违规×3",
+      "action": "v3.1 改 case-sensitive 或癌症上下文共现"
+    },
+    {
+      "item": "reprogramming T1 上下文守卫/降 flag",
+      "evidence": "腿1 FALSE×3(代谢/表观/EMT)",
+      "action": "v3.1 决策(candidate_reject 三条已入架)"
+    },
+    {
+      "item": "SCAP 裸缩写走 U9 双轨轨2",
+      "evidence": "腿1 FALSE×1(dental_sub T0 直中)",
+      "action": "v3.1 移出 T0 直中,通道级确认"
+    },
+    {
+      "item": "hematopoietic cell transplant 入 T0 transplant 组",
+      "evidence": "探针2:现行组词 hematopoietic transplant 不匹配插入 cell 的变体;该变体 491 命中中 121 条 OUT 全为真 HSCT 研究(抽样实证:KIR/HCT 结局/培训项目,RCDC=Transplantation 非 Stem Cell Research)——L3 同通道结构性同盲(Σpost≈0 只证无通道,不证非干)",
+      "action": "v3.1 加词 hematopoietic cell transplant(高特异,HSCT 同义)"
+    },
+    {
+      "item": "HCT/BMT 裸缩写 U9 双轨轨2",
+      "evidence": "探针2:HCT OUT 33 / BMT OUT 10;HCT 有 hematocrit/hydrochlorothiazide 歧义,禁 T0 直中",
+      "action": "v3.1 通道级确认后纳入"
+    },
+    {
+      "item": "红线 microbe 类降冲突轨评估",
+      "evidence": "探针1:红线 15,182 中 98.6% 后验 ≤0.1(干净);假排除核=t0 重算命中 35 条(Σpost 31.4,含植物干[域外,应排]与 yeast-model 生物医学[真误杀]两亚型,v3.1 须先域分解再裁定);总假排除质量 Σpost=213.7",
+      "action": "v3.1 域分解后按亚型裁定(降冲突轨=与干词共现时留集+冲突旗标)"
+    }
+  ]
+}

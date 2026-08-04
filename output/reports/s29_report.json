@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-08-04 19:29:26",
+  "purpose": "P1 图表生产(#10;目标刊 官方规格 fund/目标刊.txt)",
+  "spec": {
+    "figures": "EPS 矢量+TrueType 嵌入/174mm 宽/Arial/图内无标题/色盲图案化",
+    "tables": "python-docx 真 w:tbl/caption 上置/Times 10pt",
+    "palette": "Okabe-Ito(色盲安全)纯色"
+  },
+  "deliverables": {
+    "figures": [
+      "Fig1.eps/Fig1.tiff",
+      "Fig2.eps/Fig2.tiff",
+      "Fig3.eps/Fig3.tiff",
+      "Fig4.eps/Fig4.tiff",
+      "Fig5.eps/Fig5.tiff",
+      "Fig6.eps/Fig6.tiff"
+    ],
+    "captions": "output/figures/captions.md",
+    "tables": [
+      "P1_tables.docx",
+      "Tab1.csv",
+      "Tab2.csv",
+      "Tab3.csv",
+      "Tab4.csv",
+      "Tab5.csv",
+      "Tab6.csv",
+      "Tab7.csv"
+    ]
+  },
+  "gates": {
+    "G-S29-1_data_anchor": {
+      "pass": true,
+      "detail": {
+        "G1==13949": true,
+        "rcdc_se==0.6709": true,
+        "S2_all_equal": true,
+        "g2_三口径": true,
+        "b1_S2_delta": true
+      }
+    },
+    "G-S29-2_spec": {
+      "pass": true,
+      "detail": {
+        "eps_fonts": {
+          "Fig1": true,
+          "Fig2": true,
+          "Fig3": true,
+          "Fig4": true,
+          "Fig5": true,
+          "Fig6": true
+        },
+        "tiff_dpi": {
+          "Fig1": 600.0,
+          "Fig2": 600.0,
+          "Fig3": 600.0,
+          "Fig4": 600.0,
+          "Fig5": 600.0,
+          "Fig6": 600.0
+        },
+        "width_ok": true,
+        "captions_ok": true,
+        "captions_n": 6
+      }
+    },
+    "G-S29-3_closure": {
+      "pass": true,
+      "missing": []
+    }
+  },
+  "all_pass": true,
+  "inputs_sha256": {
+    "s24_unified_numbers.json": "7fcb0de4f8f8e391f76f73caab079f642d8c594e20205992166aa3101855b742",
+    "s21_sw2_main.json": "4ee8eefd7325b342cec271babd007ab20f3dda3f28e84363604844426c4a6121",
+    "s27_robustness_pack.json": "d5aa32fa7030879a7475cf733ce89007c366f1ac9de58bcaf2e41aeb0ebc9b7e",
+    "s26_sw2_dual.json": "6d6b1b7f1187c754532ac376c170efd64c3e8553d5d07e470f6c83575ee977ad",
+    "s25_localization.json": "873707d2f63b98867cb61bd9ebc3a5b899bb4bd99971bbc34f76666e0d611686",
+    "s23_stem_types_report.json": "a0ab99b3f1673fd6cfe8df601d04ee1dc61cb872f7de9c25e96ba9e169b4c130",
+    "lca_report.json": "c3334d36e9a0356d87e33eeaeab4a7255297748f40141a0d7091ba6614f0c8a6"
+  },
+  "elapsed_min": 0.1
+}

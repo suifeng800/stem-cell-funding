@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-07-30 08:37:42",
+  "elapsed_min": 16.7,
+  "design_ref": "STEM_CELL_FULLCHAIN_DESIGN_2026-07-22 §3.4 (P2-E)",
+  "corpus_v4_sha256": "938a073f9ae6805ebcfe1b85862cef1db8d7191058584cb7267df6af362cc90d",
+  "n3_v3_rows": 743186,
+  "n_new_docs": 200879,
+  "new_unique_texts": 92816,
+  "delta_texts": 45783,
+  "models": {
+    "pubmedbert": {
+      "model_key": "pubmedbert",
+      "repo": "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext",
+      "commit": "e1354b7a3a09615f6aba48dfad4b7a613eef7062",
+      "commit_verification": "online_sha_match",
+      "parent_meta": {
+        "path": "D:\\education\\fund\\title_pipeline\\cache\\emb_pubmedbert.meta.json",
+        "sha256": "8d98a09cc6ba6d437f14f70e1cd33914248af0748383797b7c5a27f85718f643"
+      },
+      "hf_endpoint": "https://hf-mirror.com",
+      "pooling": [
+        "mean",
+        "cls"
+      ],
+      "l2_normalized": true,
+      "dim": 768,
+      "dtype": "float16",
+      "max_len": 64,
+      "n_new_docs": 200879,
+      "n_delta_texts": 45783,
+      "rows_inherited_from_v3": 116265,
+      "rows_embedded_fresh": 84614,
+      "truncated_texts": 0,
+      "elapsed_min": 5.3,
+      "texts_per_s": 143.6,
+      "layout": "虚拟拼接:语料 v4 行 [0, n3) 用母管道 emb_{model}_{tag}.f16,行 [n3, n3+n_new) 用本文件;n3 见 p2e_report.json。行级来源:文本 ∈ v3 唯一文本空间者向量取母管道首现行(同文本逐位一致),否则本步 delta 嵌入",
+      "files": {
+        "mean": {
+          "path": "emb_ext_pubmedbert_mean.f16",
+          "sha256": "80c47933ebd36d0bbe765873ba0f6d57756b56bf589c559db029e6d60616c31f",
+          "bytes": 308550144
+        },
+        "cls": {
+          "path": "emb_ext_pubmedbert_cls.f16",
+          "sha256": "ab9ba38576e24339c6d870fc37eff85d76fed8e0b49a998cf2a77a7ae028f47f",
+          "bytes": 308550144
+        }
+      },
+      "generated_at": "2026-07-30 08:20:00"
+    },
+    "sapbert": {
+      "model_key": "sapbert",
+      "repo": "cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+      "commit": "090663c3ae57bf35ffe4d0d468a2a88d03051a4d",
+      "commit_verification": "online_sha_match",
+      "parent_meta": {
+        "path": "D:\\education\\fund\\title_pipeline\\cache\\emb_sapbert.meta.json",
+        "sha256": "1e736d2fc473edf0b3fa32231b29643e3af377f88a74ab10a8a535d9c9028141"
+      },
+      "hf_endpoint": "https://hf-mirror.com",
+      "pooling": [
+        "mean",
+        "cls"
+      ],
+      "l2_normalized": true,
+      "dim": 768,
+      "dtype": "float16",
+      "max_len": 64,
+      "n_new_docs": 200879,
+      "n_delta_texts": 45783,
+      "rows_inherited_from_v3": 116265,
+      "rows_embedded_fresh": 84614,
+      "truncated_texts": 0,
+      "elapsed_min": 5.4,
+      "texts_per_s": 142.3,
+      "layout": "虚拟拼接:语料 v4 行 [0, n3) 用母管道 emb_{model}_{tag}.f16,行 [n3, n3+n_new) 用本文件;n3 见 p2e_report.json。行级来源:文本 ∈ v3 唯一文本空间者向量取母管道首现行(同文本逐位一致),否则本步 delta 嵌入",
+      "files": {
+        "mean": {
+          "path": "emb_ext_sapbert_mean.f16",
+          "sha256": "2316f3f5631f642a0ff092d5118c56bdbf0b4bc114983a753960277d0a7100ef",
+          "bytes": 308550144
+        },
+        "cls": {
+          "path": "emb_ext_sapbert_cls.f16",
+          "sha256": "895c92534a6cf9141ecc6a422973217aafab33c812e11a5e9b2dfcd83517be6f",
+          "bytes": 308550144
+        }
+      },
+      "generated_at": "2026-07-30 08:25:28"
+    },
+    "scibert": {
+      "model_key": "scibert",
+      "repo": "allenai/scibert_scivocab_uncased",
+      "commit": "24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1",
+      "commit_verification": "online_sha_match",
+      "parent_meta": {
+        "path": "D:\\education\\fund\\title_pipeline\\cache\\emb_scibert.meta.json",
+        "sha256": "cb08834d5838acc89b3075319c1358170ea941b994da6cca61a1081a43a96afe"
+      },
+      "hf_endpoint": "https://hf-mirror.com",
+      "pooling": [
+        "mean",
+        "cls"
+      ],
+      "l2_normalized": true,
+      "dim": 768,
+      "dtype": "float16",
+      "max_len": 64,
+      "n_new_docs": 200879,
+      "n_delta_texts": 45783,
+      "rows_inherited_from_v3": 116265,
+      "rows_embedded_fresh": 84614,
+      "truncated_texts": 0,
+      "elapsed_min": 5.5,
+      "texts_per_s": 139.4,
+      "layout": "虚拟拼接:语料 v4 行 [0, n3) 用母管道 emb_{model}_{tag}.f16,行 [n3, n3+n_new) 用本文件;n3 见 p2e_report.json。行级来源:文本 ∈ v3 唯一文本空间者向量取母管道首现行(同文本逐位一致),否则本步 delta 嵌入",
+      "files": {
+        "mean": {
+          "path": "emb_ext_scibert_mean.f16",
+          "sha256": "538a6a93eb81cb505b7671f90e28ff5cf18a2942c2e7f48c2a47549c7e72a654",
+          "bytes": 308550144
+        },
+        "cls": {
+          "path": "emb_ext_scibert_cls.f16",
+          "sha256": "2f1e32365ff36c23866749278f19540adc48c89a48b38bce2be7b1831f19169e",
+          "bytes": 308550144
+        }
+      },
+      "generated_at": "2026-07-30 08:31:03"
+    }
+  },
+  "notes": [
+    "判键 norm_text 无体系前缀,与母管道 P2 完全同构",
+    "commit 锁定母管道 emb meta 登记值;在线校验不一致即退出码 6(不静默换权重)",
+    "行级来源:文本 ∈ v3 者向量取母管道首现行(逐位一致),否则 delta 嵌入"
+  ],
+  "elapsed_min_overwritten": 0.3,
+  "elapsed_min_provenance": "2026-07-30 恢复:08:37 run_all 门 no-op 重跑曾将真实值覆写为 0.3 min(脚本缺陷,已修:全部 skip 不再重写报告);真实值取自 output/logs/p2e_detached.log 完成行,与三模型 meta elapsed 之和 16.2 min 及 meta 时间戳链互洽"
+}

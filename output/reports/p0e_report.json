@@ -1,0 +1,287 @@
+{
+  "generated_at": "2026-07-30 08:09:28",
+  "elapsed_min": 0.2,
+  "design_ref": "STEM_CELL_FULLCHAIN_DESIGN_2026-07-22 §3.3 (P0-E)",
+  "inputs_sha256": {
+    "tp_analytical_v3": "1df4325f533d54aa19c41f68bb935cebefae46999f6a1ae10c38daa2633e2766",
+    "tp_title_corpus": "c1d4e63b52182bc1f3dbb3e01eee33a3ddca3c9e1037457973a00dc27985d8f3",
+    "tp_style_features": "d403d9c2246506e027d199352fee121662f07ca53e22dfc36644675df3a286b4",
+    "tp_appl_id_backfill": "3317e5e4e252631a1520192e5673bd332637bb0275f4cc175cdb7656618f22cf",
+    "tp_cordis_project_years": "a1c1154611bdc8e1817581a5fd4d6eaccd6efa114347110b28201dd67316d62c",
+    "tp_p5_entities": "fad8ccc0cb01be277db370c77d347dac7f1f28df470d742f66a1dacec01f1e78",
+    "tp_cordis_durations": "79a6e8ac170b5ce3d80da591d425933ed2c2d8704de33e3e0b3bbeea30c73027",
+    "tp_emb_meta_pubmedbert": "8d98a09cc6ba6d437f14f70e1cd33914248af0748383797b7c5a27f85718f643",
+    "tp_emb_meta_sapbert": "1e736d2fc473edf0b3fa32231b29643e3af377f88a74ab10a8a535d9c9028141",
+    "tp_emb_meta_scibert": "cb08834d5838acc89b3075319c1358170ea941b994da6cca61a1081a43a96afe",
+    "tp_emb_pubmedbert_mean": "26425341b927100003e2311f22ed5e2a214077c0436735dff8cae161a042e930",
+    "tp_emb_pubmedbert_cls": "cacbdbc852b36045b57e3e30c32e6e2ff54686f16d425e3d7d1278c09329f04d",
+    "tp_emb_sapbert_mean": "573478943a25c5b9f46b675418b476f3aebac75055b7b42c68b38c6551d29379",
+    "tp_emb_sapbert_cls": "852b8d1ccf5f3109727954e34b70244c98eae4ae98a6da771b05958cb77373a7",
+    "tp_emb_scibert_mean": "ad639f502322ba6fc02d9e37cbeabcdbe51db9fce6bf1ecf973c56a5412376f7",
+    "tp_emb_scibert_cls": "cdc32d4f9900b7c13368105179e21923e7145657eb4c01e9f1b707287d517280",
+    "tp_p0_report": "b10e150b051868b5f969cf3da954adb6932e1cd635503b352bc7fbe090c1bf6e",
+    "tp_p1_style": "952304e8f20b9f649c85f3412b03764dff0a9a479bec7dbef00c80bb7bfafdfd",
+    "tp_p2_report": "31015203765c500b434a4a9a4e0e0c47b8bf3aab8a4ef93dcb41a866fc473965",
+    "cordis_topics_h2020": "19043356a10a2e646c861e291a67c7016e4e04be7e09a69b16e14b898db93b33",
+    "cordis_topics_horizon": "b05d7025bd28f30a2b159ef6203b22b835d07ccfe4ff4a0caa98015657c01bc8",
+    "formal_combined_clean": "548743fbe3d5231e84309203ee75abce2e80e95631648a5c8e03a55a012b53f5"
+  },
+  "pull": {
+    "cells_done": 75,
+    "sum_total": 201596,
+    "sum_kept": 231596,
+    "split_cells": [
+      {
+        "cell": "2014_NCI",
+        "parent_total": 11771,
+        "split_sum": 11741,
+        "level2_letters": []
+      },
+      {
+        "cell": "2015_NCI",
+        "parent_total": 11472,
+        "split_sum": 11453,
+        "level2_letters": []
+      },
+      {
+        "cell": "2016_NCI",
+        "parent_total": 11290,
+        "split_sum": 11252,
+        "level2_letters": []
+      }
+    ],
+    "parent_totals": {
+      "2014_FIC": 370,
+      "2014_NCATS": 325,
+      "2014_NCCIH": 301,
+      "2014_NCI": 11771,
+      "2014_NEI": 1649,
+      "2014_NHGRI": 592,
+      "2014_NHLBI": 5897,
+      "2014_NIA": 3099,
+      "2014_NIAAA": 1241,
+      "2014_NIAID": 7223,
+      "2014_NIAMS": 1664,
+      "2014_NIBIB": 862,
+      "2014_NICHD": 3323,
+      "2014_NIDA": 2647,
+      "2014_NIDCD": 1197,
+      "2014_NIDCR": 886,
+      "2014_NIDDK": 4921,
+      "2014_NIEHS": 1926,
+      "2014_NIGMS": 6799,
+      "2014_NIMH": 3577,
+      "2014_NIMHD": 702,
+      "2014_NINDS": 4475,
+      "2014_NINR": 391,
+      "2014_NLM": 198,
+      "2014_OD": 595,
+      "2015_FIC": 319,
+      "2015_NCATS": 533,
+      "2015_NCCIH": 325,
+      "2015_NCI": 11472,
+      "2015_NEI": 1711,
+      "2015_NHGRI": 627,
+      "2015_NHLBI": 5978,
+      "2015_NIA": 3190,
+      "2015_NIAAA": 1208,
+      "2015_NIAID": 7296,
+      "2015_NIAMS": 1640,
+      "2015_NIBIB": 931,
+      "2015_NICHD": 3285,
+      "2015_NIDA": 2574,
+      "2015_NIDCD": 1146,
+      "2015_NIDCR": 884,
+      "2015_NIDDK": 5077,
+      "2015_NIEHS": 1782,
+      "2015_NIGMS": 7083,
+      "2015_NIMH": 3419,
+      "2015_NIMHD": 746,
+      "2015_NINDS": 4460,
+      "2015_NINR": 389,
+      "2015_NLM": 212,
+      "2015_OD": 615,
+      "2016_FIC": 313,
+      "2016_NCATS": 505,
+      "2016_NCCIH": 310,
+      "2016_NCI": 11290,
+      "2016_NEI": 1799,
+      "2016_NHGRI": 643,
+      "2016_NHLBI": 6185,
+      "2016_NIA": 3428,
+      "2016_NIAAA": 1230,
+      "2016_NIAID": 7686,
+      "2016_NIAMS": 1602,
+      "2016_NIBIB": 1038,
+      "2016_NICHD": 3363,
+      "2016_NIDA": 2509,
+      "2016_NIDCD": 1169,
+      "2016_NIDCR": 877,
+      "2016_NIDDK": 5080,
+      "2016_NIEHS": 1740,
+      "2016_NIGMS": 7485,
+      "2016_NIMH": 3448,
+      "2016_NIMHD": 703,
+      "2016_NINDS": 4424,
+      "2016_NINR": 394,
+      "2016_NLM": 235,
+      "2016_OD": 694
+    },
+    "anomalies": [
+      {
+        "cell": "2014_NCI",
+        "parent_total": 11771,
+        "split_sum": 11741,
+        "action": "词表外代码差额:合并父单元前10K页兜底"
+      },
+      {
+        "cell": "2015_NCI",
+        "parent_total": 11472,
+        "split_sum": 11453,
+        "action": "词表外代码差额:合并父单元前10K页兜底"
+      },
+      {
+        "cell": "2016_NCI",
+        "parent_total": 11290,
+        "split_sum": 11252,
+        "action": "词表外代码差额:合并父单元前10K页兜底"
+      }
+    ],
+    "sum_kept_semantics": "原始拉取计数,含拆分单元间重叠与父单元前10K页兜底的重叠;唯一记录数以下游 appl_id 去重后为准(母管道 N7 口径)",
+    "finished_at": "2026-07-23 00:24:54"
+  },
+  "new_records": {
+    "rows_pulled_unique_applid": 201664,
+    "appl_id_nonnull_rate": 1.0,
+    "dup_applid_residual": 0,
+    "legit_multi_records_kept": 18783,
+    "mechanism_excluded": 399,
+    "placeholder_amount_dropped": 371,
+    "amount_na_dropped": 16,
+    "intramural_rows": 9134,
+    "of_which_zia": 8112,
+    "rows_kept": 200879,
+    "rows_by_fy": {
+      "2014": 66337,
+      "2015": 66666,
+      "2016": 67876
+    },
+    "amount_by_fy_usd": {
+      "2014": 30213057871.0,
+      "2015": 30429863006.0,
+      "2016": 32362385476.0
+    },
+    "tier_counts_in_main": {
+      "tier1": 107838,
+      "tier2": 83910
+    },
+    "subclass_counts_in_main": {
+      "research_project": 107838,
+      "up_cooperative": 39761,
+      "kft_training": 26933,
+      "sr_other": 17216
+    }
+  },
+  "assemble": {
+    "v3_rows": 743186,
+    "new_nih_rows": 200879,
+    "v4_rows": 944065,
+    "cordis_reflag": {
+      "v3_in_main": 12672,
+      "v4_in_main": 15598,
+      "added_2014_2016_starts": 2926
+    },
+    "in_main_by_system": {
+      "cordis": 15598,
+      "nih": 854517
+    },
+    "backfill_v4_rows": 932064,
+    "project_years_v4": {
+      "rows": 59316,
+      "projects": 16684,
+      "year_min": 2014,
+      "year_max": 2026,
+      "v3_rows_for_compare": 55074
+    },
+    "row_id_continuity": {
+      "v3_nih_max": 731184,
+      "new_nih_min": 731185,
+      "new_nih_max": 932063
+    }
+  },
+  "gate_G1": {
+    "G1a_fy_reconcile": {
+      "tolerance": 200,
+      "by_fy": {
+        "2014": {
+          "api_parent_total": 66631,
+          "pulled_unique": 66623,
+          "diff": 8,
+          "within_tol": true
+        },
+        "2015": {
+          "api_parent_total": 66902,
+          "pulled_unique": 66896,
+          "diff": 6,
+          "within_tol": true
+        },
+        "2016": {
+          "api_parent_total": 68150,
+          "pulled_unique": 68145,
+          "diff": 5,
+          "within_tol": true
+        }
+      },
+      "pass": true
+    },
+    "G1b_applid_structural": {
+      "threshold": 1.0,
+      "rate": 1.0,
+      "pass": true
+    },
+    "G1c_tier_reproduction": {
+      "threshold": 0.999,
+      "reproduction_rate": 1.0,
+      "by_fy": {
+        "2017": 1.0,
+        "2018": 1.0,
+        "2019": 1.0,
+        "2020": 1.0,
+        "2021": 1.0,
+        "2022": 1.0,
+        "2023": 1.0,
+        "2024": 1.0,
+        "2025": 1.0,
+        "2026": 1.0
+      },
+      "mismatches": 0,
+      "pass": true
+    },
+    "G1d_no_unresolved_truncation": {
+      "unresolved": [],
+      "pass": true,
+      "note": "词表外代码差额的父单元兜底为母管道 N9 先例,登记不阻断"
+    },
+    "pass": true,
+    "inherited_v3": {
+      "coverage_2017_2026": 0.9980374323871524,
+      "amount_crosscheck_agree_rate": 0.999834177066003,
+      "note": "2017–2026 段的 join 覆盖率与金额交叉核验由 v3 报告继承"
+    }
+  },
+  "amount_crosscheck_2014_2016": {
+    "status": "degraded_no_independent_local_source",
+    "exporter_probe": {
+      "host": "exporter.nih.gov",
+      "at": "2026-07-22",
+      "result": "DNS 不可达(getaddrinfo 11001),RePORTER_PRJ_C_FY2014–2016.zip 无法获取"
+    },
+    "note": "新记录金额以 RePORTER API 为唯一来源;逐年汇总统计见 new_records.amount_by_fy_usd 备查。2017–2026 段的 0.999834 一致率先例仅适用于有本地 CSV 的年份。"
+  },
+  "notes": [
+    "v3 文件未动(冻结留作 2017–2025 口径复现);v4 为新文件",
+    "CORDIS in_main 依 2014–2025 窗口重旗标(v4 内),见 assemble.cordis_reflag",
+    "cordis_project_years_v4 按 [2014,2026] 展开;母管道版 clip 于 2017,不适用于本计划窗口",
+    "新记录 join_confidence=native_api(API 原生 appl_id,无 join 不确定性)"
+  ]
+}

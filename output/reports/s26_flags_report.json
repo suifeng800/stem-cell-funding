@@ -1,0 +1,918 @@
+{
+  "generated_at": "2026-07-30 23:17:44",
+  "purpose": "S26 体裁旗标层:22 旗标生产单源+登记册对账+锚单测+物化",
+  "design": "STEM_CELL_S26_DUALARM_DESIGN_2026-07-30.md v0.2(D-S26-1/2/3 已裁定)",
+  "flag_set": {
+    "stem_flags": [
+      "admin_core_v2",
+      "subproject_generic",
+      "subproject_hyphen_ext",
+      "program_prefix",
+      "institution_name6",
+      "institute6_ext",
+      "center_named_long",
+      "center_mid_anchor",
+      "network_long",
+      "mech_suffix",
+      "support_grant",
+      "training_grant",
+      "developmental_funds",
+      "research_program_prefix",
+      "spore_formula",
+      "workshops_end",
+      "study_group_end",
+      "shared_resource_start",
+      "progress_report_prefix",
+      "overall_component",
+      "conference",
+      "procurement"
+    ],
+    "legacy_control": [
+      "admin_core_v1fam14",
+      "capacity",
+      "uc7"
+    ],
+    "union_stem": "22 并集",
+    "union_0729": [
+      "admin_core_v1fam14",
+      "subproject_generic",
+      "institution_name6",
+      "overall_component",
+      "conference",
+      "procurement"
+    ],
+    "precedence": [
+      "admin_core_v2",
+      "subproject_generic",
+      "subproject_hyphen_ext",
+      "program_prefix",
+      "institution_name6",
+      "institute6_ext",
+      "center_named_long",
+      "center_mid_anchor",
+      "network_long",
+      "mech_suffix",
+      "support_grant",
+      "training_grant",
+      "developmental_funds",
+      "research_program_prefix",
+      "spore_formula",
+      "workshops_end",
+      "study_group_end",
+      "shared_resource_start",
+      "progress_report_prefix",
+      "overall_component",
+      "conference",
+      "procurement"
+    ]
+  },
+  "counts": {
+    "corpus": {
+      "admin_core_v2": {
+        "NIH": 56494,
+        "CORDIS": 12
+      },
+      "subproject_generic": {
+        "NIH": 21052,
+        "CORDIS": 0
+      },
+      "subproject_hyphen_ext": {
+        "NIH": 1218,
+        "CORDIS": 0
+      },
+      "program_prefix": {
+        "NIH": 405,
+        "CORDIS": 0
+      },
+      "institution_name6": {
+        "NIH": 16415,
+        "CORDIS": 187
+      },
+      "institute6_ext": {
+        "NIH": 298,
+        "CORDIS": 0
+      },
+      "center_named_long": {
+        "NIH": 4501,
+        "CORDIS": 35
+      },
+      "center_mid_anchor": {
+        "NIH": 7557,
+        "CORDIS": 25
+      },
+      "network_long": {
+        "NIH": 1270,
+        "CORDIS": 83
+      },
+      "mech_suffix": {
+        "NIH": 128,
+        "CORDIS": 0
+      },
+      "support_grant": {
+        "NIH": 1899,
+        "CORDIS": 0
+      },
+      "training_grant": {
+        "NIH": 1393,
+        "CORDIS": 0
+      },
+      "developmental_funds": {
+        "NIH": 918,
+        "CORDIS": 4
+      },
+      "research_program_prefix": {
+        "NIH": 248,
+        "CORDIS": 0
+      },
+      "spore_formula": {
+        "NIH": 425,
+        "CORDIS": 0
+      },
+      "workshops_end": {
+        "NIH": 173,
+        "CORDIS": 0
+      },
+      "study_group_end": {
+        "NIH": 11,
+        "CORDIS": 0
+      },
+      "shared_resource_start": {
+        "NIH": 1137,
+        "CORDIS": 0
+      },
+      "progress_report_prefix": {
+        "NIH": 17,
+        "CORDIS": 0
+      },
+      "overall_component": {
+        "NIH": 103,
+        "CORDIS": 1
+      },
+      "conference": {
+        "NIH": 6431,
+        "CORDIS": 0
+      },
+      "procurement": {
+        "NIH": 1835,
+        "CORDIS": 0
+      },
+      "admin_core_v1fam14": {
+        "NIH": 26660,
+        "CORDIS": 0
+      },
+      "capacity": {
+        "NIH": 723,
+        "CORDIS": 0
+      },
+      "uc7": {
+        "NIH": 308,
+        "CORDIS": 0
+      },
+      "flag_union_stem": {
+        "NIH": 113814,
+        "CORDIS": 347
+      },
+      "flag_union_0729": {
+        "NIH": 66081,
+        "CORDIS": 188
+      }
+    },
+    "s1": {
+      "admin_core_v2": {
+        "NIH": 169,
+        "CORDIS": 0
+      },
+      "subproject_generic": {
+        "NIH": 174,
+        "CORDIS": 0
+      },
+      "subproject_hyphen_ext": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "program_prefix": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "institution_name6": {
+        "NIH": 55,
+        "CORDIS": 1
+      },
+      "institute6_ext": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "center_named_long": {
+        "NIH": 26,
+        "CORDIS": 0
+      },
+      "center_mid_anchor": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "network_long": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "mech_suffix": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "support_grant": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "training_grant": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "developmental_funds": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "research_program_prefix": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "spore_formula": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "workshops_end": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "study_group_end": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "shared_resource_start": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "progress_report_prefix": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "overall_component": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "conference": {
+        "NIH": 47,
+        "CORDIS": 0
+      },
+      "procurement": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "admin_core_v1fam14": {
+        "NIH": 46,
+        "CORDIS": 0
+      },
+      "capacity": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "uc7": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "flag_union_stem": {
+        "NIH": 425,
+        "CORDIS": 1
+      },
+      "flag_union_0729": {
+        "NIH": 276,
+        "CORDIS": 1
+      }
+    },
+    "s2": {
+      "admin_core_v2": {
+        "NIH": 3403,
+        "CORDIS": 0
+      },
+      "subproject_generic": {
+        "NIH": 2215,
+        "CORDIS": 0
+      },
+      "subproject_hyphen_ext": {
+        "NIH": 71,
+        "CORDIS": 0
+      },
+      "program_prefix": {
+        "NIH": 47,
+        "CORDIS": 0
+      },
+      "institution_name6": {
+        "NIH": 1075,
+        "CORDIS": 3
+      },
+      "institute6_ext": {
+        "NIH": 7,
+        "CORDIS": 0
+      },
+      "center_named_long": {
+        "NIH": 236,
+        "CORDIS": 0
+      },
+      "center_mid_anchor": {
+        "NIH": 717,
+        "CORDIS": 0
+      },
+      "network_long": {
+        "NIH": 95,
+        "CORDIS": 0
+      },
+      "mech_suffix": {
+        "NIH": 24,
+        "CORDIS": 0
+      },
+      "support_grant": {
+        "NIH": 282,
+        "CORDIS": 0
+      },
+      "training_grant": {
+        "NIH": 56,
+        "CORDIS": 0
+      },
+      "developmental_funds": {
+        "NIH": 55,
+        "CORDIS": 0
+      },
+      "research_program_prefix": {
+        "NIH": 137,
+        "CORDIS": 0
+      },
+      "spore_formula": {
+        "NIH": 115,
+        "CORDIS": 0
+      },
+      "workshops_end": {
+        "NIH": 14,
+        "CORDIS": 0
+      },
+      "study_group_end": {
+        "NIH": 10,
+        "CORDIS": 0
+      },
+      "shared_resource_start": {
+        "NIH": 89,
+        "CORDIS": 0
+      },
+      "progress_report_prefix": {
+        "NIH": 11,
+        "CORDIS": 0
+      },
+      "overall_component": {
+        "NIH": 6,
+        "CORDIS": 0
+      },
+      "conference": {
+        "NIH": 652,
+        "CORDIS": 0
+      },
+      "procurement": {
+        "NIH": 106,
+        "CORDIS": 0
+      },
+      "admin_core_v1fam14": {
+        "NIH": 1319,
+        "CORDIS": 0
+      },
+      "capacity": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "uc7": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "flag_union_stem": {
+        "NIH": 8435,
+        "CORDIS": 3
+      },
+      "flag_union_0729": {
+        "NIH": 4854,
+        "CORDIS": 3
+      }
+    },
+    "s3": {
+      "admin_core_v2": {
+        "NIH": 4651,
+        "CORDIS": 0
+      },
+      "subproject_generic": {
+        "NIH": 3119,
+        "CORDIS": 0
+      },
+      "subproject_hyphen_ext": {
+        "NIH": 91,
+        "CORDIS": 0
+      },
+      "program_prefix": {
+        "NIH": 81,
+        "CORDIS": 0
+      },
+      "institution_name6": {
+        "NIH": 1536,
+        "CORDIS": 3
+      },
+      "institute6_ext": {
+        "NIH": 20,
+        "CORDIS": 0
+      },
+      "center_named_long": {
+        "NIH": 324,
+        "CORDIS": 0
+      },
+      "center_mid_anchor": {
+        "NIH": 927,
+        "CORDIS": 0
+      },
+      "network_long": {
+        "NIH": 123,
+        "CORDIS": 0
+      },
+      "mech_suffix": {
+        "NIH": 26,
+        "CORDIS": 0
+      },
+      "support_grant": {
+        "NIH": 355,
+        "CORDIS": 0
+      },
+      "training_grant": {
+        "NIH": 69,
+        "CORDIS": 0
+      },
+      "developmental_funds": {
+        "NIH": 88,
+        "CORDIS": 0
+      },
+      "research_program_prefix": {
+        "NIH": 141,
+        "CORDIS": 0
+      },
+      "spore_formula": {
+        "NIH": 147,
+        "CORDIS": 0
+      },
+      "workshops_end": {
+        "NIH": 17,
+        "CORDIS": 0
+      },
+      "study_group_end": {
+        "NIH": 10,
+        "CORDIS": 0
+      },
+      "shared_resource_start": {
+        "NIH": 146,
+        "CORDIS": 0
+      },
+      "progress_report_prefix": {
+        "NIH": 11,
+        "CORDIS": 0
+      },
+      "overall_component": {
+        "NIH": 6,
+        "CORDIS": 0
+      },
+      "conference": {
+        "NIH": 866,
+        "CORDIS": 0
+      },
+      "procurement": {
+        "NIH": 187,
+        "CORDIS": 0
+      },
+      "admin_core_v1fam14": {
+        "NIH": 1937,
+        "CORDIS": 0
+      },
+      "capacity": {
+        "NIH": 0,
+        "CORDIS": 0
+      },
+      "uc7": {
+        "NIH": 6,
+        "CORDIS": 0
+      },
+      "flag_union_stem": {
+        "NIH": 11632,
+        "CORDIS": 3
+      },
+      "flag_union_0729": {
+        "NIH": 6937,
+        "CORDIS": 3
+      }
+    }
+  },
+  "overlap_notes": {
+    "v3_base_subproject_intersect_admin_tail": 5139,
+    "v3_base_institution_intersect_admin_tail": 0,
+    "cordis_activity_empty": "CORDIS activity 列全空→机制级旗标 NIH-only(构造)"
+  },
+  "register_errata": [
+    "procurement_construction 登记 2,145 系六码(C06/G20/S10/S15/S06/S21)合计误植;四码实测 1,438(v2 全库基线),capacity 707,合计 2,145=P0 机制过滤数",
+    "institution_name 登记 11,566 vs 实现 11,516,Δ+50 词元化失传(07-29 内联),以本实现为 v1.1 正典",
+    "admin_core v1(19,949/76.3%/RCDC 三联)不可复现退役;v2 尾锚 41,320 正典",
+    "capacity/UC7 在 stem 语料全灭(筛选排除),不入选 stem 并集"
+  ],
+  "inputs_sha256": {
+    "s0_corpus.parquet": "d599dae9812623adb128cfdada93a58491853dea9ae3bfe4954d8ae1991b40d2",
+    "s20_cells.parquet": "da7dd6c0f5145085cce8b2429de714b20c372cad1da6def003681a7568a2f47c",
+    "s26_flag_unit_tests.json": "bef6fe1fc6819461c5b2bb0c1a062b587355ee0b42e578a0d6ba23956285218e",
+    "s26_flag_applicability_audit.json": "1b7f14a406f23f2ea9ef8f35069ca5fdfed920c0825d851883b098f5153cae8d"
+  },
+  "gates": {
+    "G-S26-1_register_reconciliation": {
+      "pass": true,
+      "detail": [
+        {
+          "flag": "subproject_generic",
+          "got": 16801,
+          "expect": 16801,
+          "note": "exact",
+          "pass": true
+        },
+        {
+          "flag": "overall_component",
+          "got": 44,
+          "expect": 44,
+          "note": "exact",
+          "pass": true
+        },
+        {
+          "flag": "conference",
+          "got": 4290,
+          "expect": 4290,
+          "note": "exact",
+          "pass": true
+        },
+        {
+          "flag": "institution_name6",
+          "got": 11516,
+          "expect": 11516,
+          "note": "canonical_v1.1(登记 11,566,Δ+50 词元化失传登记)",
+          "pass": true
+        },
+        {
+          "flag": "admin_core_v2",
+          "got": 41316,
+          "expect": 41316,
+          "note": "v2 正典(尾锚 41,320 - lesion 守卫 4;v1 19,949 退役;fam14 近似 19,979 对照=19979)",
+          "pass": true
+        },
+        {
+          "flag": "procurement_v2base",
+          "got": 1438,
+          "expect": 1438,
+          "note": "勘误:登记册 2,145 系六码合计误植四码行(六码=1,438+707=2,145)",
+          "pass": true
+        },
+        {
+          "flag": "capacity_v2base",
+          "got": 707,
+          "expect": 707,
+          "note": "exact(不入 stem 并集:stem 全灭)",
+          "pass": true
+        },
+        {
+          "flag": "uc7",
+          "got": 266,
+          "expect": 266,
+          "note": "exact(不入 stem 并集:stem 全灭)",
+          "pass": true
+        }
+      ],
+      "base": "tp v3 主分析 662,769(标题级)/ v2 全库 731,185(机制级)"
+    },
+    "G-S26-2_anchor_unit_tests": {
+      "pass": true,
+      "detail": [
+        {
+          "id": "admin_core_v2.hit",
+          "matcher": "admin_core_v2",
+          "type": "must_hit",
+          "n": 8,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "admin_core_v2.reject",
+          "matcher": "admin_core_v2",
+          "type": "must_reject",
+          "n": 4,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "subproject_generic.hit",
+          "matcher": "subproject_generic",
+          "type": "must_hit",
+          "n": 6,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "subproject_generic.reject",
+          "matcher": "subproject_generic",
+          "type": "must_reject",
+          "n": 4,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "program_prefix.hit",
+          "matcher": "program_prefix",
+          "type": "must_hit",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "program_prefix.reject",
+          "matcher": "program_prefix",
+          "type": "must_reject",
+          "n": 2,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "subproject_hyphen_ext.hit",
+          "matcher": "subproject_hyphen_ext",
+          "type": "must_hit",
+          "n": 4,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "subproject_hyphen_ext.reject",
+          "matcher": "subproject_hyphen_ext",
+          "type": "must_reject",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "institution_name6.hit",
+          "matcher": "institution_name6",
+          "type": "must_hit",
+          "n": 4,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "institution_name6.reject",
+          "matcher": "institution_name6",
+          "type": "must_reject",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "institute6_ext.hit",
+          "matcher": "institute6_ext",
+          "type": "must_hit",
+          "n": 2,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "center_named_long.hit",
+          "matcher": "center_named_long",
+          "type": "must_hit",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "center_named_long.reject",
+          "matcher": "center_named_long",
+          "type": "must_reject",
+          "n": 2,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "center_mid_anchor.hit",
+          "matcher": "center_mid_anchor",
+          "type": "must_hit",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "center_mid_anchor.reject",
+          "matcher": "center_mid_anchor",
+          "type": "must_reject",
+          "n": 2,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "network_long.hit",
+          "matcher": "network_long",
+          "type": "must_hit",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "network_long.reject",
+          "matcher": "network_long",
+          "type": "must_reject",
+          "n": 4,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "mech_suffix.hit",
+          "matcher": "mech_suffix",
+          "type": "must_hit",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "mech_suffix.reject",
+          "matcher": "mech_suffix",
+          "type": "must_reject",
+          "n": 2,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "support_grant.hit",
+          "matcher": "support_grant",
+          "type": "must_hit",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "support_grant.reject",
+          "matcher": "support_grant",
+          "type": "must_reject",
+          "n": 2,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "training_grant.hit",
+          "matcher": "training_grant",
+          "type": "must_hit",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "training_grant.reject",
+          "matcher": "training_grant",
+          "type": "must_reject",
+          "n": 2,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "developmental_funds.hit",
+          "matcher": "developmental_funds",
+          "type": "must_hit",
+          "n": 2,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "developmental_funds.reject",
+          "matcher": "developmental_funds",
+          "type": "must_reject",
+          "n": 2,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "research_program_prefix.hit",
+          "matcher": "research_program_prefix",
+          "type": "must_hit",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "research_program_prefix.reject",
+          "matcher": "research_program_prefix",
+          "type": "must_reject",
+          "n": 1,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "spore_formula.hit",
+          "matcher": "spore_formula",
+          "type": "must_hit",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "spore_formula.reject",
+          "matcher": "spore_formula",
+          "type": "must_reject",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "workshops_end.hit",
+          "matcher": "workshops_end",
+          "type": "must_hit",
+          "n": 2,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "workshops_end.reject",
+          "matcher": "workshops_end",
+          "type": "must_reject",
+          "n": 2,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "study_group_end.hit",
+          "matcher": "study_group_end",
+          "type": "must_hit",
+          "n": 1,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "study_group_end.reject",
+          "matcher": "study_group_end",
+          "type": "must_reject",
+          "n": 2,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "shared_resource_start.hit",
+          "matcher": "shared_resource_start",
+          "type": "must_hit",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "shared_resource_start.reject",
+          "matcher": "shared_resource_start",
+          "type": "must_reject",
+          "n": 2,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "progress_report_prefix.hit",
+          "matcher": "progress_report_prefix",
+          "type": "must_hit",
+          "n": 1,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "progress_report_prefix.reject",
+          "matcher": "progress_report_prefix",
+          "type": "must_reject",
+          "n": 1,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "overall_component.hit",
+          "matcher": "overall_component",
+          "type": "must_hit",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        },
+        {
+          "id": "overall_component.reject",
+          "matcher": "overall_component",
+          "type": "must_reject",
+          "n": 3,
+          "pass": true,
+          "violations": []
+        }
+      ]
+    },
+    "G-S26-4_closure": {
+      "no_nan": true,
+      "row_1to1": true,
+      "s3_union_nih": 11632,
+      "s3_union_cordis": 3,
+      "pass": true
+    }
+  },
+  "all_pass": true,
+  "elapsed_min": 0.3
+}

@@ -1,0 +1,1285 @@
+{
+  "generated_at": "2026-08-01 14:08:42",
+  "purpose": "stem_cell P1 统一数字表:论文禁手写数字,全部数字运行时汇编(单一事实源)",
+  "citation_discipline": [
+    "比率/计数必须声明模型版本+体系范围(07-30 三连口径教训;E4)",
+    "术语遵 v3.0 R5:潜涉率/通道阳性率;G2/G3 永不单独称涉干;「标题自证」唯一例外",
+    "跨权重/跨格全距声明以本表机器重算值为准(E1-E3)",
+    "estimand 对齐:π(全语料潜涉率)≠格后验(组内纯度);引用 LCA 结构敏感性先对齐",
+    "L3 测「潜干细胞涉及」非 focus;措辞注册表(v3.0 附录 A)逐句"
+  ],
+  "corpus": {
+    "total_rows": 992378,
+    "by_system": {
+      "NIH": 934461,
+      "CORDIS": 57917,
+      "_note": "s0 装配(2026-07-23);=universe 732,707+201,664+CIT 90 / H2020 35,389+HE 22,528"
+    },
+    "window": "2014–2026(2026 不完整年旗标)",
+    "groups_v3": {
+      "G1": 13949,
+      "G2": 81028,
+      "G3": 21863,
+      "PURGED": 1892,
+      "OUT": 873646,
+      "total": 992378
+    },
+    "by_group_system": {
+      "G1|CORDIS": 290,
+      "G1|NIH": 13659,
+      "G2|CORDIS": 596,
+      "G2|NIH": 80432,
+      "G3|CORDIS": 276,
+      "G3|NIH": 21587,
+      "OUT|CORDIS": 54897,
+      "OUT|NIH": 818749,
+      "PURGED|CORDIS": 1858,
+      "PURGED|NIH": 34
+    },
+    "g2_cells": {
+      "channel_terms_only": 41662,
+      "channel_double": 36138,
+      "channel_cls_only": 3228
+    },
+    "g3_cells": {
+      "track_b": 19798,
+      "t2_only": 2015,
+      "acro_residue": 31,
+      "topic_phrase": 18,
+      "abstract_only": 1
+    },
+    "purged_detail": {
+      "topic_a": 1857,
+      "acro": 35,
+      "topic_kept": 25
+    },
+    "s3_universe": 116840
+  },
+  "lca": {
+    "global_M1": {
+      "pi": {
+        "NIH": [
+          0.0613,
+          [
+            0.06063,
+            0.06197
+          ]
+        ],
+        "CORDIS": [
+          0.01469,
+          [
+            0.01313,
+            0.01645
+          ]
+        ]
+      },
+      "channels": {
+        "title": {
+          "se": 0.2185,
+          "sp": 0.9999
+        },
+        "terms": {
+          "se": 0.9874,
+          "sp": 0.961
+        },
+        "rcdc": {
+          "se": 0.6709,
+          "sp": 0.9861,
+          "_erratum_E6": "F2 原载 0.33 无源;M1 边际=0.6709,原始 post 加权 0.6703 互证"
+        },
+        "abstract": {
+          "se": 0.8805,
+          "sp": 0.9982
+        },
+        "_note": "q(1,2)=terms∧rcdc 联合对;边际=运行时自 z 模式求和(禁手抄)"
+      },
+      "conditional_dependence": {
+        "joint_z1": 0.6687,
+        "indep_expect_z1": 0.6624,
+        "ratio_z1": 1.009,
+        "joint_z0": 0.0107,
+        "indep_expect_z0": 0.000542,
+        "ratio_z0": 19.7,
+        "odds_ratio_z1": 9.9,
+        "odds_ratio_z0": 113.2,
+        "delta_ll_M1_vs_M0": 1312.1,
+        "_erratum_E6": "M2 原载「联合 0.669 vs 独立期望 0.322」不可复现;定性主张(条件相关,主在 Z=0 假阳共现)不变,ΔLL 不变"
+      },
+      "group_posteriors": {
+        "G1": {
+          "n": 13949,
+          "post_sum": 13421,
+          "post_sum_ci95": [
+            13407,
+            13437
+          ]
+        },
+        "G2": {
+          "n": 81028,
+          "post_sum": 44071,
+          "post_sum_ci95": [
+            43722,
+            44407
+          ]
+        },
+        "G3": {
+          "n": 21863,
+          "post_sum": 36,
+          "post_sum_ci95": [
+            29,
+            45
+          ]
+        },
+        "OUT": {
+          "n": 873646,
+          "post_sum": 603,
+          "post_sum_ci95": [
+            474,
+            760
+          ]
+        },
+        "PURGED": {
+          "n": 1892,
+          "post_sum": 0,
+          "post_sum_ci95": [
+            0,
+            1
+          ]
+        }
+      },
+      "g1_posterior_point": 0.9621,
+      "structure_sensitivity_pi": {
+        "M0": 0.07443,
+        "M1": 0.0613,
+        "M2": 0.09719
+      }
+    },
+    "era_M1": {
+      "pi_trajectory": {
+        "NIH": {
+          "eras": [
+            "NIH_2014_2020",
+            "NIH_2021_2026"
+          ],
+          "pi_M1": [
+            0.06225,
+            0.06034
+          ],
+          "pi_ci95": [
+            [
+              0.06151,
+              0.06296
+            ],
+            [
+              0.05938,
+              0.06129
+            ]
+          ],
+          "pi_M0": [
+            0.07476,
+            0.07442
+          ],
+          "pi_M2": [
+            0.09476,
+            0.10002
+          ]
+        },
+        "CORDIS": {
+          "eras": [
+            "H2020",
+            "HE"
+          ],
+          "pi_M1": [
+            0.01594,
+            0.01415
+          ],
+          "pi_ci95": [
+            [
+              0.0144,
+              0.0181
+            ],
+            [
+              0.00995,
+              0.01766
+            ]
+          ],
+          "pi_M0": [
+            0.01626,
+            0.01376
+          ],
+          "pi_M2": [
+            0.01594,
+            0.01415
+          ]
+        }
+      },
+      "consistency_vs_global": {
+        "G1": {
+          "era_sum": 13421,
+          "global": 13421,
+          "delta": 0,
+          "delta_note": "时代分层拟合 vs 全局拟合之差(参数时代漂移所致,非误差)"
+        },
+        "G2": {
+          "era_sum": 44158,
+          "global": 44071,
+          "delta": 87,
+          "delta_note": "时代分层拟合 vs 全局拟合之差(参数时代漂移所致,非误差)"
+        },
+        "G3": {
+          "era_sum": 37,
+          "global": 36,
+          "delta": 1,
+          "delta_note": "时代分层拟合 vs 全局拟合之差(参数时代漂移所致,非误差)"
+        },
+        "PURGED": {
+          "era_sum": 0,
+          "global": 0,
+          "delta": 0,
+          "delta_note": "时代分层拟合 vs 全局拟合之差(参数时代漂移所致,非误差)"
+        },
+        "OUT": {
+          "era_sum": 609,
+          "global": 603,
+          "delta": 6,
+          "delta_note": "时代分层拟合 vs 全局拟合之差(参数时代漂移所致,非误差)"
+        }
+      }
+    },
+    "g2_involvement_三口径": {
+      "global_s17": 44071,
+      "era_layered_s19_report": 44158,
+      "era_layered_s20_direct": 44157.2,
+      "nih_only_s20": 43734.8,
+      "cordis_part_s20": 422.4,
+      "reconcile": "44,071+87(时代漂移)≈44,157(s20 权威);43,735=NIH-only;337=423−86 零残差(07-30 审计)",
+      "_discipline": "引用必须声明模型版本+体系范围双口径(F2/E4)"
+    },
+    "raw_post_weighted_channel_rates_note": "rcdc 原始 post 加权 0.6703(独立复算,M1 边际 0.6709 互证;cache 探针 2026-07-31)"
+  },
+  "leg1_precision": {
+    "n": 400,
+    "labels": {
+      "true": 393,
+      "false": 7,
+      "borderline": 0
+    },
+    "precision": {
+      "point": 0.9825,
+      "wilson95": [
+        0.9643,
+        0.9915
+      ]
+    },
+    "l3_g1_posterior": {
+      "post_sum": 13421,
+      "group_n": 13949,
+      "point": 0.9621,
+      "ci95": [
+        0.9611,
+        0.9633
+      ],
+      "canonical_note": "point=整数 post_sum/group_n;s17 lca_report.json 同源"
+    },
+    "cross_validation": {
+      "point_diff_human_minus_l3": 0.0204,
+      "l3_point_in_human_wilson": false,
+      "ci_overlap": false,
+      "ci_construction": "post_sum_ci95=逐 pattern bootstrap 分位数求和(s17_lca.py:304-306);严格「和的 bootstrap」对照=[13412,13433](cache/_l1_l3_structural_verify.py),报告构造略偏宽",
+      "structural_sensitivity_g1_estimand": {
+        "M0_indep": {
+          "post_sum": 13597,
+          "prop": 0.9748,
+          "in_human_wilson": true,
+          "post_sum_float": 13597.1
+        },
+        "M1_main": {
+          "post_sum": 13421,
+          "prop": 0.9622,
+          "in_human_wilson": false,
+          "post_sum_float": 13421.2
+        },
+        "M2_ext": {
+          "post_sum": 13489,
+          "prop": 0.967,
+          "in_human_wilson": true,
+          "note": "预注册过参数化敏感性臂,LL 最差(-495902 vs M1 -485958);结论不依赖 M2 独木,M0 单独已入人标 CI",
+          "post_sum_float": 13489.3
+        },
+        "structural_range": 0.0126,
+        "bootstrap_width": 0.0022,
+        "verify_script": "cache/_l1_l3_structural_verify.py(复现锚 M1 post_sum=13421.2 逐位 PASS)",
+        "group_n": 13949,
+        "rounding_note": "prop=post_sum_float/group_n 四舍五入 4 位;由整数 post_sum/prop 恢复分母得 13,948.2-13,949.3(展宽 1.08),双重舍入理论界 ±1.24/展宽 ≤2.49,实测远在界内=纯舍入。canonical:L3 呈报值以 s17 整数 post_sum=13,421→0.9621 为准;结构敏感性块为浮点路径(0.9622),第四小数差系同量双路径舍入;prose 一律 0.962。名义不重叠间隙 14.0 计数 ≫ 舍入噪声 ±1.2。"
+      },
+      "note": "两 CI 恰不相交(间隙 0.002),但间隙 < 结构敏感性展宽(0.0126≈6×bootstrap 宽度),判定=收敛通过不阻断;名义不相交不得解读为统计显著张力。警示:M0/M2 的 pi=0.074/0.097 系全语料患病率,与 G1 后验比例非同一 estimand,论文中不得并列引用作结构敏感性证据(须用 G1 域 0.9748/0.9670)。",
+      "paper_sentence_en": "The L3 CI [0.9611, 0.9633] reflects nonparametric-bootstrap uncertainty only (200 replicates). Under the pre-registered alternative dependence structures, the G1 estimate shifts to 0.9748 (M0, conditional independence) and 0.9670 (M2, extended dependent pairs - over-parametrized, worst log-likelihood), a model-specification range of 0.013 exceeding the bootstrap CI width of 0.002. The nominal non-overlap between the primary (M1) estimate and the human-annotation Wilson CI [0.9643, 0.9915] (gap 0.002) is therefore within model-specification sensitivity and should not be interpreted as a statistically meaningful tension."
+    },
+    "false_attribution": {
+      "TIC_case_guard(added_v3.1, tic disorder 误中)": [
+        "L1-0025",
+        "L1-0032",
+        "L1-0364"
+      ],
+      "reprogramming_T1_context_guard(代谢/EMT/血管重编程)": [
+        "L1-0137",
+        "L1-0221",
+        "L1-0350"
+      ],
+      "SCAP_bare_acronym(dental_sub T0 直中未走双轨轨2)": [
+        "L1-0374"
+      ]
+    },
+    "record_level_convergence": {
+      "date": "2026-07-27",
+      "type": "记录级收敛效度(与格级交叉验证互补)",
+      "method": "腿1 人标 FALSE 7 条 × S19 era_post_s19.parquet post_M1_era",
+      "result": {
+        "TIC(L1-0025/0032/0364)": [
+          5.4e-05,
+          7.2e-05,
+          7.2e-05
+        ],
+        "reprogramming(L1-0137/0221/0350)": [
+          5.4e-05,
+          5.4e-05,
+          7.2e-05
+        ],
+        "SCAP(L1-0374)": [
+          0.0838
+        ]
+      },
+      "g1_reference": {
+        "post_q10": 0.9985,
+        "post_q50": 1.0
+      },
+      "consistency": "7/7 人标 FALSE ↔ L3 后验 ~0(最高 0.084,远低于 G1 q10=0.9985),一致率 100%",
+      "meaning": "L3 机器有效性在记录级独立复现人标发现;S2/S3 加权层中 7 条已实质归零(混入防护=权重机制,非点名清除;手工清除违 v3.0 机械组籍纪律且留 ~237 条同类未清=伪干净)"
+    }
+  },
+  "cells_s20": {
+    "era_merged_6": {
+      "S1|NIH|era_merged": {
+        "n": 13659,
+        "post_sum": 13160.6,
+        "ess": 13233.9,
+        "ess_ratio": 0.9689,
+        "flags": []
+      },
+      "S1|CORDIS|era_merged": {
+        "n": 290,
+        "post_sum": 261.1,
+        "ess": 265.3,
+        "ess_ratio": 0.9149,
+        "flags": []
+      },
+      "S2|NIH|era_merged": {
+        "n": 94091,
+        "post_sum": 56895.4,
+        "ess": 61607.4,
+        "ess_ratio": 0.6548,
+        "flags": []
+      },
+      "S2|CORDIS|era_merged": {
+        "n": 886,
+        "post_sum": 683.5,
+        "ess": 716.5,
+        "ess_ratio": 0.8087,
+        "flags": []
+      },
+      "S3|NIH|era_merged": {
+        "n": 115678,
+        "post_sum": 56916.1,
+        "ess": 61647.5,
+        "ess_ratio": 0.5329,
+        "flags": []
+      },
+      "S3|CORDIS|era_merged": {
+        "n": 1162,
+        "post_sum": 699.6,
+        "ess": 736.5,
+        "ess_ratio": 0.6338,
+        "flags": []
+      }
+    },
+    "cells_12_key": {
+      "S1|NIH|NIH_2014_2020": {
+        "n": 8119,
+        "post_sum": 7857.2,
+        "ess_ratio": 0.973,
+        "flags": []
+      },
+      "S1|NIH|NIH_2021_2026": {
+        "n": 5540,
+        "post_sum": 5303.4,
+        "ess_ratio": 0.9628,
+        "flags": []
+      },
+      "S1|CORDIS|H2020": {
+        "n": 195,
+        "post_sum": 178.4,
+        "ess_ratio": 0.9222,
+        "flags": [
+          "small_cell_era_merged_main"
+        ]
+      },
+      "S1|CORDIS|HE": {
+        "n": 95,
+        "post_sum": 82.6,
+        "ess_ratio": 0.9001,
+        "flags": [
+          "small_cell_era_merged_main"
+        ]
+      },
+      "S2|NIH|NIH_2014_2020": {
+        "n": 49588,
+        "post_sum": 31009.3,
+        "ess_ratio": 0.6706,
+        "flags": []
+      },
+      "S2|NIH|NIH_2021_2026": {
+        "n": 44503,
+        "post_sum": 25886.2,
+        "ess_ratio": 0.6373,
+        "flags": []
+      },
+      "S2|CORDIS|H2020": {
+        "n": 634,
+        "post_sum": 499.2,
+        "ess_ratio": 0.8165,
+        "flags": []
+      },
+      "S2|CORDIS|HE": {
+        "n": 252,
+        "post_sum": 184.3,
+        "ess_ratio": 0.7899,
+        "flags": []
+      },
+      "S3|NIH|NIH_2014_2020": {
+        "n": 56862,
+        "post_sum": 31020.8,
+        "ess_ratio": 0.5852,
+        "flags": []
+      },
+      "S3|NIH|NIH_2021_2026": {
+        "n": 58816,
+        "post_sum": 25895.3,
+        "ess_ratio": 0.4825,
+        "flags": []
+      },
+      "S3|CORDIS|H2020": {
+        "n": 814,
+        "post_sum": 505.9,
+        "ess_ratio": 0.6461,
+        "flags": []
+      },
+      "S3|CORDIS|HE": {
+        "n": 348,
+        "post_sum": 193.7,
+        "ess_ratio": 0.6059,
+        "flags": []
+      }
+    },
+    "gates": {
+      "recon_era_lca": true,
+      "nesting_S1S2S3": true,
+      "purged_out_zero": true,
+      "v3_counts_match": true,
+      "ALL": true
+    },
+    "fy_note": "FY 轨迹全量列出;NIH FY2026=不完整年旗标;CORDIS fy=项目启动年;fy 出窗 [2014,2027] 的源损坏行留 cells 剔轨迹(见 fy_anomalies)",
+    "fy_anomalies": [
+      {
+        "record_id": "846299",
+        "fy": 1620,
+        "era": "H2020",
+        "group_v3": "G1",
+        "action": "kept_in_cells_excluded_from_fy_trajectory"
+      }
+    ]
+  },
+  "sw2_main_s21": {
+    "instrument": {
+      "model": "pubmedbert",
+      "pooling": "mean",
+      "L_proj": 500,
+      "R_boot": 500,
+      "R_perm": 200,
+      "grid_n": 2000,
+      "ci_note": "簇 bootstrap 冻结排序(weighted/线性化,P3-7;N2 shrink=0.957 单格外推,CI 可能略偏窄)",
+      "mc_se_note": "proj_spread/√L 为下界(P3-2a);种子实证以 sw2_multi 为准(N1)"
+    },
+    "headline_main9_equal": {
+      "S1_all": {
+        "value": 0.0017582785842236894,
+        "ci95": [
+          0.0017359204527751392,
+          0.002057296841405211
+        ],
+        "ess_flag": "ok",
+        "rel_std": 0.021420602182275386,
+        "perm_p": 0.004975124378109453
+      },
+      "S1_era_old": {
+        "value": 0.0018247749450607772,
+        "ci95": [
+          0.0018227177678156335,
+          0.0022017871597494183
+        ],
+        "ess_flag": "ok",
+        "rel_std": 0.01923060659910667,
+        "perm_p": null
+      },
+      "S1_era_new": {
+        "value": 0.0021233918666436827,
+        "ci95": [
+          0.0021901748814829557,
+          0.0026700102787654625
+        ],
+        "ess_flag": "ok",
+        "rel_std": 0.01906038731233463,
+        "perm_p": null
+      },
+      "S2_era_old": {
+        "value": 0.0020219195125155387,
+        "ci95": [
+          0.00196554021920897,
+          0.0022284805548975963
+        ],
+        "ess_flag": "ok",
+        "rel_std": 0.01795229619864535,
+        "perm_p": 0.004975124378109453
+      },
+      "S2_era_new": {
+        "value": 0.0023162454593864262,
+        "ci95": [
+          0.002283707361009248,
+          0.0026293490324226184
+        ],
+        "ess_flag": "ok",
+        "rel_std": 0.01624542800793525,
+        "perm_p": 0.01990049751243781
+      },
+      "S2_all": {
+        "value": 0.0019893669670126178,
+        "ci95": [
+          0.0019223156258242743,
+          0.002156899216965287
+        ],
+        "ess_flag": "ok",
+        "rel_std": 0.017612148579458527,
+        "perm_p": 0.004975124378109453
+      },
+      "S3_era_old": {
+        "value": 0.0021406383378268865,
+        "ci95": [
+          0.0020697778241529595,
+          0.002320911323729841
+        ],
+        "ess_flag": "ok",
+        "rel_std": 0.021935357134805697,
+        "perm_p": 0.004975124378109453
+      },
+      "S3_era_new": {
+        "value": 0.0023818103962025983,
+        "ci95": [
+          0.002329887948551569,
+          0.0026374636875302116
+        ],
+        "ess_flag": "ok",
+        "rel_std": 0.016345859905145668,
+        "perm_p": 0.009950248756218905
+      },
+      "S3_all": {
+        "value": 0.0021116044954707755,
+        "ci95": [
+          0.002039807355219828,
+          0.00225272529945276
+        ],
+        "ess_flag": "ok",
+        "rel_std": 0.02072831470658853,
+        "perm_p": 0.014925373134328358
+      }
+    },
+    "drift": {
+      "drift_NIH_S1": {
+        "value": 0.000667917710916261,
+        "ci95": [
+          0.0007162594823991647,
+          0.000846413979426892
+        ],
+        "ess_flag": "ok",
+        "rel_std": null,
+        "perm_p": null
+      },
+      "drift_NIH_S2": {
+        "value": 0.0006465252655745061,
+        "ci95": [
+          0.0006116736403177492,
+          0.0007864879399847508
+        ],
+        "ess_flag": "ok",
+        "rel_std": null,
+        "perm_p": null
+      },
+      "drift_NIH_S3": {
+        "value": 0.0006209126052180992,
+        "ci95": [
+          0.0006116587988830275,
+          0.0007593377876387519
+        ],
+        "ess_flag": "ok",
+        "rel_std": null,
+        "perm_p": null
+      },
+      "drift_COR_S1": {
+        "value": 0.0016013458676019563,
+        "ci95": [
+          0.0018862286764031837,
+          0.002218479404118986
+        ],
+        "ess_flag": "ok",
+        "rel_std": null,
+        "perm_p": null
+      },
+      "drift_COR_S2": {
+        "value": 0.0012742323417723493,
+        "ci95": [
+          0.0014390504133427666,
+          0.00168459242496048
+        ],
+        "ess_flag": "ok",
+        "rel_std": null,
+        "perm_p": null
+      },
+      "drift_COR_S3": {
+        "value": 0.0012133788864671915,
+        "ci95": [
+          0.0013465480562164683,
+          0.0015623252319181687
+        ],
+        "ess_flag": "ok",
+        "rel_std": null,
+        "perm_p": null
+      }
+    },
+    "nesting": {
+      "nest_NIH_S12": {
+        "value": 0.0022520856808560985,
+        "ci_method": "descriptive_no_ci(嵌套含交集)"
+      },
+      "nest_NIH_S23": {
+        "value": 0.00030131833767551056,
+        "ci_method": "descriptive_no_ci(嵌套含交集)"
+      },
+      "nest_COR_S12": {
+        "value": 0.001509803218446974,
+        "ci_method": "descriptive_no_ci(嵌套含交集)"
+      },
+      "nest_COR_S23": {
+        "value": 0.0005491977939360356,
+        "ci_method": "descriptive_no_ci(嵌套含交集)"
+      }
+    },
+    "fy_traj": {
+      "slope_per_year": -4.153422550166422e-05,
+      "circblock": {
+        "block": 2,
+        "R": 400,
+        "p_censored": 0.004987531172069825
+      },
+      "note": "S2 口径记录级;NIH 逐年 vs CORDIS 合并池;2026 不完整年剔除"
+    },
+    "weight_structure": {
+      "post_vs_equal_pct_range": [
+        -8.506231,
+        1.378958
+      ],
+      "amount_vs_equal_pct_range": [
+        18.44992,
+        28.645909
+      ],
+      "seed_rel_std_range_18": [
+        0.016245,
+        0.026504
+      ],
+      "_discipline": "全距机器全量重算(E1-E3 勘误后口径)"
+    },
+    "robustness_3models_rank": {
+      "pass": true,
+      "spearman": {
+        "sapbert": 0.9500000000000001,
+        "scibert": 0.9833333333333333
+      },
+      "threshold": 0.8
+    },
+    "bridge": {
+      "coverage": 0.9969787743923314,
+      "miss_n": 353,
+      "miss_by_system_group": {
+        "CORDIS|G1": 11,
+        "CORDIS|G2": 24,
+        "CORDIS|G3": 16,
+        "NIH|G1": 19,
+        "NIH|G2": 169,
+        "NIH|G3": 114
+      },
+      "miss_post_share": 0.0030152981420473015,
+      "note": "未中=v4 主分析集之外(Z 系/占位/机制剔除等),披露剔除"
+    },
+    "gates": {
+      "G-S21-1_bridge_coverage": {
+        "pass": true,
+        "value": 0.9969787743923314,
+        "threshold": 0.995
+      },
+      "G-S21-2_identity_100": {
+        "pass": true,
+        "pairs": 100,
+        "mismatch": 0
+      },
+      "G-S21-3_rank_3models": {
+        "pass": true,
+        "spearman": {
+          "sapbert": 0.9500000000000001,
+          "scibert": 0.9833333333333333
+        },
+        "threshold": 0.8
+      },
+      "G-S21-4_smoke": {
+        "pass": true,
+        "detail": {
+          "baseline_v0": 0.029005618142319087,
+          "delta1": 0.046830884031318874,
+          "delta2": 0.07895055361065256,
+          "identity": 0.0,
+          "delta2sq_recovery": {
+            "r1": 1.0381868661786677,
+            "r2": 1.035237894069215,
+            "band": [
+              0.7,
+              1.4
+            ]
+          },
+          "note": "自校准:v0²=有限样本偏差平台;(v_δ²-v0²)/(δ²/d)∈[0.7,1.4]",
+          "pass": true
+        }
+      },
+      "G-S21-5_ess_audit": {
+        "pass": true,
+        "low_ess_cells": 0
+      }
+    }
+  },
+  "localization_s25": {
+    "gates": {
+      "G-S25-1_ot_self_consistency": {
+        "pass": true,
+        "n_runs": 99,
+        "max_dev": 1.1102230246251565e-15
+      },
+      "G-S25-2_kmeans_smoke": {
+        "purity": 1.0,
+        "pass": true,
+        "design_note": "轴对齐正交球心(验证实现非初始化运气);随机球心局部最优已调试留档"
+      },
+      "G-S25-3_witness_nonempty": {
+        "pass": true
+      }
+    },
+    "headline_total_ot": {
+      "S1_all|k=200": 0.054761402214097664,
+      "S2_all|k=200": 0.06349470686513668,
+      "S3_all|k=200": 0.06976883964506005
+    },
+    "top_themes_pointer": "output/reports/s25_top_themes.csv(人工命名工作单);s25_localization.json comparisons.*.top_themes(witness 双侧)"
+  },
+  "genre_s26": {
+    "flag_union_counts": {
+      "s3": {
+        "NIH": 11632,
+        "CORDIS": 3
+      },
+      "corpus": {
+        "NIH": 113814,
+        "CORDIS": 347
+      }
+    },
+    "genre_net_share_k200_equal": {
+      "S1": 0.039328243681644226,
+      "S2": 0.09966639444547279,
+      "S3": 0.10602559636661699
+    },
+    "top10_flag_dominant_S3": 7,
+    "dual_arm_headline_dB1_equal_pct": {
+      "S1_all": 0.8699089631451724,
+      "S1_era_old": 0.5830127669254739,
+      "S1_era_new": 0.8699425166793583,
+      "S2_era_old": -4.590151952041108,
+      "S2_era_new": -2.4754802086025034,
+      "S2_all": -3.670837015651522,
+      "S3_era_old": -4.2168967308488,
+      "S3_era_new": -2.526652956184121,
+      "S3_all": -3.576523893403591
+    },
+    "delta_ranges": {
+      "equal": [
+        -4.590152,
+        0.869943
+      ],
+      "amount": [
+        -4.918901,
+        0.636462
+      ],
+      "post": [
+        -4.540368,
+        0.912429
+      ]
+    },
+    "B1_fy_traj": {
+      "slope_per_year": -3.8281710906934884e-05,
+      "circblock": {
+        "block": 2,
+        "R": 400,
+        "p_censored": 0.007481296758104738
+      }
+    },
+    "cell_counts_armB1": {
+      "S1|NIH_2014_2020": 7835,
+      "S1|NIH_2021_2026": 5380,
+      "S1|H2020": 190,
+      "S1|HE": 88,
+      "S1|NIH_all": 13215,
+      "S1|CORDIS_all": 278,
+      "S2|NIH_2014_2020": 44740,
+      "S2|NIH_2021_2026": 40838,
+      "S2|H2020": 616,
+      "S2|HE": 232,
+      "S2|NIH_all": 85578,
+      "S2|CORDIS_all": 848,
+      "S3|NIH_2014_2020": 50822,
+      "S3|NIH_2021_2026": 53116,
+      "S3|H2020": 787,
+      "S3|HE": 321,
+      "S3|NIH_all": 103938,
+      "S3|CORDIS_all": 1108,
+      "FY2014": 5546,
+      "FY2015": 5851,
+      "FY2016": 6038,
+      "FY2017": 6337,
+      "FY2018": 6937,
+      "FY2019": 6939,
+      "FY2020": 7092,
+      "FY2021": 7211,
+      "FY2022": 7322,
+      "FY2023": 7314,
+      "FY2024": 7573,
+      "FY2025": 7397
+    },
+    "negative_18_of_18": 18,
+    "multi_seeds_note": "8 种子/对比,种子键臂无关(同 proj_matrix 20260730)"
+  },
+  "robustness_s27": {
+    "dedup_arm": {
+      "headline_equal": {
+        "S1_all": {
+          "value": 0.00163755405455001,
+          "ci95": [
+            0.0016258897791667515,
+            0.001921679252412781
+          ]
+        },
+        "S2_all": {
+          "value": 0.0018042287751197485,
+          "ci95": [
+            0.0017548940955412244,
+            0.0019652745271138915
+          ]
+        },
+        "S3_all": {
+          "value": 0.0019088876102198052,
+          "ci95": [
+            0.0018539351792352058,
+            0.0020436411841458432
+          ]
+        }
+      },
+      "delta_pct_range_main9": [
+        -9.600135,
+        -5.010851
+      ],
+      "construction": "唯一标题等权(equal)为主;amount_sum/post_sum=同题求和(质量保守);CI=簇 bootstrap R=500 同 S21 法;8 种子 equal"
+    },
+    "bh_family": {
+      "n": 17,
+      "max_p_bh": 0.01990049751243781,
+      "all_p_bh_lt_0.05": true
+    },
+    "s1_fy_semantic_traj": {
+      "slope_per_year": -3.96472049236938e-05,
+      "circblock": {
+        "block": 2,
+        "R": 400,
+        "p_censored": 0.012468827930174564
+      }
+    },
+    "s1_share_endpoints_NIH": {
+      "fy2014": {
+        "fy": 2014,
+        "system": "NIH",
+        "s1_n": 1091,
+        "s3_n": 6653,
+        "s1_share": 0.16398617165188636,
+        "genre_n": 585,
+        "genre_share": 0.08793025702690516,
+        "subproject_n": 118,
+        "subproject_share": 0.017736359537050956
+      },
+      "fy2025": {
+        "fy": 2025,
+        "system": "NIH",
+        "s1_n": 859,
+        "s3_n": 10774,
+        "s1_share": 0.07972897716725451,
+        "genre_n": 984,
+        "genre_share": 0.09133098199368851,
+        "subproject_n": 300,
+        "subproject_share": 0.02784481158344162
+      }
+    },
+    "b1_rank": {
+      "sapbert": 0.9333333333333332,
+      "scibert": 0.9333333333333332
+    },
+    "gates": {
+      "G-S27-1_dedup_identity": {
+        "pass": true,
+        "dedup_count_weight": 0.001989366962955159,
+        "record_level_frozen": 0.0019893669670126178,
+        "abs_diff": 4.0574587960306996e-12,
+        "note": "唯一文本×count 权重=记录级数学恒等;去重机制正确性强证明"
+      },
+      "G-S27-2_s1_traj_cells": {
+        "pass": true,
+        "min_year_n": 859,
+        "note": "S1 语义轨迹逐年 n 全披露(见 series);2026 剔(不完整年)"
+      },
+      "G-S27-3_bh_complete": {
+        "pass": true,
+        "n_tests": 17,
+        "note": "SW2 置换与轨迹斜率家族(S21 7+1/B1 7+1/S27 1);主对比置换=删失记法 p,BH 对其为有效上界"
+      },
+      "G-S27-4_b1_rank": {
+        "pass": true,
+        "spearman": {
+          "sapbert": 0.9333333333333332,
+          "scibert": 0.9333333333333332
+        },
+        "note": "B1 主对比 equal 点估计三模型秩相关(G4 同规)"
+      }
+    }
+  },
+  "types_s23": {
+    "typed_by_group": {
+      "CORDIS|G1": {
+        "n": 290,
+        "typed": 280,
+        "typed_pct": 96.55,
+        "generic_only": 79
+      },
+      "CORDIS|G2": {
+        "n": 596,
+        "typed": 225,
+        "typed_pct": 37.75,
+        "generic_only": 96
+      },
+      "CORDIS|G3": {
+        "n": 276,
+        "typed": 4,
+        "typed_pct": 1.45,
+        "generic_only": 0
+      },
+      "NIH|G1": {
+        "n": 13659,
+        "typed": 13522,
+        "typed_pct": 99.0,
+        "generic_only": 922
+      },
+      "NIH|G2": {
+        "n": 80432,
+        "typed": 78146,
+        "typed_pct": 97.16,
+        "generic_only": 20596
+      },
+      "NIH|G3": {
+        "n": 21587,
+        "typed": 688,
+        "typed_pct": 3.19,
+        "generic_only": 44
+      }
+    },
+    "tiers_increment": {
+      "via_bare_only": 14,
+      "via_plus_only": 8,
+      "scap_only_dental": 19
+    },
+    "plural_gap_probe": {
+      "\\biPSCs\\b": {
+        "total": 258,
+        "title_silent": 231,
+        "silent_by_group": {
+          "G2": 228,
+          "OUT": 3
+        }
+      },
+      "\\bneurospheres\\b": {
+        "total": 0,
+        "title_silent": 0,
+        "silent_by_group": {}
+      },
+      "\\bgastruloids\\b": {
+        "total": 1,
+        "title_silent": 1,
+        "silent_by_group": {
+          "G2": 1
+        }
+      },
+      "\\bblastoids\\b": {
+        "total": 1,
+        "title_silent": 1,
+        "silent_by_group": {
+          "OUT": 1
+        }
+      },
+      "\\bMuse cells\\b": {
+        "total": 0,
+        "title_silent": 0,
+        "silent_by_group": {}
+      },
+      "\\bneoblasts\\b": {
+        "total": 0,
+        "title_silent": 0,
+        "silent_by_group": {}
+      }
+    },
+    "family_lifecycle_pointer": "s23_stem_types_report.json families(post 加权×体系×时代)"
+  },
+  "f6_type_composition": {
+    "population": "hit_t0 记录(标题 T0 直中,v3.0 三组前)=12,868",
+    "doc_values_top20_truncated": {
+      "HSC": 1731,
+      "iPSC": 1194,
+      "CSC": 896,
+      "NSC": 602,
+      "MSC": 651,
+      "generic_only": 4157
+    },
+    "full_aggregation_s12": {
+      "HSC": 1891,
+      "iPSC": 1621,
+      "CSC": 920,
+      "NSC": 609,
+      "MSC": 666,
+      "generic_only": 4157
+    },
+    "full_aggregation_extra": {
+      "ISC": 443,
+      "pluripotency": 1235,
+      "muscle": 360,
+      "generic": 9959,
+      "organ_specific": 229,
+      "ESC": 310,
+      "transplant": 275,
+      "adult_somatic": 97,
+      "epithelial_skin": 297
+    },
+    "erratum_E5": "doc 值系 t0_class_top(top-20)截断内聚合;iPSC 且漏并同表可见 'pluripotency;iPSC;generic' 370。引用以 full_aggregation_s12 为准",
+    "anchor_check_generic_only": true
+  },
+  "abstract_arm_s28": {
+    "drift": {
+      "title": 0.0006454276550988353,
+      "abstract": 0.0005207496129146167,
+      "ratio": 0.8068287883246551,
+      "title_perm_p": 0.004975124378109453,
+      "abstract_perm_p": 0.004975124378109453
+    },
+    "g1g2_disjoint": {
+      "title": 0.002620627960029718,
+      "abstract": 0.0006529367133606084,
+      "ratio": 0.24915276922909887
+    },
+    "trunc_share": 0.42720705870945846,
+    "sample_n": 20627,
+    "gates_status": "v2 修订登记:4b 判据废止(误设);v1 嵌套稀释留痕 run_history_v1",
+    "_note": "标题代表性专项验证(P7 协议);摘要跨体系不可比,仅体系内保真度证据"
+  },
+  "data_quality": {
+    "bridge_s21": {
+      "coverage": 0.9969787743923314,
+      "miss_n": 353,
+      "miss_by_system_group": {
+        "CORDIS|G1": 11,
+        "CORDIS|G2": 24,
+        "CORDIS|G3": 16,
+        "NIH|G1": 19,
+        "NIH|G2": 169,
+        "NIH|G3": 114
+      },
+      "miss_post_share": 0.0030152981420473015,
+      "note": "未中=v4 主分析集之外(Z 系/占位/机制剔除等),披露剔除"
+    },
+    "cordis_errata_11": "output/reports/cordis_source_errata_11.json(11 行字段错位;1 入 S3 已剔 FY 轨迹;v3.1 输入勘误补丁时点应用)",
+    "fy2026_incomplete": "RCDC 全空 vintage;旗标敏感性专用(sources README #8)",
+    "amount_rule": "NIH=award;CORDIS=total_cost;≤1 或缺失入 amount_missing_or_le1(formal 纪律)",
+    "placeholder_usd1": {
+      "registered_at": "2026-08-01",
+      "purpose": "§2.1「$1 占位=延续年簿记」相邻年份额的正典登记(案 b);禁手写",
+      "definition": {
+        "base": "构造 A:^[A-Z0-9]{3}[A-Z]{2}\\d{6} 前缀核(=p0 core_project_num/cluster_id 项目核同规)",
+        "pool": "s0_corpus 全部 award>1 行(含补充),FY 2014–2026",
+        "unit": "项目级(distinct base)",
+        "adjacency": "严格 |ΔFY|=1",
+        "denominator": "全部受影响项目(存在 award==1 行的 base)"
+      },
+      "usd1_rows": 2099,
+      "affected_projects": 1737,
+      "adjacent_share": 0.8849,
+      "any_year_share_aux": 0.9539,
+      "variants": {
+        "D_sup_keys_unmerged": {
+          "adjacent": 0.7648,
+          "any": 0.8482,
+          "projects": 1752
+        },
+        "v4_limited_denominator": {
+          "adjacent": 0.9287,
+          "any": 0.9994,
+          "projects": 1654,
+          "note": "分母口径变体(限定 v4 分析集项目核,core_project_num 对齐),非基础号构造变体"
+        }
+      },
+      "sensitivity_disclosure": "该份额对基础号构造与分母口径敏感:登记变体实测 76.5%(D 构造=补充后缀键不归并)–92.9%(v4 分析集限定分母);正典登记值(构造 A)≈88%;全部变体<94%(94%+ 相邻年不可达,原 A 级结论不变)",
+      "supplement_share_erratum": {
+        "trailing_S_single_digit": "185/2099=0.088",
+        "trailing_S_any_length": "395/2099=0.188",
+        "S_anywhere": "412/2099=0.196",
+        "note": "旧口述「18.8%」=尾部任意长度 S 后缀行份额;8.8%=单数字后缀口径;两值并存系后缀位数定义差,登记以运行时重算为准"
+      },
+      "inputs_sha256": {
+        "s0_corpus.parquet": "d599dae9812623adb128cfdada93a58491853dea9ae3bfe4954d8ae1991b40d2"
+      }
+    }
+  },
+  "gates": {
+    "G-S24-1_keys": {
+      "pass": true,
+      "missing": []
+    },
+    "G-S24-2_reconciliation": {
+      "pass": true,
+      "checks": [
+        {
+          "name": "closure_992378",
+          "pass": true,
+          "detail": "13949+81028+21863+1892+873646==992,378"
+        },
+        {
+          "name": "s20_rows_116840",
+          "pass": true,
+          "detail": "S3 两体系和=116,840"
+        },
+        {
+          "name": "s2_eq_g1g2",
+          "pass": true,
+          "detail": "S2 n=94,977==G1+G2=94,977"
+        },
+        {
+          "name": "g2_三口径勾稽",
+          "pass": true,
+          "detail": "NIH 43734.8 + CORDIS 422.4 = 44157.2(权威 44,157;全局 44,071;Δ86 漂移)"
+        },
+        {
+          "name": "f6_anchor_generic_only",
+          "pass": true,
+          "detail": "generic-only 逐位=聚合方法锚"
+        },
+        {
+          "name": "f6_erratum_registered",
+          "pass": true,
+          "detail": "全聚合 iPSC=1621/HSC=1891(doc 1,194/1,731→E5)"
+        },
+        {
+          "name": "armA_frozen_eq_s21",
+          "pass": true,
+          "detail": "S26B ArmA 冻结值==s21(1e-12)"
+        },
+        {
+          "name": "b1_negative_18_of_18",
+          "pass": true,
+          "detail": "18/18 负号一致"
+        },
+        {
+          "name": "bh_17_all_p_bh_lt_0.05",
+          "pass": true,
+          "detail": "n=17 max_p_bh=0.01990049751243781"
+        },
+        {
+          "name": "s1_share_endpoints",
+          "pass": true,
+          "detail": "NIH S1 份额 2014=0.16398617165188636 2025=0.07972897716725451(F9:16.4%→8.0%)"
+        },
+        {
+          "name": "l3_rcdc_margin_self_computed",
+          "pass": true,
+          "detail": "M1 RCDC Se 边际=0.6709(F2 0.33→E6)"
+        },
+        {
+          "name": "placeholder_adjacency_registered",
+          "pass": true,
+          "detail": "$1 占位相邻年=0.8849(构造 A,projects=1737,任意年=0.9539;D=0.7648,v4限定=0.9287)"
+        },
+        {
+          "name": "s23_nih_g1_typed",
+          "pass": true,
+          "detail": "NIH G1 typed=99.0%"
+        },
+        {
+          "name": "s28_drift_ratio_in_band",
+          "pass": true,
+          "detail": "摘要臂 drift ratio=0.807∈[0.3,1.0]"
+        },
+        {
+          "name": "s28_ordering_disjoint",
+          "pass": true,
+          "detail": "序保持 G1↔G2>drift 两模态(v2 更正对比)"
+        }
+      ]
+    },
+    "G-S24-3_dual_scope_register": {
+      "pass": true,
+      "note": "F2 三口径/F6 聚合口径/estimand(π≠格后验)/呈报层(S1/S2/S3)全部在案"
+    }
+  },
+  "all_pass": true,
+  "inputs_sha256": {
+    "screening_report.json": "60505b835437cf12db6c5ccb97aad061450a90adc31f49b76cf63ea6bf1845c5",
+    "groups_v3_report.json": "9c37f8ee6ca243776848a8034b2e5a64e91280f3718f3316d7c09f20815f81a9",
+    "lca_report.json": "c3334d36e9a0356d87e33eeaeab4a7255297748f40141a0d7091ba6614f0c8a6",
+    "era_lca_report.json": "93c6bf1ddcbdb95589a4d8e3e23ede60e8faea6c066e9ee7ed6fb797cd22c271",
+    "l1_precision_report.json": "cb0d0b59ac7697ffe501460353f42d492d3d374fd644690a3abcd12942e2893a",
+    "s20_cells_report.json": "0f0891487beb6a9e0b12922e94f459f471a2e643d9010f76c3598e2abbb8bb39",
+    "s21_sw2_main.json": "4ee8eefd7325b342cec271babd007ab20f3dda3f28e84363604844426c4a6121",
+    "s21_report.json": "d6289f666f93d5c0c3145675db10d03500c514a9a9aa3a1c88c8017a7e63de51",
+    "s25_report.json": "17a85f6966f6b9f3c88a6234963622b9e0744605c019e40bd2727c76857f0d08",
+    "s25_localization.json": "873707d2f63b98867cb61bd9ebc3a5b899bb4bd99971bbc34f76666e0d611686",
+    "s26_flags_report.json": "8bcccbfa6a5882d022a4a65984306fd6b888e7246835fdaf909d01e2800a09b4",
+    "s26_cluster_audit.json": "4bb0a4267b994cf287c8bc07eb02ebd166dbcdc9044bd64a39e28b90731d57f6",
+    "s26_sw2_dual.json": "6d6b1b7f1187c754532ac376c170efd64c3e8553d5d07e470f6c83575ee977ad",
+    "s27_robustness_pack.json": "d5aa32fa7030879a7475cf733ce89007c366f1ac9de58bcaf2e41aeb0ebc9b7e",
+    "s23_stem_types_report.json": "a0ab99b3f1673fd6cfe8df601d04ee1dc61cb872f7de9c25e96ba9e169b4c130",
+    "s12_lexical.parquet": "9ad9170ae00995c714e0c7f006944069c5d39a6de0e1a988b478c513e77a30e2",
+    "s28_abstract_arm.json": "206c21013aea40791dabb4605dd569aa2c3e3c6d2e28eff353c1ecec465c6492"
+  },
+  "elapsed_min": 0.2
+}

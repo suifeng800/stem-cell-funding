@@ -1,0 +1,17 @@
+{
+  "created": "2026-07-24",
+  "seed": 42,
+  "n": 100,
+  "strata": {
+    "A_anchor_terms": 55,
+    "A_rcdc_only": 15,
+    "B_anchor": 15,
+    "acro_bare": 15
+  },
+  "systems": {
+    "NIH": 95,
+    "CORDIS": 5
+  },
+  "source": "d1_anchor_400.csv + d1_acro_full.csv(既有标注包子集,计入正式标注量)",
+  "note": "盲标纪律:LLM 标签密封于 pilot_d1_100_llm_labels_sealed.json,人工判读完成前勿开"
+}

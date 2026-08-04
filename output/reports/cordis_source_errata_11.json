@@ -1,0 +1,125 @@
+{
+ "created": "2026-07-27",
+ "class": "CORDIS 官方转储行字段左移(startDate/endDate 位=金额,totalCost 位=masterCall,ecMaxContribution 位=ecSignatureDate;11 行全为 MSCA-IF/WF 批次)",
+ "n": 11,
+ "in_groups": {
+  "G1": [
+   "846299"
+  ],
+  "OUT": [
+   "653040",
+   "661496",
+   "699995",
+   "743637",
+   "701561",
+   "753215",
+   "101030725",
+   "101038075",
+   "101024440",
+   "891212"
+  ]
+ },
+ "impact": "fy 解析伪值(1376-2571);era=框架归属不受影响(11 行全 H2020 确认);组籍/LCA 无日期通道不受影响;10/11 在 OUT 永不入分析层;846299 在 G1(post 0.997),S20 已剔其 FY 轨迹点+留痕",
+ "handling": "v3.0 冻结产物不改;修复值于 v3.1 重筛作输入勘误补丁应用(先例:NINDS 登记勘误不重建);fy 建议取 ecSignatureDate 年(立项年)并注 imputed",
+ "rows": [
+  {
+   "record_id": "653040",
+   "corrupt_startDate_field": "183454,8",
+   "repair_totalCost_eur": 183454.8,
+   "repair_ecMaxContribution_eur": 183454.8,
+   "repair_masterCall": "MSCA-IF-2014-EF",
+   "repair_ecSignatureDate": "2015-03-27",
+   "framework_confirmed": "H2020-MSCA-IF-2014"
+  },
+  {
+   "record_id": "661496",
+   "corrupt_startDate_field": "239860,8",
+   "repair_totalCost_eur": 239860.8,
+   "repair_ecMaxContribution_eur": 239860.8,
+   "repair_masterCall": "MSCA-IF-2014-GF",
+   "repair_ecSignatureDate": "2015-04-24",
+   "framework_confirmed": "H2020-MSCA-IF-2014"
+  },
+  {
+   "record_id": "699995",
+   "corrupt_startDate_field": "171460,8",
+   "repair_totalCost_eur": 171460.8,
+   "repair_ecMaxContribution_eur": 171460.8,
+   "repair_masterCall": "MSCA-IF-2015-EF",
+   "repair_ecSignatureDate": "2016-03-10",
+   "framework_confirmed": "H2020-MSCA-IF-2015"
+  },
+  {
+   "record_id": "743637",
+   "corrupt_startDate_field": "173076",
+   "repair_totalCost_eur": 173076.0,
+   "repair_ecMaxContribution_eur": 173076.0,
+   "repair_masterCall": "MSCA-IF-2016",
+   "repair_ecSignatureDate": "2017-02-22",
+   "framework_confirmed": "H2020-MSCA-IF-2016"
+  },
+  {
+   "record_id": "701561",
+   "corrupt_startDate_field": "257191,2",
+   "repair_totalCost_eur": 257191.2,
+   "repair_ecMaxContribution_eur": 257191.2,
+   "repair_masterCall": "MSCA-IF-2015-GF",
+   "repair_ecSignatureDate": "2016-10-26",
+   "framework_confirmed": "H2020-MSCA-IF-2015"
+  },
+  {
+   "record_id": "753215",
+   "corrupt_startDate_field": "171460,8",
+   "repair_totalCost_eur": 171460.8,
+   "repair_ecMaxContribution_eur": 171460.8,
+   "repair_masterCall": "MSCA-IF-2016",
+   "repair_ecSignatureDate": "2017-11-29",
+   "framework_confirmed": "H2020-MSCA-IF-2016"
+  },
+  {
+   "record_id": "846299",
+   "corrupt_startDate_field": "162040,32",
+   "repair_totalCost_eur": 162040.32,
+   "repair_ecMaxContribution_eur": 162040.32,
+   "repair_masterCall": "MSCA-IF-2018",
+   "repair_ecSignatureDate": "2019-04-12",
+   "framework_confirmed": "H2020-MSCA-IF-2018"
+  },
+  {
+   "record_id": "101030725",
+   "corrupt_startDate_field": "184707,84",
+   "repair_totalCost_eur": 184707.84,
+   "repair_ecMaxContribution_eur": 184707.84,
+   "repair_masterCall": "MSCA-IF-2020",
+   "repair_ecSignatureDate": "2021-04-12",
+   "framework_confirmed": "H2020-MSCA-IF-2020"
+  },
+  {
+   "record_id": "101038075",
+   "corrupt_startDate_field": "137625,6",
+   "repair_totalCost_eur": 137625.6,
+   "repair_ecMaxContribution_eur": 137625.6,
+   "repair_masterCall": "WF-03-2020",
+   "repair_ecSignatureDate": "2021-04-22",
+   "framework_confirmed": "H2020-WF-03-2020"
+  },
+  {
+   "record_id": "101024440",
+   "corrupt_startDate_field": "204415,68",
+   "repair_totalCost_eur": 204415.68,
+   "repair_ecMaxContribution_eur": 204415.68,
+   "repair_masterCall": "MSCA-IF-2020",
+   "repair_ecSignatureDate": "2021-04-19",
+   "framework_confirmed": "H2020-MSCA-IF-2020"
+  },
+  {
+   "record_id": "891212",
+   "corrupt_startDate_field": "162806,4",
+   "repair_totalCost_eur": 162806.4,
+   "repair_ecMaxContribution_eur": 162806.4,
+   "repair_masterCall": "MSCA-IF-2019",
+   "repair_ecSignatureDate": "2020-12-15",
+   "framework_confirmed": "H2020-MSCA-IF-2019"
+  }
+ ]
+}

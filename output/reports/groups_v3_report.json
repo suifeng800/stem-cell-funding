@@ -1,0 +1,67 @@
+{
+  "created": "2026-07-26",
+  "design": "筛选稿 v3.0 三组结构",
+  "counts": {
+    "G1": 13949,
+    "G2": 81028,
+    "G2_from_d1": 78435,
+    "G2_from_flag": 2593,
+    "G3": 21863,
+    "G3_from_d1": 19848,
+    "G3_from_flag": 2015,
+    "PURGED": 1892,
+    "purged_topic_a": 1857,
+    "purged_acro": 35,
+    "topic_true_kept": 25,
+    "OUT": 873646,
+    "total": 992378,
+    "by_group_system": {
+      "G1|CORDIS": 290,
+      "G1|NIH": 13659,
+      "G2|CORDIS": 596,
+      "G2|NIH": 80432,
+      "G3|CORDIS": 276,
+      "G3|NIH": 21587,
+      "OUT|CORDIS": 54897,
+      "OUT|NIH": 818749,
+      "PURGED|CORDIS": 1858,
+      "PURGED|NIH": 34
+    },
+    "g2_cells": {
+      "channel_terms_only": 41662,
+      "channel_double": 36138,
+      "channel_cls_only": 3228
+    },
+    "g3_cells": {
+      "track_b": 19798,
+      "t2_only": 2015,
+      "acro_residue": 31,
+      "topic_phrase": 18,
+      "abstract_only": 1
+    },
+    "acro_purge_reasons": {
+      "NSC=compound_number": 11,
+      "HSC=liver_context": 6,
+      "EPC=enhanced_patient_care": 5,
+      "ESC=methods_core": 5,
+      "HSC=hepatic_stellate": 5,
+      "CSC=survival_calculator": 2,
+      "EPC=energy_building": 1
+    },
+    "flag_routing": {
+      "to_G2": 2593,
+      "to_G3": 2015
+    }
+  },
+  "assertions": {
+    "G1==13949": true,
+    "G2==81028": true,
+    "flag_to_G2==2593": true,
+    "flag_to_G3==2015": true,
+    "topic_purged==1857": true,
+    "topic_kept==25": true,
+    "topic_reconcile==1882": true,
+    "closure==992378": true
+  },
+  "all_assertions_pass": true
+}

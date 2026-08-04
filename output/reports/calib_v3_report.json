@@ -1,0 +1,125 @@
+{
+  "created": "2026-07-26T13:25:19.146805",
+  "n_annotated": 268,
+  "by_stratum": [
+    {
+      "stratum": "cal_double",
+      "group": "G2",
+      "cell": "channel_double",
+      "pool": 36138,
+      "n": 40,
+      "focus": 33,
+      "borderline": 0,
+      "focus_rate": 0.825,
+      "ci95": [
+        0.6805,
+        0.9125
+      ],
+      "ci_halfwidth": 0.116,
+      "status": "可停(CI达标)"
+    },
+    {
+      "stratum": "cal_terms",
+      "group": "G2",
+      "cell": "channel_terms_only",
+      "pool": 41662,
+      "n": 60,
+      "focus": 40,
+      "borderline": 0,
+      "focus_rate": 0.6667,
+      "ci95": [
+        0.5406,
+        0.7727
+      ],
+      "ci_halfwidth": 0.1161,
+      "status": "可停(CI达标)"
+    },
+    {
+      "stratum": "cal_cls",
+      "group": "G2",
+      "cell": "channel_cls_only",
+      "pool": 3228,
+      "n": 25,
+      "focus": 6,
+      "borderline": 0,
+      "focus_rate": 0.24,
+      "ci95": [
+        0.115,
+        0.4343
+      ],
+      "ci_halfwidth": 0.1597,
+      "status": "续标(目标±15%)"
+    },
+    {
+      "stratum": "cal_trackb",
+      "group": "G3",
+      "cell": "track_b",
+      "pool": 19798,
+      "n": 60,
+      "focus": 15,
+      "borderline": 0,
+      "focus_rate": 0.25,
+      "ci95": [
+        0.1578,
+        0.3723
+      ],
+      "ci_halfwidth": 0.1073,
+      "status": "可停(CI达标)"
+    },
+    {
+      "stratum": "cal_t2",
+      "group": "G3",
+      "cell": "t2_only",
+      "pool": 2011,
+      "n": 25,
+      "focus": 3,
+      "borderline": 0,
+      "focus_rate": 0.12,
+      "ci95": [
+        0.0417,
+        0.2996
+      ],
+      "ci_halfwidth": 0.1289,
+      "status": "可停(CI达标)"
+    },
+    {
+      "stratum": "cal_acro",
+      "group": "G3",
+      "cell": "acro_residue",
+      "pool": 33,
+      "n": 33,
+      "focus": 2,
+      "borderline": 0,
+      "focus_rate": 0.0606,
+      "ci95": [
+        0.0168,
+        0.1961
+      ],
+      "ci_halfwidth": 0.0896,
+      "status": "全量层"
+    },
+    {
+      "stratum": "cal_topic",
+      "group": "G3",
+      "cell": "topic_phrase+topic_tag",
+      "pool": 25,
+      "n": 25,
+      "focus": 22,
+      "borderline": 0,
+      "focus_rate": 0.88,
+      "ci95": [
+        0.7004,
+        0.9583
+      ],
+      "ci_halfwidth": 0.1289,
+      "status": "全量层"
+    }
+  ],
+  "corrected_focus_estimates": {
+    "G2_focus_est": 58363,
+    "G3_focus_est": 5215,
+    "G2G3_focus_est": 63578,
+    "SE_delta": 3529.9,
+    "note": "校正值=Σ 格池量×格 focus 率;SE 为 delta 法(格间独立);G1 精度另由腿1 precision_400 承担,不在此校正"
+  }
+}

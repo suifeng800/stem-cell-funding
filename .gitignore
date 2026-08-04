@@ -1,6 +1,10 @@
 data/
 cache/
-output/
-external/
+output/*
+!output/reports/
+!output/gate_samples/
+!output/input_manifest.json
+external/*
+!external/title_pipeline/
 __pycache__/
 *.pyc

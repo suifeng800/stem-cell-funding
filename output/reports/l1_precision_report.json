@@ -1,0 +1,103 @@
+{
+ "created": "2026-07-27",
+ "round": 1,
+ "n": 400,
+ "labels": {
+  "true": 393,
+  "false": 7,
+  "borderline": 0
+ },
+ "precision_excl_borderline": {
+  "point": 0.9825,
+  "wilson95": [
+   0.9643,
+   0.9915
+  ]
+ },
+ "l3_g1_posterior": {
+  "post_sum": 13421,
+  "group_n": 13949,
+  "point": 0.9621,
+  "ci95": [
+   0.9611,
+   0.9633
+  ],
+  "canonical_note": "point=整数 post_sum/group_n;s17 lca_report.json 同源"
+ },
+ "cross_validation": {
+  "point_diff_human_minus_l3": 0.0204,
+  "l3_point_in_human_wilson": false,
+  "ci_overlap": false,
+  "ci_construction": "post_sum_ci95=逐 pattern bootstrap 分位数求和(s17_lca.py:304-306);严格「和的 bootstrap」对照=[13412,13433](cache/_l1_l3_structural_verify.py),报告构造略偏宽",
+  "structural_sensitivity_g1_estimand": {
+   "M0_indep": {
+    "post_sum": 13597,
+    "prop": 0.9748,
+    "in_human_wilson": true,
+    "post_sum_float": 13597.1
+   },
+   "M1_main": {
+    "post_sum": 13421,
+    "prop": 0.9622,
+    "in_human_wilson": false,
+    "post_sum_float": 13421.2
+   },
+   "M2_ext": {
+    "post_sum": 13489,
+    "prop": 0.967,
+    "in_human_wilson": true,
+    "note": "预注册过参数化敏感性臂,LL 最差(-495902 vs M1 -485958);结论不依赖 M2 独木,M0 单独已入人标 CI",
+    "post_sum_float": 13489.3
+   },
+   "structural_range": 0.0126,
+   "bootstrap_width": 0.0022,
+   "verify_script": "cache/_l1_l3_structural_verify.py(复现锚 M1 post_sum=13421.2 逐位 PASS)",
+   "group_n": 13949,
+   "rounding_note": "prop=post_sum_float/group_n 四舍五入 4 位;由整数 post_sum/prop 恢复分母得 13,948.2-13,949.3(展宽 1.08),双重舍入理论界 ±1.24/展宽 ≤2.49,实测远在界内=纯舍入。canonical:L3 呈报值以 s17 整数 post_sum=13,421→0.9621 为准;结构敏感性块为浮点路径(0.9622),第四小数差系同量双路径舍入;prose 一律 0.962。名义不重叠间隙 14.0 计数 ≫ 舍入噪声 ±1.2。"
+  },
+  "note": "两 CI 恰不相交(间隙 0.002),但间隙 < 结构敏感性展宽(0.0126≈6×bootstrap 宽度),判定=收敛通过不阻断;名义不相交不得解读为统计显著张力。警示:M0/M2 的 pi=0.074/0.097 系全语料患病率,与 G1 后验比例非同一 estimand,论文中不得并列引用作结构敏感性证据(须用 G1 域 0.9748/0.9670)。",
+  "paper_sentence_en": "The L3 CI [0.9611, 0.9633] reflects nonparametric-bootstrap uncertainty only (200 replicates). Under the pre-registered alternative dependence structures, the G1 estimate shifts to 0.9748 (M0, conditional independence) and 0.9670 (M2, extended dependent pairs - over-parametrized, worst log-likelihood), a model-specification range of 0.013 exceeding the bootstrap CI width of 0.002. The nominal non-overlap between the primary (M1) estimate and the human-annotation Wilson CI [0.9643, 0.9915] (gap 0.002) is therefore within model-specification sensitivity and should not be interpreted as a statistically meaningful tension."
+ },
+ "false_attribution_vocab_feedback": {
+  "TIC_case_guard(added_v3.1, tic disorder 误中)": [
+   "L1-0025",
+   "L1-0032",
+   "L1-0364"
+  ],
+  "reprogramming_T1_context_guard(代谢/EMT/血管重编程)": [
+   "L1-0137",
+   "L1-0221",
+   "L1-0350"
+  ],
+  "SCAP_bare_acronym(dental_sub T0 直中未走双轨轨2)": [
+   "L1-0374"
+  ]
+ },
+ "retest": "≥14 天前 100 条重标 → intra-annotator κ(脚本待写)",
+ "record_level_convergence": {
+  "date": "2026-07-27",
+  "type": "记录级收敛效度(与格级交叉验证互补)",
+  "method": "腿1 人标 FALSE 7 条 × S19 era_post_s19.parquet post_M1_era",
+  "result": {
+   "TIC(L1-0025/0032/0364)": [
+    5.4e-05,
+    7.2e-05,
+    7.2e-05
+   ],
+   "reprogramming(L1-0137/0221/0350)": [
+    5.4e-05,
+    5.4e-05,
+    7.2e-05
+   ],
+   "SCAP(L1-0374)": [
+    0.0838
+   ]
+  },
+  "g1_reference": {
+   "post_q10": 0.9985,
+   "post_q50": 1.0
+  },
+  "consistency": "7/7 人标 FALSE ↔ L3 后验 ~0(最高 0.084,远低于 G1 q10=0.9985),一致率 100%",
+  "meaning": "L3 机器有效性在记录级独立复现人标发现;S2/S3 加权层中 7 条已实质归零(混入防护=权重机制,非点名清除;手工清除违 v3.0 机械组籍纪律且留 ~237 条同类未清=伪干净)"
+ }
+}

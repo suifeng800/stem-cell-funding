@@ -1,0 +1,1186 @@
+{
+  "generated_at": "2026-07-31 08:45:40",
+  "purpose": "S23 stem_type 机械类型抽取器(v3.0 §9 前向登记;L_A 前置)",
+  "taxonomy": {
+    "classes": [
+      "pluripotency",
+      "ESC",
+      "iPSC",
+      "adult_somatic",
+      "MSC",
+      "HSC",
+      "NSC",
+      "CSC",
+      "ADSC",
+      "epithelial_skin",
+      "ISC",
+      "muscle",
+      "organ_specific",
+      "germ",
+      "endothelial",
+      "neural_crest",
+      "dental_sub",
+      "extended_pluri",
+      "olfactory",
+      "inner_ear",
+      "rare",
+      "animal_model",
+      "transplant",
+      "generic"
+    ],
+    "note": "T0 24 类;T1/T2 非类型结构性排除=TIC/重编程陷阱免疫"
+  },
+  "evidence_tiers": {
+    "fw": "T0 全词组(s0 import 同规)",
+    "acro": "前缀缩写大小写敏感",
+    "ml": "多语干词→generic",
+    "bare": "裸缩写+守卫+同字段干语境(EPC→endothelial)",
+    "plus": "机械复数扩展臂(L_A 双臂;默认不入 fams,增量计量)"
+  },
+  "divergence_register": [
+    "bare MSC 学位守卫按意图实现(混合大小写 \\bMSc\\b 无 re.I + master of science);s0 生产 MSC_GUARD re.I 自匹配致 bare-MSC 分支死代码(保守方向,成员资格零回溯影响;v3.1 交叉引用)",
+    "plus 臂=L_A 仪器层扩展,非甄选变更;组籍不动;变体清单见 plus_arm.additions",
+    "SCAP→dental_sub 机械命中(v3.1 治理项,腿1 L1-0374);scap_only_dental 列计量",
+    "'hematopoietic cell transplant' 变体漏网=S22 探针2 已登记项,本仪器 fw 同盲(词表同源);v3.1 裁定"
+  ],
+  "plus_arm": {
+    "additions": {
+      "pluripotency": [
+        "multipotents",
+        "oligopotents",
+        "pluripotencies",
+        "pluripotents",
+        "totipotents",
+        "unipotents"
+      ],
+      "ESC": [
+        "ESC lines",
+        "blastocyst stems",
+        "blastoids",
+        "embryonal carcinomas",
+        "embryonic stems",
+        "gastruloids"
+      ],
+      "iPSC": [
+        "iPSCs",
+        "induced pluripotents",
+        "reprogrammed pluripotents"
+      ],
+      "MSC": [
+        "marrow stromal cells",
+        "mesenchymal stems",
+        "mesenchymal stromals"
+      ],
+      "HSC": [
+        "HSPCs",
+        "PBSCs",
+        "bone marrow stems",
+        "cord blood stems",
+        "erythroid progenitors",
+        "haematopoetics",
+        "haematopoietic stems",
+        "hematopoetics",
+        "hematopoietic progenitors",
+        "hematopoietic stems",
+        "lymphoid progenitors",
+        "megakaryocyte progenitors",
+        "mobilized stems",
+        "myeloid progenitors",
+        "peripheral blood stems",
+        "umbilical cord bloods"
+      ],
+      "NSC": [
+        "neural progenitors",
+        "neural stems",
+        "neuroepithelial stems",
+        "neurospheres"
+      ],
+      "CSC": [
+        "cancer stems",
+        "cancer-initiating cells",
+        "leukaemia stems",
+        "leukaemic stems",
+        "leukemia stems",
+        "leukemic stems",
+        "tumor stems",
+        "tumor-initiatings",
+        "tumour stems",
+        "tumour-initiatings"
+      ],
+      "ADSC": [
+        "adipose stems",
+        "adipose-derived stems"
+      ],
+      "epithelial_skin": [
+        "bulge stems",
+        "epidermal stems",
+        "epithelial stems",
+        "hair follicle bulges",
+        "hair follicle stems",
+        "limbal stems",
+        "skin stems"
+      ],
+      "ISC": [
+        "Lgr5s",
+        "crypt stems",
+        "intestinal stems"
+      ],
+      "muscle": [
+        "muscle stems"
+      ],
+      "organ_specific": [
+        "alveolar progenitors",
+        "beta-cell progenitors",
+        "bronchial stems",
+        "cardiac progenitors",
+        "cardiomyocyte progenitors",
+        "dental pulp stems",
+        "hepatic stems",
+        "kidney stems",
+        "liver progenitors",
+        "mammary stems",
+        "pancreatic progenitors",
+        "periodontal ligament stems",
+        "renal progenitors",
+        "retinal progenitors",
+        "retinal stems",
+        "synovial stems",
+        "tendon stems"
+      ],
+      "germ": [
+        "germ stem cells",
+        "germline stems",
+        "oogonials",
+        "spermatogonials"
+      ],
+      "endothelial": [
+        "endothelial progenitors"
+      ],
+      "neural_crest": [
+        "NCSCs",
+        "neural crest stems"
+      ],
+      "dental_sub": [
+        "SCAPs",
+        "SHEDs",
+        "dental follicle stems"
+      ],
+      "extended_pluri": [
+        "EPSCs",
+        "extended pluripotents"
+      ],
+      "olfactory": [
+        "olfactory ensheathings",
+        "olfactory neural stems",
+        "olfactory stems"
+      ],
+      "inner_ear": [
+        "cochlear progenitors",
+        "hair cell progenitors",
+        "inner ear stems",
+        "otic progenitors"
+      ],
+      "rare": [
+        "Muse cells",
+        "VSELs",
+        "Wharton's jelly stems",
+        "amniotic fluid stems",
+        "menstrual blood stems",
+        "parthenogenetic stems",
+        "placental stems",
+        "trophoblast stems"
+      ],
+      "animal_model": [
+        "axolotl regenerations",
+        "blastemas",
+        "germline stems",
+        "neoblasts",
+        "planarian stems",
+        "zebrafish stems"
+      ],
+      "transplant": [
+        "HSCTs",
+        "bone marrow transplants",
+        "hematopoietic transplants",
+        "stem cell grafts",
+        "stem cell transplants"
+      ],
+      "generic": [
+        "stem-cells",
+        "stem-like cells",
+        "stem/progenitors",
+        "stemcells"
+      ]
+    },
+    "default": "fams 不含 plus;fams_plus 为并集"
+  },
+  "counts": {
+    "CORDIS|G1": {
+      "n": 290,
+      "typed": 280,
+      "typed_pct": 96.55,
+      "generic_only": 79,
+      "ch_title_only": 152,
+      "ch_terms_only": 0,
+      "ch_both": 128,
+      "ch_none": 10
+    },
+    "CORDIS|G2": {
+      "n": 596,
+      "typed": 225,
+      "typed_pct": 37.75,
+      "generic_only": 96,
+      "ch_title_only": 2,
+      "ch_terms_only": 220,
+      "ch_both": 3,
+      "ch_none": 371
+    },
+    "CORDIS|G3": {
+      "n": 276,
+      "typed": 4,
+      "typed_pct": 1.45,
+      "generic_only": 0,
+      "ch_title_only": 0,
+      "ch_terms_only": 3,
+      "ch_both": 1,
+      "ch_none": 272
+    },
+    "NIH|G1": {
+      "n": 13659,
+      "typed": 13522,
+      "typed_pct": 99.0,
+      "generic_only": 922,
+      "ch_title_only": 200,
+      "ch_terms_only": 698,
+      "ch_both": 12624,
+      "ch_none": 137
+    },
+    "NIH|G2": {
+      "n": 80432,
+      "typed": 78146,
+      "typed_pct": 97.16,
+      "generic_only": 20596,
+      "ch_title_only": 0,
+      "ch_terms_only": 78111,
+      "ch_both": 35,
+      "ch_none": 2286
+    },
+    "NIH|G3": {
+      "n": 21587,
+      "typed": 688,
+      "typed_pct": 3.19,
+      "generic_only": 44,
+      "ch_title_only": 0,
+      "ch_terms_only": 684,
+      "ch_both": 4,
+      "ch_none": 20899
+    }
+  },
+  "families": {
+    "pluripotency": {
+      "NIH|NIH_2014_2020": {
+        "n": 12307,
+        "post_sum": 8931.5
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 15022,
+        "post_sum": 9747.9
+      },
+      "CORDIS|H2020": {
+        "n": 53,
+        "post_sum": 37.7
+      },
+      "CORDIS|HE": {
+        "n": 56,
+        "post_sum": 37.9
+      }
+    },
+    "ESC": {
+      "NIH|NIH_2014_2020": {
+        "n": 6097,
+        "post_sum": 4263.6
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 3333,
+        "post_sum": 2413.1
+      },
+      "CORDIS|H2020": {
+        "n": 20,
+        "post_sum": 15.8
+      },
+      "CORDIS|HE": {
+        "n": 8,
+        "post_sum": 5.9
+      }
+    },
+    "iPSC": {
+      "NIH|NIH_2014_2020": {
+        "n": 9302,
+        "post_sum": 6499.8
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 12101,
+        "post_sum": 7436.6
+      },
+      "CORDIS|H2020": {
+        "n": 52,
+        "post_sum": 40.3
+      },
+      "CORDIS|HE": {
+        "n": 51,
+        "post_sum": 33.7
+      }
+    },
+    "adult_somatic": {
+      "NIH|NIH_2014_2020": {
+        "n": 1622,
+        "post_sum": 1530.2
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 967,
+        "post_sum": 888.9
+      },
+      "CORDIS|H2020": {
+        "n": 7,
+        "post_sum": 5.1
+      },
+      "CORDIS|HE": {
+        "n": 5,
+        "post_sum": 2.8
+      }
+    },
+    "MSC": {
+      "NIH|NIH_2014_2020": {
+        "n": 3258,
+        "post_sum": 2603.5
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 2720,
+        "post_sum": 1873.7
+      },
+      "CORDIS|H2020": {
+        "n": 24,
+        "post_sum": 19.2
+      },
+      "CORDIS|HE": {
+        "n": 7,
+        "post_sum": 4.0
+      }
+    },
+    "HSC": {
+      "NIH|NIH_2014_2020": {
+        "n": 8208,
+        "post_sum": 5993.3
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 7692,
+        "post_sum": 4866.7
+      },
+      "CORDIS|H2020": {
+        "n": 28,
+        "post_sum": 20.8
+      },
+      "CORDIS|HE": {
+        "n": 28,
+        "post_sum": 21.3
+      }
+    },
+    "NSC": {
+      "NIH|NIH_2014_2020": {
+        "n": 4431,
+        "post_sum": 2968.9
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 3723,
+        "post_sum": 2266.8
+      },
+      "CORDIS|H2020": {
+        "n": 13,
+        "post_sum": 10.5
+      },
+      "CORDIS|HE": {
+        "n": 9,
+        "post_sum": 6.0
+      }
+    },
+    "CSC": {
+      "NIH|NIH_2014_2020": {
+        "n": 5078,
+        "post_sum": 4120.2
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 4278,
+        "post_sum": 2940.8
+      },
+      "CORDIS|H2020": {
+        "n": 28,
+        "post_sum": 26.5
+      },
+      "CORDIS|HE": {
+        "n": 14,
+        "post_sum": 10.3
+      }
+    },
+    "ADSC": {
+      "NIH|NIH_2014_2020": {
+        "n": 21,
+        "post_sum": 20.2
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 155,
+        "post_sum": 71.7
+      }
+    },
+    "epithelial_skin": {
+      "NIH|NIH_2014_2020": {
+        "n": 372,
+        "post_sum": 312.5
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 1266,
+        "post_sum": 902.6
+      },
+      "CORDIS|H2020": {
+        "n": 5,
+        "post_sum": 5.0
+      },
+      "CORDIS|HE": {
+        "n": 1,
+        "post_sum": 1.0
+      }
+    },
+    "ISC": {
+      "NIH|NIH_2014_2020": {
+        "n": 538,
+        "post_sum": 509.8
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 744,
+        "post_sum": 617.7
+      },
+      "CORDIS|H2020": {
+        "n": 9,
+        "post_sum": 9.0
+      },
+      "CORDIS|HE": {
+        "n": 3,
+        "post_sum": 3.0
+      }
+    },
+    "muscle": {
+      "NIH|NIH_2014_2020": {
+        "n": 902,
+        "post_sum": 677.2
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 913,
+        "post_sum": 623.7
+      },
+      "CORDIS|H2020": {
+        "n": 1,
+        "post_sum": 1.0
+      },
+      "CORDIS|HE": {
+        "n": 4,
+        "post_sum": 3.6
+      }
+    },
+    "organ_specific": {
+      "NIH|NIH_2014_2020": {
+        "n": 567,
+        "post_sum": 408.9
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 707,
+        "post_sum": 414.9
+      },
+      "CORDIS|H2020": {
+        "n": 2,
+        "post_sum": 2.0
+      },
+      "CORDIS|HE": {
+        "n": 1,
+        "post_sum": 0.2
+      }
+    },
+    "germ": {
+      "NIH|NIH_2014_2020": {
+        "n": 359,
+        "post_sum": 335.6
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 339,
+        "post_sum": 304.2
+      }
+    },
+    "endothelial": {
+      "NIH|NIH_2014_2020": {
+        "n": 174,
+        "post_sum": 126.2
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 478,
+        "post_sum": 298.3
+      }
+    },
+    "neural_crest": {
+      "NIH|NIH_2014_2020": {
+        "n": 1,
+        "post_sum": 1.0
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 3,
+        "post_sum": 3.0
+      }
+    },
+    "dental_sub": {
+      "NIH|NIH_2014_2020": {
+        "n": 20,
+        "post_sum": 8.4
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 22,
+        "post_sum": 2.3
+      },
+      "CORDIS|HE": {
+        "n": 1,
+        "post_sum": 0.2
+      }
+    },
+    "extended_pluri": {},
+    "olfactory": {
+      "NIH|NIH_2014_2020": {
+        "n": 6,
+        "post_sum": 5.2
+      }
+    },
+    "inner_ear": {
+      "NIH|NIH_2014_2020": {
+        "n": 7,
+        "post_sum": 7.0
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 2,
+        "post_sum": 2.0
+      }
+    },
+    "rare": {
+      "NIH|NIH_2014_2020": {
+        "n": 25,
+        "post_sum": 17.5
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 239,
+        "post_sum": 188.4
+      },
+      "CORDIS|H2020": {
+        "n": 2,
+        "post_sum": 2.0
+      },
+      "CORDIS|HE": {
+        "n": 1,
+        "post_sum": 0.8
+      }
+    },
+    "animal_model": {
+      "NIH|NIH_2014_2020": {
+        "n": 414,
+        "post_sum": 345.7
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 385,
+        "post_sum": 296.6
+      },
+      "CORDIS|H2020": {
+        "n": 1,
+        "post_sum": 1.0
+      }
+    },
+    "transplant": {
+      "NIH|NIH_2014_2020": {
+        "n": 5577,
+        "post_sum": 4070.4
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 4451,
+        "post_sum": 3025.7
+      },
+      "CORDIS|H2020": {
+        "n": 1,
+        "post_sum": 1.0
+      }
+    },
+    "generic": {
+      "NIH|NIH_2014_2020": {
+        "n": 47767,
+        "post_sum": 30925.9
+      },
+      "NIH|NIH_2021_2026": {
+        "n": 43206,
+        "post_sum": 25810.9
+      },
+      "CORDIS|H2020": {
+        "n": 262,
+        "post_sum": 205.9
+      },
+      "CORDIS|HE": {
+        "n": 187,
+        "post_sum": 131.3
+      }
+    }
+  },
+  "family_aggregation_note": "族聚合=F6 同规:记录含族即计(多标签);generic_only=仅 generic",
+  "tiers_increment": {
+    "via_bare_only": 14,
+    "via_plus_only": 8,
+    "scap_only_dental": 19
+  },
+  "top_combinations_s3": {
+    "generic": 21737,
+    "generic;iPSC;pluripotency": 13115,
+    "HSC;generic": 5846,
+    "CSC;generic": 5600,
+    "NSC;generic": 4382,
+    "ESC;generic": 3378,
+    "MSC;generic": 3196,
+    "HSC;bare_HSC;generic;transplant": 2599,
+    "generic;pluripotency": 2364,
+    "acro_iPSC;generic;iPSC;pluripotency": 2354,
+    "HSC;generic;transplant": 2238,
+    "generic;transplant": 1867,
+    "NSC;generic;iPSC;pluripotency": 1263,
+    "generic;muscle": 1136,
+    "ESC;acro_ESC;bare_ESC;generic": 1081,
+    "epithelial_skin;generic": 837,
+    "adult_somatic;generic": 735,
+    "ESC;generic;iPSC;pluripotency": 700,
+    "HSC;bare_HSC;generic": 627,
+    "ESC;generic;pluripotency": 609
+  },
+  "plural_gap_probe": {
+    "\\biPSCs\\b": {
+      "total": 258,
+      "title_silent": 231,
+      "silent_by_group": {
+        "G2": 228,
+        "OUT": 3
+      }
+    },
+    "\\bneurospheres\\b": {
+      "total": 0,
+      "title_silent": 0,
+      "silent_by_group": {}
+    },
+    "\\bgastruloids\\b": {
+      "total": 1,
+      "title_silent": 1,
+      "silent_by_group": {
+        "G2": 1
+      }
+    },
+    "\\bblastoids\\b": {
+      "total": 1,
+      "title_silent": 1,
+      "silent_by_group": {
+        "OUT": 1
+      }
+    },
+    "\\bMuse cells\\b": {
+      "total": 0,
+      "title_silent": 0,
+      "silent_by_group": {}
+    },
+    "\\bneoblasts\\b": {
+      "total": 0,
+      "title_silent": 0,
+      "silent_by_group": {}
+    }
+  },
+  "gates": {
+    "G-S23-1_vocab_consistency": {
+      "pass": true,
+      "keys_compared": [
+        "T0",
+        "T0_acro_case_sensitive",
+        "T0_multilingual"
+      ],
+      "v32_extra_keys": [
+        "enrichment_flags"
+      ],
+      "note": "v3.2=v3.1+enrichment_flags(07-24 治理注记);类型相关键零漂移"
+    },
+    "G-S23-2_unit_tests": {
+      "pass": true,
+      "n_gated": 46,
+      "detail": [
+        {
+          "id": "fw.pluripotency.accept",
+          "matcher": "fw:pluripotency",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.ESC.accept",
+          "matcher": "fw:ESC",
+          "type": "must_hit",
+          "n": 3,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.iPSC.accept",
+          "matcher": "fw:iPSC",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.adult_somatic.accept",
+          "matcher": "fw:adult_somatic",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.MSC.accept",
+          "matcher": "fw:MSC",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.HSC.accept",
+          "matcher": "fw:HSC",
+          "type": "must_hit",
+          "n": 3,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.NSC.accept",
+          "matcher": "fw:NSC",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.CSC.accept",
+          "matcher": "fw:CSC",
+          "type": "must_hit",
+          "n": 3,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.ADSC.accept",
+          "matcher": "fw:ADSC",
+          "type": "must_hit",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.epithelial_skin.accept",
+          "matcher": "fw:epithelial_skin",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.ISC.accept",
+          "matcher": "fw:ISC",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.muscle.accept",
+          "matcher": "fw:muscle",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.organ_specific.accept",
+          "matcher": "fw:organ_specific",
+          "type": "must_hit",
+          "n": 3,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.germ.accept",
+          "matcher": "fw:germ",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.endothelial.accept",
+          "matcher": "fw:endothelial",
+          "type": "must_hit",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.neural_crest.accept",
+          "matcher": "fw:neural_crest",
+          "type": "must_hit",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.dental_sub.accept",
+          "matcher": "fw:dental_sub",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.extended_pluri.accept",
+          "matcher": "fw:extended_pluri",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.olfactory.accept",
+          "matcher": "fw:olfactory",
+          "type": "must_hit",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.inner_ear.accept",
+          "matcher": "fw:inner_ear",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.rare.accept",
+          "matcher": "fw:rare",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.animal_model.accept",
+          "matcher": "fw:animal_model",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.transplant.accept",
+          "matcher": "fw:transplant",
+          "type": "must_hit",
+          "n": 3,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.generic.accept",
+          "matcher": "fw:generic",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.iPSC.reject.frozen_plural_gap",
+          "matcher": "fw:iPSC",
+          "type": "must_reject",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "fw.dental_sub.candidate_reject.scap_protein",
+          "matcher": "fw:dental_sub",
+          "type": "candidate_reject",
+          "n": 1,
+          "gated": false,
+          "violations": [
+            "SCAP/SREBP complex in cholesterol homeostasis"
+          ],
+          "pass": null,
+          "current_fires": [
+            true
+          ]
+        },
+        {
+          "id": "fw.transplant.candidate_hit.cell_variant",
+          "matcher": "fw:transplant",
+          "type": "candidate_hit",
+          "n": 1,
+          "gated": false,
+          "violations": [
+            "hematopoietic cell transplant outcomes"
+          ],
+          "pass": null,
+          "current_fires": [
+            false
+          ]
+        },
+        {
+          "id": "acro.iPSC.accept",
+          "matcher": "acro:iPSC",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "acro.iPSC.reject.case",
+          "matcher": "acro:iPSC",
+          "type": "must_reject",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "acro.MSC.accept",
+          "matcher": "acro:MSC",
+          "type": "must_hit",
+          "n": 3,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "acro.dental.accept",
+          "matcher": "acro:dental",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "acro.HSC.accept",
+          "matcher": "acro:HSC",
+          "type": "must_hit",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "acro.ESC.accept",
+          "matcher": "acro:ESC",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "bare.HSC.accept.ctx",
+          "matcher": "bare:HSC",
+          "type": "must_hit",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "bare.MSC.accept.ctx",
+          "matcher": "bare:MSC",
+          "type": "must_hit",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "bare.MSC.reject.degree",
+          "matcher": "bare:MSC",
+          "type": "must_reject",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "bare.ESC.reject.cardiology",
+          "matcher": "bare:ESC",
+          "type": "must_reject",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "bare.NSC.reject.compound",
+          "matcher": "bare:NSC",
+          "type": "must_reject",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "bare.HSC.reject.liver",
+          "matcher": "bare:HSC",
+          "type": "must_reject",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "bare.EPC.reject.care",
+          "matcher": "bare:EPC",
+          "type": "must_reject",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "bare.CSC.reject.spinal",
+          "matcher": "bare:CSC",
+          "type": "must_reject",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "bare.CSC.accept.ctx",
+          "matcher": "bare:CSC",
+          "type": "must_hit",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "bare.HSC.reject.noctx",
+          "matcher": "bare:HSC",
+          "type": "must_reject",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "plus.iPSC.accept.plural",
+          "matcher": "plus:iPSC",
+          "type": "must_hit",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "plus.NSC.accept.plural",
+          "matcher": "plus:NSC",
+          "type": "must_hit",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "plus.ESC.accept.plural",
+          "matcher": "plus:ESC",
+          "type": "must_hit",
+          "n": 2,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "plus.rare.accept.plural",
+          "matcher": "plus:rare",
+          "type": "must_hit",
+          "n": 1,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        },
+        {
+          "id": "any.reject.t1_t2_nontypes",
+          "matcher": "any",
+          "type": "must_reject",
+          "n": 5,
+          "gated": true,
+          "violations": [],
+          "pass": true
+        }
+      ]
+    },
+    "G-S23-3_production_reproduction": {
+      "pass": true,
+      "n_records": 13051,
+      "n_mismatch": 0,
+      "examples": [],
+      "note": "title 通道 fw/acro/ml 逐记录集合复现 s12 hit_classes(生产)"
+    },
+    "G-S23-4_closure": {
+      "rows": 116840,
+      "rows_eq_s20": true,
+      "rid_1to1": true,
+      "no_nan_fams": true,
+      "pass": true
+    }
+  },
+  "all_pass": true,
+  "inputs_sha256": {
+    "s0_corpus.parquet": "d599dae9812623adb128cfdada93a58491853dea9ae3bfe4954d8ae1991b40d2",
+    "s12_lexical.parquet": "9ad9170ae00995c714e0c7f006944069c5d39a6de0e1a988b478c513e77a30e2",
+    "s20_cells.parquet": "da7dd6c0f5145085cce8b2429de714b20c372cad1da6def003681a7568a2f47c",
+    "screening_groups_v3.parquet": "d002a2465a25437f89bc9987daa07dec0d48db3b4eb092cf070f2ab28198c73b",
+    "vocab_v3.1": "6442830163e80c078178e4ca17da8897942f5cdf98b786836f5e45cae3cf2571",
+    "vocab_v3.2": "89221bc854942f2be358d7ae76a758925d24b0227e7fcef6bfa52400dd6268b3",
+    "s23_type_unit_tests.json": "4cf9a42662c220d78abf6f5998b5d00626646ff4ce2dc98bf5ae954d623f258c"
+  },
+  "elapsed_min": 0.9
+}

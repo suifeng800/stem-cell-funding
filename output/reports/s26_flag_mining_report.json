@@ -1,0 +1,1822 @@
+{
+  "generated": "2026-07-30",
+  "topology": "audit/mining 兄弟;不消费 audit.json 作输入",
+  "rule_source": "scripts/s26_genre_flags.build_flags(import 单源)",
+  "genre_cluster_provenance": {
+    "191": "S25 top_themes 签署(center 簇)",
+    "150": "S25 top_themes(program 簇)",
+    "22": "S25 top_themes(core/network 簇)",
+    "121": "塌缩题定位(pilot projects program)",
+    "135": "S25 top_themes(Core B/D 簇)",
+    "101": "S25 top_themes(Core-010 簇)",
+    "179": "S25 top_themes(Shared Resource 簇)",
+    "169": "塌缩题定位(developmental funds)",
+    "48": "校准后新浮出(core facility+training)",
+    "104": "校准后新浮出(program/trials)"
+  },
+  "s1_new_flag_counts_fp": {
+    "subproject_hyphen_ext": {
+      "s3_nih": 91,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "Project-005",
+        "Core-002: Biomechanics, Biomaterials and Multimodal Tissue Imaging Core (BBMTI Core)",
+        "Project-005",
+        "Project-001",
+        "Core-003",
+        "Project-005",
+        "Project-004",
+        "Core-005"
+      ]
+    },
+    "program_prefix": {
+      "s3_nih": 81,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "Program 11: Cancer Immunology",
+        "Program 1 - Tumor Initiation and Maintenance",
+        "Program 1: Cancer Genes and Pathways",
+        "Program 11: Cancer Immunology",
+        "Program 9: Cancer Genetics",
+        "Program 11: Cancer Immunology",
+        "Program 4: Leukemia",
+        "Program 11 Cancer Immunology"
+      ]
+    },
+    "institute6_ext": {
+      "s3_nih": 20,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "Stanford Cancer Institute",
+        "Stanford Cancer Institute",
+        "Stanford Cancer Institute",
+        "Stanford Cancer Institute",
+        "Stanford Cancer Institute",
+        "Stanford Cancer Institute",
+        "Stanford Cancer Institute",
+        "Stanford Cancer Institute"
+      ]
+    },
+    "center_named_long": {
+      "s3_nih": 324,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "Limited Competition for the Continuation of the Intestinal Stem Cell Consortium Coordinating Center",
+        "The Delaware Comprehensive Sickle Cell Research Center",
+        "UNM HSC Clinical and Translational Science Center",
+        "NIDCR Contribution to NIH Bone Marrow Stromal Cell Transplantation Center",
+        "Long Term Oral Health Outcomes in the Chronic GVHD Consortium",
+        "San Antonio Claude D. Pepper Older Americans Independence Center",
+        "The Duke Senescent Cell Evaluations in Normal Tissues (SCENT) Mapping Center",
+        "The Ohio State University Blood and Marrow Transplant Research Consortium"
+      ]
+    },
+    "center_mid_anchor": {
+      "s3_nih": 927,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "University of New Mexico Cancer Center Support Grant",
+        "University of New Mexico Cancer Center Support Grant",
+        "Cancer Center Support Grant",
+        "Cancer Center Support Grant",
+        "NATIONAL FERRET RESOURCE AND RESEARCH CENTER ON LUNG DISEASE",
+        "UAB Childhood Cystic Kidney Disease Center (UAB-CCKDC)",
+        "Vanderbilt O'Brien Kidney Center - Core C Cell and Genome Engineering",
+        "Uterine Leiomyoma Research Center Program"
+      ]
+    },
+    "network_long": {
+      "s3_nih": 123,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "University of Michigan Core Clinical Center for BMT Research Network",
+        "Treating AT Deficiency with Drugs that Modulate the Proteostasis Network",
+        "Newborn Neurons in the Adult Hippocampal Network",
+        "Florida Regional Coordinating Center for the NINDS Stroke Trials Network",
+        "Core Clinical Consortium for Blood and Marrow Transplant Clinical Trials Network",
+        "Mount Sinai Core Clinical Consortium for the BMT Clinical Trials Network",
+        "Florida Regional Coordinating Center for the NINDS Stroke Trials Network",
+        "Treating AT Deficiency with Drugs that Modulate the Proteostasis Network"
+      ]
+    },
+    "mech_suffix": {
+      "s3_nih": 26,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "UT Southwestern Center for Translational Medicine (UL1/KL2/TL1",
+        "UCSD Alzheimer's Disease Research Centers P30",
+        "UT Southwestern Center for Translational Medicine (UL1/KL2/TL1",
+        "UCSD Shiley-Marcos Alzheimer's Disease Research Center P30",
+        "UCSD Alzheimer's Disease Research Center P50",
+        "UCSD Alzheimer's Disease Research Center P50",
+        "UCSD Alzheimer's Disease Research Centers P30",
+        "UCSD Alzheimer's Disease Research Center P50"
+      ]
+    },
+    "support_grant": {
+      "s3_nih": 355,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "Cancer Center Support Grant",
+        "Cancer Center Support Grant",
+        "Cancer Center Support Grant",
+        "Cancer Center Support Grant",
+        "Cancer Center Support Grant",
+        "Comprehensive Cancer Center Support Grant",
+        "Cancer Center Support Grant",
+        "Cancer Center Support Grant"
+      ]
+    },
+    "training_grant": {
+      "s3_nih": 69,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "Molecular Biophysics Training Grant",
+        "Skeletal, Craniofacial and Oral Biology Training Grant",
+        "Skeletal, Craniofacial and Oral Biology Training Grant",
+        "Skeletal, Craniofacial and Oral Biology Training Grant",
+        "Neurology Physician Research Training Grant",
+        "Development and Functional Assessment of Cardiovascular Tissue Engineering Therapy (CVTE) T32 Training Grant",
+        "Translational Neuroscience Training Grant",
+        "Development and Functional Assessment of Cardiovascular Tissue Engineering Therapy (CVTE) T32 Training Grant"
+      ]
+    },
+    "developmental_funds": {
+      "s3_nih": 88,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "Developmental Funds",
+        "Developmental Funds",
+        "Developmental Funds",
+        "Developmental Funds",
+        "Developmental Funds",
+        "Developmental Funds",
+        "Developmental Funds",
+        "Developmental Funds"
+      ]
+    },
+    "research_program_prefix": {
+      "s3_nih": 141,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "Research Program: Cancer Epidemiology, Prevention and Control",
+        "Research Program: Cancer Epidemiology, Prevention and Control",
+        "Research Program: Hematologic Malignancies",
+        "Research Program: Immunology and Vaccine Development",
+        "Research Program: Immunology and Vaccine Development",
+        "Research Program: Hematologic Malignancies",
+        "Research Program: Global Oncology",
+        "Research Program: Women's Cancer"
+      ]
+    },
+    "spore_formula": {
+      "s3_nih": 147,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "The Memorial Sloan Kettering Cancer Center SPORE in Leukemia",
+        "SPORE in Myeloid Malignancies",
+        "University of Texas Southwestern Medical Center SPORE in Kidney Cancer",
+        "SPORE: Developing New Rationale, Personalized Medicine for Lung Cancer",
+        "The University of Texas MD Anderson Cancer Center SPORE in Melanoma",
+        "SPORE in Multple Myeloma",
+        "SPORE in Prostate Cancer",
+        "SPORE in Prostate Cancer"
+      ]
+    },
+    "workshops_end": {
+      "s3_nih": 17,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "Cold Spring Harbor Laboratory Cancer Workshops",
+        "Cold Spring Harbor Laboratory Cancer Workshops",
+        "Cold Spring Harbor Laboratory Cancer Workshops",
+        "Cold Spring Harbor Laboratory Cancer Workshops",
+        "Cold Spring Harbor Laboratory Cancer Workshops",
+        "Hilton Head Solid State Sensors, Actuators and Microsystems Workshop",
+        "Cold Spring Harbor Laboratory Cancer Workshops",
+        "Cold Spring Harbor Laboratory Cancer Workshops"
+      ]
+    },
+    "study_group_end": {
+      "s3_nih": 10,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "NIH Chronic GVHD Study Group",
+        "NIH Chronic GVHD Study Group",
+        "NIH Chronic GVHD Study Group",
+        "NIH Chronic GVHD Study Group",
+        "NIH Chronic GVHD Study Group",
+        "NIH Chronic GVHD Study Group",
+        "NIH Chronic GVHD Study Group",
+        "NIH Chronic GVHD Study Group"
+      ]
+    },
+    "shared_resource_start": {
+      "s3_nih": 146,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "Shared Resource: Biostatistics and Informatics",
+        "Shared Resource: Therapeutic Manufacturing",
+        "Shared Resource: Cytometry and Cell Sorting",
+        "Shared Resource: Proteomics and Metabolomics",
+        "Shared Resource:  Cell Processing and Vector Production",
+        "Shared Resource Management",
+        "Shared Resource: Cell Culture Facility",
+        "Shared Resource - Flow Cytometry & Cell Sorting Shared Resource"
+      ]
+    },
+    "progress_report_prefix": {
+      "s3_nih": 11,
+      "s3_cordis": 0,
+      "fp_probe_titles": [
+        "Progress Report for Neurotherapeutics Unit",
+        "Progress Report for Neurotherapeutics Unit",
+        "Progress Report for Neurotherapeutics Unit",
+        "Progress Report for Neurotherapeutics Unit",
+        "Progress Report for Neurotherapeutics Unit",
+        "Progress Report for Neurotherapeutics Unit",
+        "Progress Report for Neurotherapeutics Unit",
+        "Progress Report for Neurotherapeutics Unit"
+      ]
+    }
+  },
+  "s3_union_counts": {
+    "flag_union_stem": {
+      "corpus": {
+        "NIH": 11632,
+        "CORDIS": 3
+      },
+      "s1": {
+        "NIH": 425,
+        "CORDIS": 1
+      },
+      "s2": {
+        "NIH": 8435,
+        "CORDIS": 3
+      },
+      "s3": {
+        "NIH": 11632,
+        "CORDIS": 3
+      }
+    },
+    "flag_union_0729": {
+      "corpus": {
+        "NIH": 6937,
+        "CORDIS": 3
+      },
+      "s1": {
+        "NIH": 276,
+        "CORDIS": 1
+      },
+      "s2": {
+        "NIH": 4854,
+        "CORDIS": 3
+      },
+      "s3": {
+        "NIH": 6937,
+        "CORDIS": 3
+      }
+    },
+    "parquet_crosscheck": {
+      "s3_nih_from_parquet": 11632,
+      "equal": true
+    }
+  },
+  "s4_cluster_coverage": {
+    "big_clusters": 198,
+    "ge50_union_0729": [
+      59,
+      91,
+      121,
+      131,
+      135,
+      144,
+      176
+    ],
+    "ge50_union_stem": [
+      10,
+      22,
+      48,
+      59,
+      79,
+      91,
+      101,
+      104,
+      121,
+      131,
+      135,
+      144,
+      150,
+      156,
+      169,
+      176,
+      179,
+      191
+    ],
+    "genre_cluster_table": [
+      {
+        "cluster": 22,
+        "mass": 826,
+        "share_0729": 0.15375302663438256,
+        "share_stem": 0.6900726392251816
+      },
+      {
+        "cluster": 48,
+        "mass": 827,
+        "share_0729": 0.18016928657799275,
+        "share_stem": 0.532043530834341
+      },
+      {
+        "cluster": 101,
+        "mass": 701,
+        "share_0729": 0.44935805991440797,
+        "share_stem": 0.8858773181169758
+      },
+      {
+        "cluster": 104,
+        "mass": 542,
+        "share_0729": 0.32287822878228783,
+        "share_stem": 0.6125461254612546
+      },
+      {
+        "cluster": 121,
+        "mass": 891,
+        "share_0729": 0.6745230078563412,
+        "share_stem": 0.7598204264870931
+      },
+      {
+        "cluster": 135,
+        "mass": 738,
+        "share_0729": 0.8075880758807588,
+        "share_stem": 0.8794037940379403
+      },
+      {
+        "cluster": 150,
+        "mass": 914,
+        "share_0729": 0.4102844638949672,
+        "share_stem": 0.8905908096280087
+      },
+      {
+        "cluster": 169,
+        "mass": 563,
+        "share_0729": 0.12788632326820604,
+        "share_stem": 0.6252220248667851
+      },
+      {
+        "cluster": 179,
+        "mass": 736,
+        "share_0729": 0.34782608695652173,
+        "share_stem": 0.9184782608695652
+      },
+      {
+        "cluster": 191,
+        "mass": 816,
+        "share_0729": 0.34558823529411764,
+        "share_stem": 0.9375
+      }
+    ],
+    "full_table": [
+      {
+        "cluster": 91,
+        "mass": 157,
+        "share_0729": 1.0,
+        "share_stem": 1.0
+      },
+      {
+        "cluster": 131,
+        "mass": 174,
+        "share_0729": 0.9827586206896551,
+        "share_stem": 0.9827586206896551
+      },
+      {
+        "cluster": 156,
+        "mass": 541,
+        "share_0729": 0.22735674676524953,
+        "share_stem": 0.9482439926062847
+      },
+      {
+        "cluster": 191,
+        "mass": 816,
+        "share_0729": 0.34558823529411764,
+        "share_stem": 0.9375
+      },
+      {
+        "cluster": 59,
+        "mass": 200,
+        "share_0729": 0.935,
+        "share_stem": 0.935
+      },
+      {
+        "cluster": 179,
+        "mass": 736,
+        "share_0729": 0.34782608695652173,
+        "share_stem": 0.9184782608695652
+      },
+      {
+        "cluster": 150,
+        "mass": 914,
+        "share_0729": 0.4102844638949672,
+        "share_stem": 0.8905908096280087
+      },
+      {
+        "cluster": 101,
+        "mass": 701,
+        "share_0729": 0.44935805991440797,
+        "share_stem": 0.8858773181169758
+      },
+      {
+        "cluster": 135,
+        "mass": 738,
+        "share_0729": 0.8075880758807588,
+        "share_stem": 0.8794037940379403
+      },
+      {
+        "cluster": 121,
+        "mass": 891,
+        "share_0729": 0.6745230078563412,
+        "share_stem": 0.7598204264870931
+      },
+      {
+        "cluster": 176,
+        "mass": 513,
+        "share_0729": 0.5224171539961013,
+        "share_stem": 0.7387914230019493
+      },
+      {
+        "cluster": 144,
+        "mass": 364,
+        "share_0729": 0.5659340659340659,
+        "share_stem": 0.7307692307692307
+      },
+      {
+        "cluster": 10,
+        "mass": 498,
+        "share_0729": 0.2429718875502008,
+        "share_stem": 0.7208835341365462
+      },
+      {
+        "cluster": 22,
+        "mass": 826,
+        "share_0729": 0.15375302663438256,
+        "share_stem": 0.6900726392251816
+      },
+      {
+        "cluster": 169,
+        "mass": 563,
+        "share_0729": 0.12788632326820604,
+        "share_stem": 0.6252220248667851
+      },
+      {
+        "cluster": 104,
+        "mass": 542,
+        "share_0729": 0.32287822878228783,
+        "share_stem": 0.6125461254612546
+      },
+      {
+        "cluster": 79,
+        "mass": 417,
+        "share_0729": 0.04316546762589928,
+        "share_stem": 0.592326139088729
+      },
+      {
+        "cluster": 48,
+        "mass": 827,
+        "share_0729": 0.18016928657799275,
+        "share_stem": 0.532043530834341
+      },
+      {
+        "cluster": 192,
+        "mass": 212,
+        "share_0729": 0.1320754716981132,
+        "share_stem": 0.44339622641509435
+      },
+      {
+        "cluster": 20,
+        "mass": 322,
+        "share_0729": 0.19254658385093168,
+        "share_stem": 0.3944099378881988
+      },
+      {
+        "cluster": 19,
+        "mass": 499,
+        "share_0729": 0.1462925851703407,
+        "share_stem": 0.2685370741482966
+      },
+      {
+        "cluster": 133,
+        "mass": 416,
+        "share_0729": 0.08653846153846154,
+        "share_stem": 0.25961538461538464
+      },
+      {
+        "cluster": 26,
+        "mass": 469,
+        "share_0729": 0.1044776119402985,
+        "share_stem": 0.2537313432835821
+      },
+      {
+        "cluster": 0,
+        "mass": 338,
+        "share_0729": 0.21597633136094674,
+        "share_stem": 0.23964497041420119
+      },
+      {
+        "cluster": 34,
+        "mass": 458,
+        "share_0729": 0.15938864628820962,
+        "share_stem": 0.23580786026200873
+      },
+      {
+        "cluster": 57,
+        "mass": 542,
+        "share_0729": 0.14760147601476015,
+        "share_stem": 0.2011070110701107
+      },
+      {
+        "cluster": 32,
+        "mass": 572,
+        "share_0729": 0.16783216783216784,
+        "share_stem": 0.19755244755244755
+      },
+      {
+        "cluster": 166,
+        "mass": 706,
+        "share_0729": 0.16855524079320114,
+        "share_stem": 0.17847025495750707
+      },
+      {
+        "cluster": 51,
+        "mass": 237,
+        "share_0729": 0.10126582278481013,
+        "share_stem": 0.16877637130801687
+      },
+      {
+        "cluster": 95,
+        "mass": 212,
+        "share_0729": 0.009433962264150943,
+        "share_stem": 0.16037735849056603
+      },
+      {
+        "cluster": 136,
+        "mass": 577,
+        "share_0729": 0.06932409012131716,
+        "share_stem": 0.15077989601386482
+      },
+      {
+        "cluster": 54,
+        "mass": 508,
+        "share_0729": 0.13385826771653545,
+        "share_stem": 0.13385826771653545
+      },
+      {
+        "cluster": 70,
+        "mass": 560,
+        "share_0729": 0.019642857142857142,
+        "share_stem": 0.1125
+      },
+      {
+        "cluster": 178,
+        "mass": 269,
+        "share_0729": 0.10408921933085502,
+        "share_stem": 0.10408921933085502
+      },
+      {
+        "cluster": 151,
+        "mass": 435,
+        "share_0729": 0.09885057471264368,
+        "share_stem": 0.09885057471264368
+      },
+      {
+        "cluster": 118,
+        "mass": 389,
+        "share_0729": 0.056555269922879174,
+        "share_stem": 0.09511568123393316
+      },
+      {
+        "cluster": 94,
+        "mass": 504,
+        "share_0729": 0.08928571428571429,
+        "share_stem": 0.08928571428571429
+      },
+      {
+        "cluster": 119,
+        "mass": 793,
+        "share_0729": 0.07818411097099622,
+        "share_stem": 0.07818411097099622
+      },
+      {
+        "cluster": 141,
+        "mass": 269,
+        "share_0729": 0.07434944237918216,
+        "share_stem": 0.07434944237918216
+      },
+      {
+        "cluster": 158,
+        "mass": 641,
+        "share_0729": 0.0717628705148206,
+        "share_stem": 0.0717628705148206
+      },
+      {
+        "cluster": 38,
+        "mass": 305,
+        "share_0729": 0.06885245901639345,
+        "share_stem": 0.06885245901639345
+      },
+      {
+        "cluster": 138,
+        "mass": 496,
+        "share_0729": 0.056451612903225805,
+        "share_stem": 0.06854838709677419
+      },
+      {
+        "cluster": 67,
+        "mass": 411,
+        "share_0729": 0.0681265206812652,
+        "share_stem": 0.0681265206812652
+      },
+      {
+        "cluster": 76,
+        "mass": 592,
+        "share_0729": 0.0625,
+        "share_stem": 0.0625
+      },
+      {
+        "cluster": 196,
+        "mass": 790,
+        "share_0729": 0.060759493670886074,
+        "share_stem": 0.0620253164556962
+      },
+      {
+        "cluster": 172,
+        "mass": 745,
+        "share_0729": 0.06174496644295302,
+        "share_stem": 0.06174496644295302
+      },
+      {
+        "cluster": 39,
+        "mass": 408,
+        "share_0729": 0.041666666666666664,
+        "share_stem": 0.061274509803921566
+      },
+      {
+        "cluster": 74,
+        "mass": 728,
+        "share_0729": 0.05631868131868132,
+        "share_stem": 0.05631868131868132
+      },
+      {
+        "cluster": 84,
+        "mass": 693,
+        "share_0729": 0.044733044733044736,
+        "share_stem": 0.05483405483405483
+      },
+      {
+        "cluster": 78,
+        "mass": 512,
+        "share_0729": 0.0546875,
+        "share_stem": 0.0546875
+      },
+      {
+        "cluster": 99,
+        "mass": 730,
+        "share_0729": 0.05342465753424658,
+        "share_stem": 0.05342465753424658
+      },
+      {
+        "cluster": 58,
+        "mass": 377,
+        "share_0729": 0.05305039787798409,
+        "share_stem": 0.05305039787798409
+      },
+      {
+        "cluster": 162,
+        "mass": 838,
+        "share_0729": 0.050119331742243436,
+        "share_stem": 0.050119331742243436
+      },
+      {
+        "cluster": 71,
+        "mass": 569,
+        "share_0729": 0.0492091388400703,
+        "share_stem": 0.0492091388400703
+      },
+      {
+        "cluster": 23,
+        "mass": 597,
+        "share_0729": 0.048576214405360134,
+        "share_stem": 0.048576214405360134
+      },
+      {
+        "cluster": 128,
+        "mass": 730,
+        "share_0729": 0.04794520547945205,
+        "share_stem": 0.04794520547945205
+      },
+      {
+        "cluster": 75,
+        "mass": 694,
+        "share_0729": 0.04755043227665706,
+        "share_stem": 0.04755043227665706
+      },
+      {
+        "cluster": 117,
+        "mass": 1019,
+        "share_0729": 0.047105004906771344,
+        "share_stem": 0.047105004906771344
+      },
+      {
+        "cluster": 85,
+        "mass": 433,
+        "share_0729": 0.018475750577367205,
+        "share_stem": 0.046189376443418015
+      },
+      {
+        "cluster": 73,
+        "mass": 437,
+        "share_0729": 0.04576659038901602,
+        "share_stem": 0.04576659038901602
+      },
+      {
+        "cluster": 15,
+        "mass": 439,
+        "share_0729": 0.04328018223234624,
+        "share_stem": 0.04328018223234624
+      },
+      {
+        "cluster": 188,
+        "mass": 934,
+        "share_0729": 0.042826552462526764,
+        "share_stem": 0.042826552462526764
+      },
+      {
+        "cluster": 89,
+        "mass": 959,
+        "share_0729": 0.040667361835245046,
+        "share_stem": 0.040667361835245046
+      },
+      {
+        "cluster": 36,
+        "mass": 307,
+        "share_0729": 0.0,
+        "share_stem": 0.03908794788273615
+      },
+      {
+        "cluster": 189,
+        "mass": 462,
+        "share_0729": 0.03896103896103896,
+        "share_stem": 0.03896103896103896
+      },
+      {
+        "cluster": 193,
+        "mass": 759,
+        "share_0729": 0.03689064558629776,
+        "share_stem": 0.03689064558629776
+      },
+      {
+        "cluster": 82,
+        "mass": 622,
+        "share_0729": 0.03536977491961415,
+        "share_stem": 0.03536977491961415
+      },
+      {
+        "cluster": 157,
+        "mass": 403,
+        "share_0729": 0.034739454094292806,
+        "share_stem": 0.034739454094292806
+      },
+      {
+        "cluster": 103,
+        "mass": 731,
+        "share_0729": 0.03283173734610123,
+        "share_stem": 0.03283173734610123
+      },
+      {
+        "cluster": 66,
+        "mass": 592,
+        "share_0729": 0.02195945945945946,
+        "share_stem": 0.03209459459459459
+      },
+      {
+        "cluster": 147,
+        "mass": 458,
+        "share_0729": 0.013100436681222707,
+        "share_stem": 0.03056768558951965
+      },
+      {
+        "cluster": 153,
+        "mass": 812,
+        "share_0729": 0.023399014778325122,
+        "share_stem": 0.029556650246305417
+      },
+      {
+        "cluster": 68,
+        "mass": 621,
+        "share_0729": 0.028985507246376812,
+        "share_stem": 0.028985507246376812
+      },
+      {
+        "cluster": 42,
+        "mass": 436,
+        "share_0729": 0.027522935779816515,
+        "share_stem": 0.027522935779816515
+      },
+      {
+        "cluster": 140,
+        "mass": 509,
+        "share_0729": 0.01768172888015717,
+        "share_stem": 0.0275049115913556
+      },
+      {
+        "cluster": 3,
+        "mass": 377,
+        "share_0729": 0.013262599469496022,
+        "share_stem": 0.026525198938992044
+      },
+      {
+        "cluster": 173,
+        "mass": 768,
+        "share_0729": 0.026041666666666668,
+        "share_stem": 0.026041666666666668
+      },
+      {
+        "cluster": 187,
+        "mass": 577,
+        "share_0729": 0.012131715771230503,
+        "share_stem": 0.024263431542461005
+      },
+      {
+        "cluster": 62,
+        "mass": 714,
+        "share_0729": 0.023809523809523808,
+        "share_stem": 0.023809523809523808
+      },
+      {
+        "cluster": 25,
+        "mass": 764,
+        "share_0729": 0.02356020942408377,
+        "share_stem": 0.02356020942408377
+      },
+      {
+        "cluster": 100,
+        "mass": 427,
+        "share_0729": 0.0117096018735363,
+        "share_stem": 0.0234192037470726
+      },
+      {
+        "cluster": 129,
+        "mass": 480,
+        "share_0729": 0.0125,
+        "share_stem": 0.022916666666666665
+      },
+      {
+        "cluster": 115,
+        "mass": 616,
+        "share_0729": 0.022727272727272728,
+        "share_stem": 0.022727272727272728
+      },
+      {
+        "cluster": 155,
+        "mass": 882,
+        "share_0729": 0.022675736961451247,
+        "share_stem": 0.022675736961451247
+      },
+      {
+        "cluster": 61,
+        "mass": 1064,
+        "share_0729": 0.022556390977443608,
+        "share_stem": 0.022556390977443608
+      },
+      {
+        "cluster": 40,
+        "mass": 453,
+        "share_0729": 0.02207505518763797,
+        "share_stem": 0.02207505518763797
+      },
+      {
+        "cluster": 175,
+        "mass": 684,
+        "share_0729": 0.02046783625730994,
+        "share_stem": 0.02046783625730994
+      },
+      {
+        "cluster": 109,
+        "mass": 456,
+        "share_0729": 0.013157894736842105,
+        "share_stem": 0.019736842105263157
+      },
+      {
+        "cluster": 197,
+        "mass": 263,
+        "share_0729": 0.019011406844106463,
+        "share_stem": 0.019011406844106463
+      },
+      {
+        "cluster": 186,
+        "mass": 477,
+        "share_0729": 0.018867924528301886,
+        "share_stem": 0.018867924528301886
+      },
+      {
+        "cluster": 177,
+        "mass": 426,
+        "share_0729": 0.018779342723004695,
+        "share_stem": 0.018779342723004695
+      },
+      {
+        "cluster": 77,
+        "mass": 428,
+        "share_0729": 0.016355140186915886,
+        "share_stem": 0.018691588785046728
+      },
+      {
+        "cluster": 24,
+        "mass": 431,
+        "share_0729": 0.013921113689095127,
+        "share_stem": 0.018561484918793503
+      },
+      {
+        "cluster": 53,
+        "mass": 485,
+        "share_0729": 0.018556701030927835,
+        "share_stem": 0.018556701030927835
+      },
+      {
+        "cluster": 28,
+        "mass": 810,
+        "share_0729": 0.012345679012345678,
+        "share_stem": 0.018518518518518517
+      },
+      {
+        "cluster": 7,
+        "mass": 437,
+        "share_0729": 0.018306636155606407,
+        "share_stem": 0.018306636155606407
+      },
+      {
+        "cluster": 168,
+        "mass": 799,
+        "share_0729": 0.017521902377972465,
+        "share_stem": 0.017521902377972465
+      },
+      {
+        "cluster": 11,
+        "mass": 571,
+        "share_0729": 0.008756567425569177,
+        "share_stem": 0.017513134851138354
+      },
+      {
+        "cluster": 47,
+        "mass": 722,
+        "share_0729": 0.015235457063711912,
+        "share_stem": 0.01662049861495845
+      },
+      {
+        "cluster": 80,
+        "mass": 558,
+        "share_0729": 0.016129032258064516,
+        "share_stem": 0.016129032258064516
+      },
+      {
+        "cluster": 170,
+        "mass": 762,
+        "share_0729": 0.015748031496062992,
+        "share_stem": 0.015748031496062992
+      },
+      {
+        "cluster": 13,
+        "mass": 777,
+        "share_0729": 0.015444015444015444,
+        "share_stem": 0.015444015444015444
+      },
+      {
+        "cluster": 17,
+        "mass": 844,
+        "share_0729": 0.014218009478672985,
+        "share_stem": 0.015402843601895734
+      },
+      {
+        "cluster": 45,
+        "mass": 461,
+        "share_0729": 0.004338394793926247,
+        "share_stem": 0.015184381778741865
+      },
+      {
+        "cluster": 50,
+        "mass": 336,
+        "share_0729": 0.01488095238095238,
+        "share_stem": 0.01488095238095238
+      },
+      {
+        "cluster": 65,
+        "mass": 418,
+        "share_0729": 0.014354066985645933,
+        "share_stem": 0.014354066985645933
+      },
+      {
+        "cluster": 64,
+        "mass": 439,
+        "share_0729": 0.01366742596810934,
+        "share_stem": 0.01366742596810934
+      },
+      {
+        "cluster": 137,
+        "mass": 816,
+        "share_0729": 0.013480392156862746,
+        "share_stem": 0.013480392156862746
+      },
+      {
+        "cluster": 69,
+        "mass": 669,
+        "share_0729": 0.013452914798206279,
+        "share_stem": 0.013452914798206279
+      },
+      {
+        "cluster": 18,
+        "mass": 770,
+        "share_0729": 0.012987012987012988,
+        "share_stem": 0.012987012987012988
+      },
+      {
+        "cluster": 37,
+        "mass": 847,
+        "share_0729": 0.012987012987012988,
+        "share_stem": 0.012987012987012988
+      },
+      {
+        "cluster": 29,
+        "mass": 471,
+        "share_0729": 0.010615711252653927,
+        "share_stem": 0.012738853503184714
+      },
+      {
+        "cluster": 163,
+        "mass": 413,
+        "share_0729": 0.009685230024213076,
+        "share_stem": 0.012106537530266344
+      },
+      {
+        "cluster": 21,
+        "mass": 700,
+        "share_0729": 0.011428571428571429,
+        "share_stem": 0.011428571428571429
+      },
+      {
+        "cluster": 14,
+        "mass": 530,
+        "share_0729": 0.011320754716981131,
+        "share_stem": 0.011320754716981131
+      },
+      {
+        "cluster": 181,
+        "mass": 906,
+        "share_0729": 0.011037527593818985,
+        "share_stem": 0.011037527593818985
+      },
+      {
+        "cluster": 43,
+        "mass": 460,
+        "share_0729": 0.010869565217391304,
+        "share_stem": 0.010869565217391304
+      },
+      {
+        "cluster": 106,
+        "mass": 796,
+        "share_0729": 0.010050251256281407,
+        "share_stem": 0.010050251256281407
+      },
+      {
+        "cluster": 92,
+        "mass": 602,
+        "share_0729": 0.009966777408637873,
+        "share_stem": 0.009966777408637873
+      },
+      {
+        "cluster": 12,
+        "mass": 710,
+        "share_0729": 0.009859154929577466,
+        "share_stem": 0.009859154929577466
+      },
+      {
+        "cluster": 126,
+        "mass": 609,
+        "share_0729": 0.009852216748768473,
+        "share_stem": 0.009852216748768473
+      },
+      {
+        "cluster": 102,
+        "mass": 425,
+        "share_0729": 0.009411764705882352,
+        "share_stem": 0.009411764705882352
+      },
+      {
+        "cluster": 190,
+        "mass": 447,
+        "share_0729": 0.008948545861297539,
+        "share_stem": 0.008948545861297539
+      },
+      {
+        "cluster": 98,
+        "mass": 784,
+        "share_0729": 0.008928571428571428,
+        "share_stem": 0.008928571428571428
+      },
+      {
+        "cluster": 1,
+        "mass": 572,
+        "share_0729": 0.008741258741258742,
+        "share_stem": 0.008741258741258742
+      },
+      {
+        "cluster": 16,
+        "mass": 600,
+        "share_0729": 0.008333333333333333,
+        "share_stem": 0.008333333333333333
+      },
+      {
+        "cluster": 171,
+        "mass": 601,
+        "share_0729": 0.008319467554076539,
+        "share_stem": 0.008319467554076539
+      },
+      {
+        "cluster": 60,
+        "mass": 512,
+        "share_0729": 0.0078125,
+        "share_stem": 0.0078125
+      },
+      {
+        "cluster": 81,
+        "mass": 770,
+        "share_0729": 0.0025974025974025974,
+        "share_stem": 0.007792207792207792
+      },
+      {
+        "cluster": 164,
+        "mass": 820,
+        "share_0729": 0.007317073170731708,
+        "share_stem": 0.007317073170731708
+      },
+      {
+        "cluster": 2,
+        "mass": 1005,
+        "share_0729": 0.006965174129353234,
+        "share_stem": 0.006965174129353234
+      },
+      {
+        "cluster": 46,
+        "mass": 926,
+        "share_0729": 0.005399568034557235,
+        "share_stem": 0.0064794816414686825
+      },
+      {
+        "cluster": 44,
+        "mass": 783,
+        "share_0729": 0.006385696040868455,
+        "share_stem": 0.006385696040868455
+      },
+      {
+        "cluster": 142,
+        "mass": 802,
+        "share_0729": 0.006234413965087282,
+        "share_stem": 0.006234413965087282
+      },
+      {
+        "cluster": 194,
+        "mass": 811,
+        "share_0729": 0.006165228113440197,
+        "share_stem": 0.006165228113440197
+      },
+      {
+        "cluster": 134,
+        "mass": 496,
+        "share_0729": 0.006048387096774193,
+        "share_stem": 0.006048387096774193
+      },
+      {
+        "cluster": 52,
+        "mass": 832,
+        "share_0729": 0.006009615384615385,
+        "share_stem": 0.006009615384615385
+      },
+      {
+        "cluster": 4,
+        "mass": 698,
+        "share_0729": 0.0057306590257879654,
+        "share_stem": 0.0057306590257879654
+      },
+      {
+        "cluster": 108,
+        "mass": 990,
+        "share_0729": 0.005050505050505051,
+        "share_stem": 0.005050505050505051
+      },
+      {
+        "cluster": 6,
+        "mass": 599,
+        "share_0729": 0.005008347245409015,
+        "share_stem": 0.005008347245409015
+      },
+      {
+        "cluster": 159,
+        "mass": 626,
+        "share_0729": 0.004792332268370607,
+        "share_stem": 0.004792332268370607
+      },
+      {
+        "cluster": 55,
+        "mass": 429,
+        "share_0729": 0.004662004662004662,
+        "share_stem": 0.004662004662004662
+      },
+      {
+        "cluster": 180,
+        "mass": 472,
+        "share_0729": 0.0,
+        "share_stem": 0.00423728813559322
+      },
+      {
+        "cluster": 86,
+        "mass": 493,
+        "share_0729": 0.004056795131845842,
+        "share_stem": 0.004056795131845842
+      },
+      {
+        "cluster": 125,
+        "mass": 297,
+        "share_0729": 0.003367003367003367,
+        "share_stem": 0.003367003367003367
+      },
+      {
+        "cluster": 111,
+        "mass": 640,
+        "share_0729": 0.003125,
+        "share_stem": 0.003125
+      },
+      {
+        "cluster": 167,
+        "mass": 655,
+        "share_0729": 0.0030534351145038168,
+        "share_stem": 0.0030534351145038168
+      },
+      {
+        "cluster": 93,
+        "mass": 374,
+        "share_0729": 0.00267379679144385,
+        "share_stem": 0.00267379679144385
+      },
+      {
+        "cluster": 183,
+        "mass": 809,
+        "share_0729": 0.002472187886279357,
+        "share_stem": 0.002472187886279357
+      },
+      {
+        "cluster": 195,
+        "mass": 405,
+        "share_0729": 0.0024691358024691358,
+        "share_stem": 0.0024691358024691358
+      },
+      {
+        "cluster": 33,
+        "mass": 421,
+        "share_0729": 0.0023752969121140144,
+        "share_stem": 0.0023752969121140144
+      },
+      {
+        "cluster": 146,
+        "mass": 898,
+        "share_0729": 0.0022271714922048997,
+        "share_stem": 0.0022271714922048997
+      },
+      {
+        "cluster": 63,
+        "mass": 557,
+        "share_0729": 0.0017953321364452424,
+        "share_stem": 0.0017953321364452424
+      },
+      {
+        "cluster": 107,
+        "mass": 581,
+        "share_0729": 0.0,
+        "share_stem": 0.0017211703958691911
+      },
+      {
+        "cluster": 87,
+        "mass": 614,
+        "share_0729": 0.0016286644951140066,
+        "share_stem": 0.0016286644951140066
+      },
+      {
+        "cluster": 30,
+        "mass": 628,
+        "share_0729": 0.0015923566878980893,
+        "share_stem": 0.0015923566878980893
+      },
+      {
+        "cluster": 96,
+        "mass": 783,
+        "share_0729": 0.001277139208173691,
+        "share_stem": 0.001277139208173691
+      },
+      {
+        "cluster": 149,
+        "mass": 932,
+        "share_0729": 0.001072961373390558,
+        "share_stem": 0.001072961373390558
+      },
+      {
+        "cluster": 72,
+        "mass": 604,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 182,
+        "mass": 462,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 5,
+        "mass": 730,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 184,
+        "mass": 401,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 185,
+        "mass": 679,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 41,
+        "mass": 679,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 56,
+        "mass": 514,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 49,
+        "mass": 545,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 83,
+        "mass": 842,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 174,
+        "mass": 595,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 198,
+        "mass": 614,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 123,
+        "mass": 729,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 161,
+        "mass": 483,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 8,
+        "mass": 669,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 143,
+        "mass": 544,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 127,
+        "mass": 734,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 27,
+        "mass": 398,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 120,
+        "mass": 424,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 130,
+        "mass": 656,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 116,
+        "mass": 378,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 132,
+        "mass": 891,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 114,
+        "mass": 501,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 113,
+        "mass": 427,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 112,
+        "mass": 393,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 110,
+        "mass": 241,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 139,
+        "mass": 753,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 145,
+        "mass": 429,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 9,
+        "mass": 474,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 148,
+        "mass": 729,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 31,
+        "mass": 567,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 152,
+        "mass": 533,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 154,
+        "mass": 456,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 97,
+        "mass": 416,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 160,
+        "mass": 609,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 124,
+        "mass": 509,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 35,
+        "mass": 686,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 165,
+        "mass": 616,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 90,
+        "mass": 372,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 88,
+        "mass": 719,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      },
+      {
+        "cluster": 199,
+        "mass": 869,
+        "share_0729": 0.0,
+        "share_stem": 0.0
+      }
+    ]
+  },
+  "s5_blindspot_collapse": {
+    "collapse_s3_top10": [
+      [
+        "administrative core",
+        448
+      ],
+      [
+        "cancer center support grant",
+        235
+      ],
+      [
+        "developmental funds",
+        88
+      ],
+      [
+        "core a administrative core",
+        67
+      ],
+      [
+        "project 1",
+        59
+      ],
+      [
+        "clinical core",
+        53
+      ],
+      [
+        "flow cytometry shared resource",
+        52
+      ],
+      [
+        "admin core",
+        52
+      ],
+      [
+        "project 2",
+        48
+      ],
+      [
+        "flow cytometry core",
+        47
+      ]
+    ],
+    "blindspot_c169_residual": {
+      "n": 211,
+      "note": "裸题组件(P01 子项目无前缀题,机械不可与研究题区分)——归 short_title C 类披露,不追",
+      "top_titles": [
+        [
+          "mouse biology",
+          13
+        ],
+        [
+          "craniofacial developmental dynamics",
+          12
+        ],
+        [
+          "genetic epidemiology",
+          11
+        ],
+        [
+          "mrna capping enzyme",
+          11
+        ],
+        [
+          "c myc function",
+          10
+        ],
+        [
+          "genomic editing screening",
+          7
+        ],
+        [
+          "genomics project",
+          7
+        ],
+        [
+          "genetice engineering technology",
+          6
+        ],
+        [
+          "cardiomyopathy genomes project",
+          6
+        ],
+        [
+          "myeloid malignancy variant curation expert panel",
+          6
+        ]
+      ]
+    },
+    "c48_profile": {
+      "mass": 827,
+      "top_titles": [
+        [
+          "skeletal craniofacial and oral biology training grant",
+          26
+        ],
+        [
+          "igf ot igf production assistance for cellular therapies pact cell processing facilities",
+          19
+        ],
+        [
+          "genome engineering and ipsc center",
+          15
+        ],
+        [
+          "integrative health sciences facility core",
+          13
+        ],
+        [
+          "clinical cell and vaccine production facility",
+          12
+        ],
+        [
+          "cell production core facility",
+          12
+        ],
+        [
+          "nei genetic engineering core",
+          12
+        ],
+        [
+          "nhgri dir embryonic stem cell and transgenic mouse core",
+          12
+        ],
+        [
+          "flow cytometry laboratory scientific core",
+          12
+        ],
+        [
+          "informatics coordination and service center for the mutant mouse resource and research centers",
+          12
+        ]
+      ]
+    },
+    "c104_profile": {
+      "mass": 542,
+      "top_titles": [
+        [
+          "hematologic malignancies program",
+          17
+        ],
+        [
+          "canadian cancer trials group canadian collaborating clinical trials network",
+          16
+        ],
+        [
+          "clinical translational core",
+          14
+        ],
+        [
+          "spore in lymphoma",
+          13
+        ],
+        [
+          "pdx trial center for breast cancer therapy",
+          13
+        ],
+        [
+          "research program global oncology",
+          12
+        ],
+        [
+          "early phase clinical research support",
+          12
+        ],
+        [
+          "program 30 neuro oncology",
+          12
+        ],
+        [
+          "immunology cancer immunotherapy ici",
+          11
+        ],
+        [
+          "progress report for neurotherapeutics unit",
+          11
+        ]
+      ]
+    }
+  },
+  "cross_validation_gate": {
+    "audit_union_definition": [
+      "admin_core_v2",
+      "conference",
+      "procurement",
+      "capacity",
+      "uc7",
+      "subproject_generic",
+      "institution_name6",
+      "overall_component"
+    ],
+    "collapse_top3_mine": [
+      [
+        "administrative core",
+        448
+      ],
+      [
+        "cancer center support grant",
+        235
+      ],
+      [
+        "developmental funds",
+        88
+      ]
+    ],
+    "collapse_top3_audit": [
+      [
+        "administrative core",
+        448
+      ],
+      [
+        "cancer center support grant",
+        235
+      ],
+      [
+        "developmental funds",
+        88
+      ]
+    ],
+    "collapse_equal": true,
+    "ge50_auditdef_mine": [
+      10,
+      59,
+      79,
+      91,
+      101,
+      121,
+      131,
+      135,
+      144,
+      156,
+      176,
+      179
+    ],
+    "ge50_auditdef_audit": [
+      10,
+      59,
+      79,
+      91,
+      101,
+      121,
+      131,
+      135,
+      144,
+      156,
+      176,
+      179
+    ],
+    "ge50_equal": true,
+    "pass": true,
+    "note": "mining 独立复算 vs audit 冻结值;断言相等=兄弟拓扑下独立复现,非链式消费。union_0729(fam14 忠实重建第三臂)与 audit 并集(v2 尾锚 admin)系两口径,分别呈报不混读"
+  },
+  "all_pass": true
+}

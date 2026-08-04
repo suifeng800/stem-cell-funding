@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-07-30 08:13:25",
+  "elapsed_min": 3.7,
+  "design_ref": "STEM_CELL_FULLCHAIN_DESIGN_2026-07-22 §3.4 (P1-E)",
+  "layout": {
+    "v3_rows": 743186,
+    "new_rows": 200879,
+    "total_rows": 944065,
+    "head_assertion_pass": true,
+    "is_text_dup_old_row_flips": 0,
+    "note": "新行追加在尾,旧行 is_text_dup 不变(keep=first 语义);P2-E 嵌入虚拟拼接:行 [0, v3_rows) 用母管道 memmap,行 [v3_rows, total) 用本工作区 emb_ext_* 增量"
+  },
+  "new_docs": {
+    "docs": 200879,
+    "by_year": {
+      "2014": 66337,
+      "2015": 66666,
+      "2016": 67876
+    },
+    "title_missing": 0,
+    "n_words_quantiles": {
+      "0.05": 3.0,
+      "0.25": 6.0,
+      "0.5": 8.0,
+      "0.75": 10.0,
+      "0.95": 12.0
+    },
+    "n_chars_quantiles": {
+      "0.05": 20.0,
+      "0.25": 45.0,
+      "0.5": 61.0,
+      "0.75": 76.0,
+      "0.95": 83.0
+    },
+    "is_acronym_style_rate": 0.09225454129102593,
+    "non_english_rate": 0.06453138456483754,
+    "lang_top5": {
+      "en": 187916,
+      "de": 3403,
+      "it": 2277,
+      "tl": 1103,
+      "ca": 931
+    },
+    "is_text_dup_rows": 155095,
+    "is_text_dup_rate": 0.7720817009244371
+  },
+  "corpus_dup_rate": {
+    "v3_corpus": 0.6861969950994771,
+    "v4_total": 0.7044716200685334
+  },
+  "p2e_planning": {
+    "new_unique_norm_texts": 92816,
+    "new_only_texts_not_in_v3": 45783,
+    "note": "P2-E 实际嵌入量 = new_only_texts_not_in_v3(与 v3 唯一文本空间求差后)——设计 §3.4 估 60–80K"
+  },
+  "notes": [
+    "langdetect seed=0;仅新唯一文本检出,旧行风格特征原样继承",
+    "CORDIS 侧无动作(2014–2027 已在库,设计 §3.4)",
+    "非英语率作协变量不作结论(母管道 N6:短医学标题检出双向不稳)"
+  ]
+}

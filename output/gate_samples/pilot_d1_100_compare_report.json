@@ -1,0 +1,199 @@
+{
+  "n_annotated": 100,
+  "n_total": 100,
+  "annotation_source": "annotation_export(HTML 工具导出, 100 条)",
+  "exact_3way": 0.69,
+  "binary_focus_vs_nonfocus": 0.7,
+  "kappa_3way": 0.1821,
+  "by_stratum": {
+    "A_anchor_terms": {
+      "n": 55,
+      "exact": 0.709,
+      "binary": 0.709
+    },
+    "A_rcdc_only": {
+      "n": 15,
+      "exact": 0.333,
+      "binary": 0.4
+    },
+    "B_anchor": {
+      "n": 15,
+      "exact": 0.733,
+      "binary": 0.733
+    },
+    "acro_bare": {
+      "n": 15,
+      "exact": 0.933,
+      "binary": 0.933
+    }
+  },
+  "confusion": {
+    "borderline": {
+      "focus": 2,
+      "tool": 1
+    },
+    "focus": {
+      "focus": 5,
+      "tool": 1
+    },
+    "tool": {
+      "focus": 27,
+      "tool": 64
+    }
+  },
+  "llm_focus_calls_wrong": [
+    {
+      "pilot_id": "P006",
+      "title": "CABIN1-mediated epigentic regulation of cranial neural crest cell development",
+      "human": "tool"
+    }
+  ],
+  "human_focus_llm_missed": [
+    {
+      "pilot_id": "P003",
+      "title": "Neurotrophic strategy to mitigate chemotherapy-related brain injury",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P007",
+      "title": "Modeling transcriptional and post-transcriptional systems for regulating non-genetic heterogeneity in mammalian cells",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P008",
+      "title": "Platelet-derived FVIII Gene Therapy of Hemophilia A",
+      "llm_label": "borderline"
+    },
+    {
+      "pilot_id": "P012",
+      "title": "SLC29A3 lysosomal transporter in hematopoietic homeostasis and disease",
+      "llm_label": "borderline"
+    },
+    {
+      "pilot_id": "P017",
+      "title": "Modeling functional genomics of susceptibility to the persistent effects of environmental toxins in an elderly rural Indiana neurodegenerative cohort",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P018",
+      "title": "Cold Spring Harbor Laboratory Cancer Workshops",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P021",
+      "title": "Data Generation",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P024",
+      "title": "Rational design and functionalization of circular tandem repeat proteins",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P025",
+      "title": "Genetic Mechanisms Controlling Kidney Cancer Immune Escape",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P027",
+      "title": "Therapeutic Strategy to Treat Alzheimer's Disease by VGF Delivery into Brain",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P032",
+      "title": "Methods and approaches to expand the pharmacological toolset",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P038",
+      "title": "Engineering a Human Microphysiological System for the Characterization of Islet-Immune Interactions",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P039",
+      "title": "Biodegradable Piezoelectric Nanocomposite Scaffold with Physical Exercise to Heal Major Cartilage Defects in Large Animals",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P043",
+      "title": "Epigenetics and Transcriptomics Core",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P053",
+      "title": "Integrative Analysis of Haplotype-Resolved Human Epigenome Maps",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P057",
+      "title": "Developmental Timing During Cortical Development",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P058",
+      "title": "Myokine function of MG53 in muscle injury-repair and regeneration",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P059",
+      "title": "Epigenetic mechanisms of disrupted neurodevelopment in Menke-Hennekam syndrome",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P060",
+      "title": "Biology and novel therapy of AML expressing somatic or germline mutant RUNX1",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P064",
+      "title": "HIV-1 and amyloid beta interactions at the blood-brain barrier",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P065",
+      "title": "N-Glycosylation and Ocular Surface Homeostasis",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P068",
+      "title": "Analysis of Dominant Megacolon: Another Hirschsprung Disease Model",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P069",
+      "title": "Administrative Core for Institution # 269291",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P070",
+      "title": "Modeling alcohol toxicity in human hepatocytes",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P075",
+      "title": "In vivo modeling of IgH-reprogrammed B cells in non-human primates",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P077",
+      "title": "Program 11: Cancer Immunology",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P078",
+      "title": "Development of new therapies for neuroblastoma",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P084",
+      "title": "Accelerate cellular immunotherapy development for treatment of life-threatening childhood disorders",
+      "llm_label": "tool"
+    },
+    {
+      "pilot_id": "P094",
+      "title": "Clinical Practice Data Research Project: Enhancing Patient Engagement in LHS Participant and in CSC Treatment",
+      "llm_label": "tool"
+    }
+  ],
+  "gate_90pct": "FAIL"
+}

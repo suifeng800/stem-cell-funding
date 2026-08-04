@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-07-30 12:44:18",
+  "gates": {
+    "G-S21-1_bridge_coverage": {
+      "pass": true,
+      "value": 0.9969787743923314,
+      "threshold": 0.995
+    },
+    "G-S21-2_identity_100": {
+      "pass": true,
+      "pairs": 100,
+      "mismatch": 0
+    },
+    "G-S21-3_rank_3models": {
+      "pass": true,
+      "spearman": {
+        "sapbert": 0.9500000000000001,
+        "scibert": 0.9833333333333333
+      },
+      "threshold": 0.8
+    },
+    "G-S21-4_smoke": {
+      "pass": true,
+      "detail": {
+        "baseline_v0": 0.029005618142319087,
+        "delta1": 0.046830884031318874,
+        "delta2": 0.07895055361065256,
+        "identity": 0.0,
+        "delta2sq_recovery": {
+          "r1": 1.0381868661786677,
+          "r2": 1.035237894069215,
+          "band": [
+            0.7,
+            1.4
+          ]
+        },
+        "note": "自校准:v0²=有限样本偏差平台;(v_δ²-v0²)/(δ²/d)∈[0.7,1.4]",
+        "pass": true
+      }
+    },
+    "G-S21-5_ess_audit": {
+      "pass": true,
+      "low_ess_cells": 0
+    }
+  },
+  "all_pass": true,
+  "bridge": {
+    "coverage": 0.9969787743923314,
+    "miss_n": 353,
+    "miss_by_system_group": {
+      "CORDIS|G1": 11,
+      "CORDIS|G2": 24,
+      "CORDIS|G3": 16,
+      "NIH|G1": 19,
+      "NIH|G2": 169,
+      "NIH|G3": 114
+    },
+    "miss_post_share": 0.0030152981420473015,
+    "note": "未中=v4 主分析集之外(Z 系/占位/机制剔除等),披露剔除"
+  },
+  "identity_check": {
+    "pairs": 100,
+    "mismatch": 0,
+    "meaning": "P2E 混合装配同文本逐位一致独立验证"
+  },
+  "wording": [
+    "观测说阳性/潜量说潜涉(v3.0 R5 术语纪律)",
+    "SW2 为标题语义层分布距离,非内容差异的直接度量",
+    "post 权重=潜涉校正口径,非项目数"
+  ],
+  "inputs_sha256": {
+    "s20_cells.parquet": "da7dd6c0f5145085cce8b2429de714b20c372cad1da6def003681a7568a2f47c",
+    "screening_groups_v3.parquet": "d002a2465a25437f89bc9987daa07dec0d48db3b4eb092cf070f2ab28198c73b",
+    "title_corpus_v4.parquet": "938a073f9ae6805ebcfe1b85862cef1db8d7191058584cb7267df6af362cc90d"
+  },
+  "elapsed_min": 191.7
+}

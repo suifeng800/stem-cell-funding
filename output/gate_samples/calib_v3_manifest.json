@@ -1,0 +1,21 @@
+{
+  "created": "2026-07-26",
+  "seed": 20260726,
+  "n": 266,
+  "design": "筛选稿 v3.0 校准样本(两阶段验证第二阶段;非门、无 LLM、单人)",
+  "strata": {
+    "cal_trackb": 60,
+    "cal_terms": 60,
+    "cal_double": 40,
+    "cal_acro": 31,
+    "cal_topic": 25,
+    "cal_t2": 25,
+    "cal_cls": 25
+  },
+  "systems": {
+    "NIH": 236,
+    "CORDIS": 30
+  },
+  "allocation_basis": "非均匀按决策关键性;acro/topic 小层全量;序贯截断协议见 CALIBRATION_README",
+  "note": "标注导出 calib_v3_annotation_export.csv → s16_calib_report.py 出格级比例+CI"
+}

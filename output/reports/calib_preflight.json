@@ -1,0 +1,248 @@
+{
+  "created": "2026-07-26T21:19:40.525310",
+  "note": "SC_PHRASE 同 s0 摘要通道;aim_ctx 为 ±150 字符启发式,粗略指标",
+  "by_cell": [
+    {
+      "cell": "channel_terms_only",
+      "system": "NIH",
+      "n": 41504,
+      "text_avail": 41482,
+      "avail_rate": 0.9995,
+      "sc_hit": 15084,
+      "hit_rate_of_avail": 0.3636,
+      "hit_pos_median_rel": 0.426,
+      "hit_aim_ctx_rate": 0.16
+    },
+    {
+      "cell": "channel_terms_only",
+      "system": "CORDIS",
+      "n": 158,
+      "text_avail": 158,
+      "avail_rate": 1.0,
+      "sc_hit": 80,
+      "hit_rate_of_avail": 0.5063,
+      "hit_pos_median_rel": 0.324,
+      "hit_aim_ctx_rate": 0.125
+    },
+    {
+      "cell": "channel_terms_only",
+      "system": "ALL",
+      "n": 41662,
+      "text_avail": 41640,
+      "avail_rate": 0.9995,
+      "sc_hit": 15164,
+      "hit_rate_of_avail": 0.3642,
+      "hit_pos_median_rel": 0.426,
+      "hit_aim_ctx_rate": 0.16
+    },
+    {
+      "cell": "channel_double",
+      "system": "NIH",
+      "n": 36084,
+      "text_avail": 36067,
+      "avail_rate": 0.9995,
+      "sc_hit": 23338,
+      "hit_rate_of_avail": 0.6471,
+      "hit_pos_median_rel": 0.326,
+      "hit_aim_ctx_rate": 0.195
+    },
+    {
+      "cell": "channel_double",
+      "system": "CORDIS",
+      "n": 54,
+      "text_avail": 54,
+      "avail_rate": 1.0,
+      "sc_hit": 50,
+      "hit_rate_of_avail": 0.9259,
+      "hit_pos_median_rel": 0.404,
+      "hit_aim_ctx_rate": 0.12
+    },
+    {
+      "cell": "channel_double",
+      "system": "ALL",
+      "n": 36138,
+      "text_avail": 36121,
+      "avail_rate": 0.9995,
+      "sc_hit": 23388,
+      "hit_rate_of_avail": 0.6475,
+      "hit_pos_median_rel": 0.326,
+      "hit_aim_ctx_rate": 0.195
+    },
+    {
+      "cell": "channel_cls_only",
+      "system": "NIH",
+      "n": 2844,
+      "text_avail": 2843,
+      "avail_rate": 0.9996,
+      "sc_hit": 80,
+      "hit_rate_of_avail": 0.0281,
+      "hit_pos_median_rel": 0.317,
+      "hit_aim_ctx_rate": 0.062
+    },
+    {
+      "cell": "channel_cls_only",
+      "system": "CORDIS",
+      "n": 384,
+      "text_avail": 384,
+      "avail_rate": 1.0,
+      "sc_hit": 300,
+      "hit_rate_of_avail": 0.7812,
+      "hit_pos_median_rel": 0.34,
+      "hit_aim_ctx_rate": 0.117
+    },
+    {
+      "cell": "channel_cls_only",
+      "system": "ALL",
+      "n": 3228,
+      "text_avail": 3227,
+      "avail_rate": 0.9997,
+      "sc_hit": 380,
+      "hit_rate_of_avail": 0.1178,
+      "hit_pos_median_rel": 0.332,
+      "hit_aim_ctx_rate": 0.105
+    },
+    {
+      "cell": "track_b",
+      "system": "NIH",
+      "n": 19672,
+      "text_avail": 19664,
+      "avail_rate": 0.9996,
+      "sc_hit": 41,
+      "hit_rate_of_avail": 0.0021,
+      "hit_pos_median_rel": 0.414,
+      "hit_aim_ctx_rate": 0.073
+    },
+    {
+      "cell": "track_b",
+      "system": "CORDIS",
+      "n": 126,
+      "text_avail": 126,
+      "avail_rate": 1.0,
+      "sc_hit": 3,
+      "hit_rate_of_avail": 0.0238,
+      "hit_pos_median_rel": 0.7,
+      "hit_aim_ctx_rate": 0.0
+    },
+    {
+      "cell": "track_b",
+      "system": "ALL",
+      "n": 19798,
+      "text_avail": 19790,
+      "avail_rate": 0.9996,
+      "sc_hit": 44,
+      "hit_rate_of_avail": 0.0022,
+      "hit_pos_median_rel": 0.428,
+      "hit_aim_ctx_rate": 0.068
+    },
+    {
+      "cell": "t2_only",
+      "system": "NIH",
+      "n": 1885,
+      "text_avail": 1880,
+      "avail_rate": 0.9973,
+      "sc_hit": 45,
+      "hit_rate_of_avail": 0.0239,
+      "hit_pos_median_rel": 0.278,
+      "hit_aim_ctx_rate": 0.0
+    },
+    {
+      "cell": "t2_only",
+      "system": "CORDIS",
+      "n": 130,
+      "text_avail": 130,
+      "avail_rate": 1.0,
+      "sc_hit": 15,
+      "hit_rate_of_avail": 0.1154,
+      "hit_pos_median_rel": 0.249,
+      "hit_aim_ctx_rate": 0.067
+    },
+    {
+      "cell": "t2_only",
+      "system": "ALL",
+      "n": 2015,
+      "text_avail": 2010,
+      "avail_rate": 0.9975,
+      "sc_hit": 60,
+      "hit_rate_of_avail": 0.0299,
+      "hit_pos_median_rel": 0.278,
+      "hit_aim_ctx_rate": 0.017
+    },
+    {
+      "cell": "acro_residue",
+      "system": "NIH",
+      "n": 29,
+      "text_avail": 28,
+      "avail_rate": 0.9655,
+      "sc_hit": 5,
+      "hit_rate_of_avail": 0.1786,
+      "hit_pos_median_rel": 0.085,
+      "hit_aim_ctx_rate": 0.2
+    },
+    {
+      "cell": "acro_residue",
+      "system": "CORDIS",
+      "n": 2,
+      "text_avail": 2,
+      "avail_rate": 1.0,
+      "sc_hit": 0,
+      "hit_rate_of_avail": 0.0,
+      "hit_pos_median_rel": null,
+      "hit_aim_ctx_rate": null
+    },
+    {
+      "cell": "acro_residue",
+      "system": "ALL",
+      "n": 31,
+      "text_avail": 30,
+      "avail_rate": 0.9677,
+      "sc_hit": 5,
+      "hit_rate_of_avail": 0.1667,
+      "hit_pos_median_rel": 0.085,
+      "hit_aim_ctx_rate": 0.2
+    },
+    {
+      "cell": "topic_phrase",
+      "system": "CORDIS",
+      "n": 18,
+      "text_avail": 18,
+      "avail_rate": 1.0,
+      "sc_hit": 3,
+      "hit_rate_of_avail": 0.1667,
+      "hit_pos_median_rel": 0.254,
+      "hit_aim_ctx_rate": 0.667
+    },
+    {
+      "cell": "topic_phrase",
+      "system": "ALL",
+      "n": 18,
+      "text_avail": 18,
+      "avail_rate": 1.0,
+      "sc_hit": 3,
+      "hit_rate_of_avail": 0.1667,
+      "hit_pos_median_rel": 0.254,
+      "hit_aim_ctx_rate": 0.667
+    },
+    {
+      "cell": "abstract_only",
+      "system": "NIH",
+      "n": 1,
+      "text_avail": 1,
+      "avail_rate": 1.0,
+      "sc_hit": 1,
+      "hit_rate_of_avail": 1.0,
+      "hit_pos_median_rel": 0.065,
+      "hit_aim_ctx_rate": 0.0
+    },
+    {
+      "cell": "abstract_only",
+      "system": "ALL",
+      "n": 1,
+      "text_avail": 1,
+      "avail_rate": 1.0,
+      "sc_hit": 1,
+      "hit_rate_of_avail": 1.0,
+      "hit_pos_median_rel": 0.065,
+      "hit_aim_ctx_rate": 0.0
+    }
+  ]
+}

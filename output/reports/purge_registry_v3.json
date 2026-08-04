@@ -1,0 +1,26 @@
+{
+  "created": "2026-07-26",
+  "basis": "筛选稿 v3.0 四清单第①项(用户确认)",
+  "classes": {
+    "topic_a_substring": {
+      "rule": "CORDIS 双无 ∧ anchorA ∧ 修复版词组级正则不中",
+      "n": 1857,
+      "kept_true_hits": 25
+    },
+    "acro_false": {
+      "rule": "裸缩写为唯一证据 ∧ 标题中误中守卫(pilot 人工 notes 实证模式)",
+      "n": 35,
+      "by_reason": {
+        "NSC=compound_number": 11,
+        "HSC=liver_context": 6,
+        "EPC=enhanced_patient_care": 5,
+        "ESC=methods_core": 5,
+        "HSC=hepatic_stellate": 5,
+        "CSC=survival_calculator": 2,
+        "EPC=energy_building": 1
+      },
+      "acro_only_pool": 66
+    }
+  },
+  "note": "类级清除双向误差已登记:TOPIC_A 清除类含 18 真锚(已保留);acro 残留未中守卫者留 G3 由校准样本覆盖(如 P100 型:用户判定非干但无标题级模式)。"
+}

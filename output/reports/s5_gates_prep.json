@@ -1,0 +1,185 @@
+{
+ "generated": "2026-08-04 19:23:54",
+ "leg7_cordis_nonhealth": {
+  "n": 52089,
+  "t0_hits": 270,
+  "hit_rate": 0.00518,
+  "note": "euroSciVoc 路径不含 /21(medical)的项目;命中=candidate FP,待人工归因"
+ },
+ "leg7_nih_rcdc_bottom15": [
+  {
+   "cat": "Adolescent Sexual Activity",
+   "n": 2360,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Breastfeeding, Lactation and Breast Milk",
+   "n": 2041,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Child Abuse and Neglect Research",
+   "n": 1147,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Eating Disorders",
+   "n": 1392,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Emergency Care",
+   "n": 3744,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Food Allergies",
+   "n": 1529,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Health Effects of Indoor Air Pollution",
+   "n": 2650,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Primary Health Care",
+   "n": 3841,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Substance Misuse Prevention",
+   "n": 1834,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Suicide",
+   "n": 2837,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Suicide Prevention",
+   "n": 1737,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Therapeutic Cannabinoid Research",
+   "n": 1113,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Underage Drinking - Prevention & Treatment (NIAAA Only)",
+   "n": 1861,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Violence Against Women",
+   "n": 1494,
+   "hits": 0,
+   "rate": 0.0
+  },
+  {
+   "cat": "Violence Research",
+   "n": 4953,
+   "hits": 0,
+   "rate": 0.0
+  }
+ ],
+ "leg6_multilingual": {
+  "core_flag_n": 18557,
+  "non_en": 529,
+  "non_en_rate": 0.02851,
+  "non_en_lang_dist": {
+   "it": 223,
+   "de": 105,
+   "vi": 11,
+   "ca": 54,
+   "tl": 10,
+   "no": 9,
+   "da": 51,
+   "af": 8,
+   "ro": 28,
+   "fr": 13,
+   "nl": 10,
+   "pt": 1,
+   "sv": 3,
+   "cy": 2,
+   "es": 1
+  },
+  "ml_caught": 0,
+  "ml_caught_rate_in_non_en": 0.0,
+  "out400_non_en": 16,
+  "out400_lang_dist": {
+   "fi": 1,
+   "ca": 3,
+   "hr": 1,
+   "tl": 1,
+   "ro": 2,
+   "de": 4,
+   "it": 1,
+   "da": 1,
+   "fr": 1,
+   "nl": 1
+  },
+  "note": "langdetect 短标题双向不稳(N6);out400 非英语检出率仅作上界参考;ML 捕获率=多语 T0 在 core+flag 非英语标题中的命中占比"
+ },
+ "legs23_anchor_capture": {
+  "CORDIS|H2020": {
+   "anchorA_total": 1779,
+   "captured_core": 162,
+   "capture_rate": 0.0911
+  },
+  "CORDIS|HE": {
+   "anchorA_total": 919,
+   "captured_core": 61,
+   "capture_rate": 0.0664
+  },
+  "NIH|NIH_2014_2020": {
+   "anchorA_total": 49377,
+   "captured_core": 7908,
+   "capture_rate": 0.1602
+  },
+  "NIH|NIH_2021_2026": {
+   "anchorA_total": 44342,
+   "captured_core": 5379,
+   "capture_rate": 0.1213
+  }
+ },
+ "enrichment_flags": {
+  "gene_edit": 179,
+  "reprog_method": 2,
+  "note": "标题-only,预期下界(方法细节多在摘要);完整分层延至 B1 全文层(FULLCHAIN §4.1④)"
+ },
+ "u4_topics": {
+  "distinct": 6164,
+  "provisional_A": 653
+ },
+ "workbook": {
+  "guideline": "gate_samples/ANNOTATION_GUIDELINE.md",
+  "legs": [
+   "precision_400",
+   "recall_400",
+   "false_excl_200",
+   "abstract_200",
+   "multilingual_100",
+   "d1_acro_full",
+   "d1_anchor_400",
+   "s4b_out_dict_candidates",
+   "leg7_nonhealth_hits",
+   "u4_topics_for_manual"
+  ]
+ }
+}

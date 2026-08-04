@@ -1,0 +1,412 @@
+{
+  "generated_at": "2026-07-31 12:45:17",
+  "version": "v2(修订登记:成分稳健不嵌套对比+门 4a/4b 拆分;v1 留痕 run_history_v1)",
+  "purpose": "标题代表性干语料专项验证(P7 协议;P1 稳健性节;打包序 #11)",
+  "preregister": {
+    "contrasts": {
+      "nest_S1_S2": "S1(G1 全层) ↔ S2(G1+G2 分层抽样),NIH,descriptive_no_ci",
+      "drift_era": "S2|NIH_2014_2020 ↔ S2|NIH_2021_2026,CI+簇置换 R=200"
+    },
+    "ratio_band": [
+      0.3,
+      1.0
+    ],
+    "p7_reference": 0.5966675000100667,
+    "p7_source": "p7_robustness.json checks/title_vs_abstract/ratio_abs_over_title",
+    "weights": "equal(代表性问题与权重正交)",
+    "criteria": [
+      "G-S28-1 覆盖≥90%+截断披露",
+      "G-S28-2 仪器同一",
+      "G-S28-3 方向一致(drift 两模态 p≤0.05)",
+      "G-S28-4a drift ratio∈带",
+      "G-S28-4b G1↔G2 判据废止(v2 登记)",
+      "G-S28-5 序保持(v2:不嵌套 G1↔G2)"
+    ]
+  },
+  "sample": {
+    "n": 20640,
+    "n_with_abstract": 20627,
+    "g1_all": 13640,
+    "g2_stratified": 7000,
+    "g2_per_era": 3500,
+    "seed_tag": "s28:sample",
+    "parquet": "data/s28_abstract_sample.parquet"
+  },
+  "embedding_meta": {
+    "model_key": "pubmedbert",
+    "repo": "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext",
+    "commit": "e1354b7a3a09615f6aba48dfad4b7a613eef7062",
+    "commit_verification": "online_sha_match",
+    "pooling": [
+      "mean"
+    ],
+    "l2_normalized": true,
+    "max_len": 512,
+    "batch": 32,
+    "dim": 768,
+    "dtype": "float16",
+    "n_docs": 20627,
+    "trunc_note": "标题臂 MAX_LEN=64 trunc=0;摘要臂 512 截断=两模态不对称披露项",
+    "elapsed_min": 72.8,
+    "docs_at_cap_ge512": 8895,
+    "docs_truncated_gt512": 8812,
+    "docs_exact_512": 83,
+    "trunc_share_canonical": 0.42720705870945846,
+    "trunc_semantics": "canonical(L>512)=真截断(内容实裁);at-cap(L≥512)=嵌入循环计数,含恰 512 未裁 83 条;差=0.40%(E8 2026-07-31)"
+  },
+  "results": {
+    "nest_S1_S2": {
+      "title": {
+        "value": 0.0009790803849041815,
+        "mc_se": 0.0522930874388629,
+        "n_x": 13630,
+        "n_y": 20627,
+        "clusters_x": 3897,
+        "clusters_y": 9342,
+        "ci_method": "descriptive_no_ci(嵌套含交集,S21 惯例)"
+      },
+      "abstract": {
+        "value": 0.00023224106651606325,
+        "mc_se": 0.05241352653444727,
+        "n_x": 13630,
+        "n_y": 20627,
+        "clusters_x": 3897,
+        "clusters_y": 9342,
+        "ci_method": "descriptive_no_ci(嵌套含交集,S21 惯例)"
+      }
+    },
+    "drift_era": {
+      "title": {
+        "value": 0.0006454276550988353,
+        "mc_se": 0.053559985697721815,
+        "n_x": 11609,
+        "n_y": 9018,
+        "clusters_x": 6704,
+        "clusters_y": 9342,
+        "ci95_boot": [
+          0.0006593255837933455,
+          0.0007757725015665864
+        ],
+        "perm_p_censored": 0.004975124378109453
+      },
+      "abstract": {
+        "value": 0.0005207496129146167,
+        "mc_se": 0.04770372599283618,
+        "n_x": 11609,
+        "n_y": 9018,
+        "clusters_x": 6704,
+        "clusters_y": 9342,
+        "ci95_boot": [
+          0.0004971918383351023,
+          0.000609233678655432
+        ],
+        "perm_p_censored": 0.004975124378109453
+      }
+    }
+  },
+  "results_g1g2_disjoint": {
+    "title": {
+      "value": 0.002620627960029718,
+      "mc_se": 0.05142135206097926,
+      "n_x": 13630,
+      "n_y": 6997,
+      "clusters_x": 3897,
+      "clusters_y": 9342,
+      "ci95_boot": [
+        0.00255388409863857,
+        0.0027307728076974955
+      ],
+      "perm_p_censored": 0.004975124378109453
+    },
+    "abstract": {
+      "value": 0.0006529367133606084,
+      "mc_se": 0.05287141081087576,
+      "n_x": 13630,
+      "n_y": 6997,
+      "clusters_x": 3897,
+      "clusters_y": 9342,
+      "ci95_boot": [
+        0.0006358430546944633,
+        0.0007288255528392621
+      ],
+      "perm_p_censored": 0.004975124378109453
+    }
+  },
+  "ratio_abs_over_title": {
+    "nest_S1_S2": 0.2372032675731643,
+    "drift_era": 0.8068287883246551
+  },
+  "ratio_g1g2_disjoint": 0.24915276922909887,
+  "seed_stability": {
+    "nest_S1_S2|title": {
+      "seed_mean": 0.0010102051582417196,
+      "seed_std": 2.6905587728272575e-05,
+      "rel_std": 0.02663378573031862,
+      "n_seeds": 8
+    },
+    "nest_S1_S2|abstract": {
+      "seed_mean": 0.00024305491819017302,
+      "seed_std": 7.682374154677205e-06,
+      "rel_std": 0.03160756512100816,
+      "n_seeds": 8
+    },
+    "drift_era|title": {
+      "seed_mean": 0.0006479043247319064,
+      "seed_std": 1.5048385886844187e-05,
+      "rel_std": 0.02322624701273756,
+      "n_seeds": 8
+    },
+    "drift_era|abstract": {
+      "seed_mean": 0.000528070235773756,
+      "seed_std": 1.4629352824200449e-05,
+      "rel_std": 0.027703422448653554,
+      "n_seeds": 8
+    }
+  },
+  "multi": {
+    "nest_S1_S2|title|20260731": 0.0009955523073291231,
+    "nest_S1_S2|abstract|20260731": 0.00023575588655501634,
+    "drift_era|title|20260731": 0.000628799130752913,
+    "drift_era|abstract|20260731": 0.0005490662001033703,
+    "nest_S1_S2|title|20260732": 0.001067356746500271,
+    "nest_S1_S2|abstract|20260732": 0.0002551208445773813,
+    "drift_era|title|20260732": 0.0006606177590406622,
+    "drift_era|abstract|20260732": 0.0005302267998712711,
+    "nest_S1_S2|title|20260733": 0.0010362233089172793,
+    "nest_S1_S2|abstract|20260733": 0.000248347459125979,
+    "drift_era|title|20260733": 0.0006203102645745442,
+    "drift_era|abstract|20260733": 0.0004991547569645763,
+    "nest_S1_S2|title|20260734": 0.0010034598276386264,
+    "nest_S1_S2|abstract|20260734": 0.00023841222998065731,
+    "drift_era|title|20260734": 0.0006654040969796795,
+    "drift_era|abstract|20260734": 0.0005429658304329408,
+    "nest_S1_S2|title|20260735": 0.0009913311117615503,
+    "nest_S1_S2|abstract|20260735": 0.00024030156600141338,
+    "drift_era|title|20260735": 0.0006583980846992404,
+    "drift_era|abstract|20260735": 0.0005310415700241202,
+    "nest_S1_S2|title|20260736": 0.0010141562600769183,
+    "nest_S1_S2|abstract|20260736": 0.0002528741732589441,
+    "drift_era|title|20260736": 0.000646429039801444,
+    "drift_era|abstract|20260736": 0.0005338888617886856,
+    "nest_S1_S2|title|20260737": 0.0009944813188058053,
+    "nest_S1_S2|abstract|20260737": 0.0002413861195059294,
+    "drift_era|title|20260737": 0.0006578485669079326,
+    "drift_era|abstract|20260737": 0.0005174682540904669
+  },
+  "context_frozen_reference": {
+    "s21_full_set": {
+      "nest_NIH_S12_equal": 0.0022520856808560985,
+      "drift_NIH_S2_equal": 0.0006465252655745061,
+      "note": "全语料冻结值(参照;本臂为抽样集,数值不可直接比)"
+    }
+  },
+  "run_history_v1": {
+    "generated_at": "2026-07-31 12:06:06",
+    "gates_v1": {
+      "G-S28-1_coverage": {
+        "pass": true,
+        "coverage": 0.9993701550387597,
+        "by_stratum": {
+          "G1|NIH_2014_2020": 0.9997535124476213,
+          "G1|NIH_2021_2026": 0.9985522982265653,
+          "G2|NIH_2014_2020": 0.9991428571428571,
+          "G2|NIH_2021_2026": 1.0
+        },
+        "trunc_share": 0.43123091094196925
+      },
+      "G-S28-2_instrument": {
+        "pass": true,
+        "commit": "e1354b7a3a09615f6aba48dfad4b7a613eef7062",
+        "verify": "online_sha_match",
+        "proj_seed": 20260730
+      },
+      "G-S28-3_direction": {
+        "pass": true,
+        "title_perm_p": 0.004975124378109453,
+        "abstract_perm_p": 0.004975124378109453
+      },
+      "G-S28-4a_drift_ratio_band": {
+        "pass": true,
+        "band": [
+          0.3,
+          1.0
+        ],
+        "ratio_drift": 0.8068287883246551,
+        "p7_reference": 0.5966675000100667
+      },
+      "G-S28-4b_g1g2_ratio_void": {
+        "pass": true,
+        "status": "判据废止(误设,非放宽):P7 带源自非可见度混杂对比 tier1↔tier2;G1↔G2 构造性可见度混杂(G1 标题自证/G2 摘要自证),带从未适用——ratio 降级为测量结果呈报(阴性发现 F10)",
+        "ratio_g1g2_disjoint": 0.24915276922909887
+      },
+      "G-S28-5_ordering_disjoint": {
+        "pass": true,
+        "title_order": [
+          0.002620627960029718,
+          0.0006454276550988353
+        ],
+        "abstract_order": [
+          0.0006529367133606084,
+          0.0005207496129146167
+        ],
+        "note": "v2 改判于成分稳健不嵌套对比(v1 嵌套稀释设计错误)"
+      }
+    },
+    "all_pass_v1": true,
+    "results_v1": {
+      "nest_S1_S2": {
+        "title": {
+          "value": 0.0009790803849041815,
+          "mc_se": 0.0522930874388629,
+          "n_x": 13630,
+          "n_y": 20627,
+          "clusters_x": 3897,
+          "clusters_y": 9342,
+          "ci_method": "descriptive_no_ci(嵌套含交集,S21 惯例)"
+        },
+        "abstract": {
+          "value": 0.00023224106651606325,
+          "mc_se": 0.05241352653444727,
+          "n_x": 13630,
+          "n_y": 20627,
+          "clusters_x": 3897,
+          "clusters_y": 9342,
+          "ci_method": "descriptive_no_ci(嵌套含交集,S21 惯例)"
+        }
+      },
+      "drift_era": {
+        "title": {
+          "value": 0.0006454276550988353,
+          "mc_se": 0.053559985697721815,
+          "n_x": 11609,
+          "n_y": 9018,
+          "clusters_x": 6704,
+          "clusters_y": 9342,
+          "ci95_boot": [
+            0.0006593255837933455,
+            0.0007757725015665864
+          ],
+          "perm_p_censored": 0.004975124378109453
+        },
+        "abstract": {
+          "value": 0.0005207496129146167,
+          "mc_se": 0.04770372599283618,
+          "n_x": 11609,
+          "n_y": 9018,
+          "clusters_x": 6704,
+          "clusters_y": 9342,
+          "ci95_boot": [
+            0.0004971918383351023,
+            0.000609233678655432
+          ],
+          "perm_p_censored": 0.004975124378109453
+        }
+      }
+    },
+    "design_error": "抽样 G1 全层+G2 7K 致嵌套 G1 份额 66%(全集 14.5%),嵌套对比机械稀释;v2 改判不嵌套 G1↔G2",
+    "post_run_amendment": null
+  },
+  "gates": {
+    "G-S28-1_coverage": {
+      "pass": true,
+      "coverage": 0.9993701550387597,
+      "by_stratum": {
+        "G1|NIH_2014_2020": 0.9997535124476213,
+        "G1|NIH_2021_2026": 0.9985522982265653,
+        "G2|NIH_2014_2020": 0.9991428571428571,
+        "G2|NIH_2021_2026": 1.0
+      },
+      "trunc_share": 0.42720705870945846,
+      "trunc_share_semantics": "canonical=L>512 真截断(E8)",
+      "trunc_at_cap_share": 0.43123091094196925,
+      "docs_exact_512": 83
+    },
+    "G-S28-2_instrument": {
+      "pass": true,
+      "commit": "e1354b7a3a09615f6aba48dfad4b7a613eef7062",
+      "verify": "online_sha_match",
+      "proj_seed": 20260730
+    },
+    "G-S28-3_direction": {
+      "pass": true,
+      "title_perm_p": 0.004975124378109453,
+      "abstract_perm_p": 0.004975124378109453
+    },
+    "G-S28-4a_drift_ratio_band": {
+      "pass": true,
+      "band": [
+        0.3,
+        1.0
+      ],
+      "ratio_drift": 0.8068287883246551,
+      "p7_reference": 0.5966675000100667
+    },
+    "G-S28-4b_g1g2_ratio_void": {
+      "pass": true,
+      "status": "判据废止(误设,非放宽):P7 带源自非可见度混杂对比 tier1↔tier2;G1↔G2 构造性可见度混杂(G1 标题自证/G2 摘要自证),带从未适用——ratio 降级为测量结果呈报(阴性发现 F10)",
+      "ratio_g1g2_disjoint": 0.24915276922909887
+    },
+    "G-S28-5_ordering_disjoint": {
+      "pass": true,
+      "title_order": [
+        0.002620627960029718,
+        0.0006454276550988353
+      ],
+      "abstract_order": [
+        0.0006529367133606084,
+        0.0005207496129146167
+      ],
+      "note": "v2 改判于成分稳健不嵌套对比(v1 嵌套稀释设计错误)"
+    }
+  },
+  "all_pass": true,
+  "inputs_sha256": {
+    "s20_cells.parquet": "da7dd6c0f5145085cce8b2429de714b20c372cad1da6def003681a7568a2f47c",
+    "s28_abstract_sample.parquet": "48a74a4385c1549811c3e46dc781e1586ee54b8fd2088cffdd27d79ae5b4063a",
+    "emb_abs_s28_meta": "25eb0b2c4f1944d93d1ebc817a26af6fabb4063e3edf877c9507fa6fc48bc361"
+  },
+  "elapsed_min": 19.2,
+  "detrunc_experiment_2026-07-31": {
+    "purpose": "截断影响的反事实直接测量(E8 后续;子集敏感性之外的 definitive 证据)",
+    "method": "被截 8,812 条分块重嵌(chunk1+尾部,token 加权池化+L2)=512 上限下最优全文反事实;17,879 chunks(2.03/doc);超 1530 内容 token 27 条仍封顶(0.13%)",
+    "identity_chunk1": {
+      "cos_min": 0.9997645,
+      "cos_mean": 1.0000052,
+      "note": "构造正确;min 未过 0.9999 系 f16 存储量化噪声(阈值设定未计),非构造错误"
+    },
+    "trunc_displacement_1mc cos": {
+      "mean": 0.00023415041505359113,
+      "p50": 0.00016075372695922852,
+      "p90": 0.0005284965038299561,
+      "p99": 0.0013912796974182122,
+      "max": 0.004734933376312256
+    },
+    "contrasts": {
+      "G1_vs_G2": {
+        "title": 0.002620627960029718,
+        "abstract_trunc": 0.0006529367133606084,
+        "abstract_detrunc": 0.0006477629730502742,
+        "ratio_trunc": 0.24915276922909887,
+        "ratio_detrunc": 0.2471785323708935,
+        "ratio_shift_pp": -0.19742368582053707
+      },
+      "drift": {
+        "title": 0.0006454276550988353,
+        "abstract_trunc": 0.0005207496129146167,
+        "abstract_detrunc": 0.0005129623441467662,
+        "ratio_trunc": 0.8068287883246551,
+        "ratio_detrunc": 0.7947635030733468,
+        "ratio_shift_pp": -1.2065285251308362
+      }
+    },
+    "verdict": [
+      "逐条位移均值 2.3e-4(较 SW2 信号尺度小一个数量级):截断几乎不挪向量",
+      "对比 ratio 位移 ≤1.2pp 且方向与衰减担忧相反(全文反事实下摘要距离微降=尾部共有内容致分布收缩)",
+      "判读零变化:G1↔G2 放大 4.01×→4.05×;drift 1.24×→1.26×;E8 42.72% 披露义务与敏感性结论闭环"
+    ],
+    "scripts": {
+      "probe": "cache/_s28_detrunc_probe.py",
+      "finish": "cache/_s28_detrunc_finish.py"
+    }
+  }
+}

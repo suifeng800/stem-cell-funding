@@ -1,0 +1,24 @@
+{
+ "generated": "2026-08-04 19:23:53",
+ "correction": "S4b v1 错误:flag 概念(organoid/regenerative_medicine)经字典确认被误升 core;本版按命中类型分层",
+ "dict_names_total": 123,
+ "dict_names_used_core": 79,
+ "dict_names_used_flag": 7,
+ "dict_names_filtered_out": 37,
+ "filter_note": "丢弃=UMLS 逗号倒装名(如 \"cells, embryonic stem\"),自然标题不可见,对匹配无害;计数口径=使用词条数(非 CUI 概念数)",
+ "conv_d1_to_core": 15,
+ "conv_by_system": {
+  "NIH": 15
+ },
+ "conv_d1_to_flag": 504,
+ "out_entity_candidates": 1,
+ "cand_by_system": {
+  "NIH": 1
+ },
+ "layer_after": {
+  "out": 873646,
+  "d1_pool": 100175,
+  "core": 13949,
+  "flag": 4608
+ }
+}

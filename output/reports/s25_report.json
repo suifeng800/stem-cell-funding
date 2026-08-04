@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-07-30 16:00:11",
+  "gates": {
+    "G-S25-1_ot_self_consistency": {
+      "pass": true,
+      "n_runs": 99,
+      "max_dev": 1.1102230246251565e-15
+    },
+    "G-S25-2_kmeans_smoke": {
+      "purity": 1.0,
+      "pass": true,
+      "design_note": "轴对齐正交球心(验证实现非初始化运气);随机球心局部最优已调试留档"
+    },
+    "G-S25-3_witness_nonempty": {
+      "pass": true
+    }
+  },
+  "all_pass": true,
+  "cluster_space": {
+    "n_unique": 36343,
+    "note": "S3 并集唯一标题;同空间跨对比(可比性构造)"
+  },
+  "inputs_sha256": {
+    "s20_cells.parquet": "da7dd6c0f5145085cce8b2429de714b20c372cad1da6def003681a7568a2f47c",
+    "screening_groups_v3.parquet": "d002a2465a25437f89bc9987daa07dec0d48db3b4eb092cf070f2ab28198c73b",
+    "title_corpus_v4.parquet": "938a073f9ae6805ebcfe1b85862cef1db8d7191058584cb7267df6af362cc90d"
+  },
+  "notes": [
+    "记录级权重经行映射累入质心;重复标题不重复入簇",
+    "signed_cost_share 绝对值加总=1(OT 自洽)",
+    "主题命名=人工义务(见证 top-5 供命名,未命名不进结果节)"
+  ],
+  "elapsed_min": 1.5
+}
