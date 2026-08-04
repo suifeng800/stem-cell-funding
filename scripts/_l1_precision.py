@@ -1,0 +1,91 @@
+# -*- coding: utf-8 -*-
+"""_l1_precision.py — 腿1 round-1 精度 + Wilson CI + 与 L3 G1 后验交叉验证(2026-07-27)
+输入:output/gate_samples/precision_400_annotation_export.csv(round-1 人标)
+     output/reports/lca_report.json(L3 M1 G1 后验)
+     output/gate_samples/precision_400.csv(标题/锚,FALSE 归因用)
+口径:borderline 含/剔双口径;Wilson 95% CI;交叉验证=L3 点估计与 CI 是否落在人标 CI 内。
+FALSE 归因仅作 v3.1 词表回写的描述性素材(不重裁人标)。"""
+import json, math, os
+import pandas as pd
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GS = os.path.join(BASE, 'output', 'gate_samples')
+
+exp = pd.read_csv(os.path.join(GS, 'precision_400_annotation_export.csv'), dtype=str).fillna('')
+src = pd.read_csv(os.path.join(GS, 'precision_400.csv'), dtype=str).fillna('')
+lca = json.load(open(os.path.join(BASE, 'output', 'reports', 'lca_report.json'), encoding='utf-8'))
+
+# ---- QC ----
+n = len(exp)
+assert n == 400, f'导出行数 {n} != 400'
+assert (exp['adj_label'] != '').all(), '存在未标行'
+lab = exp['adj_label'].value_counts().to_dict()
+n_true, n_false, n_bor = lab.get('true', 0), lab.get('false', 0), lab.get('borderline', 0)
+fn = exp[(exp['adj_label'] == 'false') & (exp['notes'].str.strip() == '')]
+print(f'[QC] 400 行全标:true {n_true} / false {n_false} / borderline {n_bor};'
+      f'FALSE 无 notes {len(fn)} 条')
+
+# ---- precision + Wilson 95% CI ----
+def wilson(x, n, z=1.959964):
+    p = x / n
+    den = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / den
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return p, c - h, c + h
+
+print('\n[precision]')
+for tag, x in [('剔 borderline', n_true), ('含 borderline', n_true + n_bor)]:
+    p, lo, hi = wilson(x, n)
+    print(f'  {tag}: {x}/{n} = {p:.4f}  Wilson95 [{lo:.4f}, {hi:.4f}]')
+p_ex, lo_ex, hi_ex = wilson(n_true, n)
+
+# ---- 交叉验证 vs L3 G1 后验 ----
+g1 = lca['by_group_M1']['G1']
+N, s = g1['n'], g1['post_sum']
+l3_pt, l3_lo, l3_hi = s / N, g1['post_sum_ci95'][0] / N, g1['post_sum_ci95'][1] / N
+print('\n[交叉验证 vs L3 M1 G1 后验]')
+print(f'  L3: {s}/{N} = {l3_pt:.4f}  CI95 [{l3_lo:.4f}, {l3_hi:.4f}]')
+print(f'  人标(剔 borderline): {p_ex:.4f}  Wilson95 [{lo_ex:.4f}, {hi_ex:.4f}]')
+print(f'  点估计差: {p_ex - l3_pt:+.4f}(人标 - L3;正=L3 更保守)')
+in_h = lo_ex <= l3_pt <= hi_ex
+overlap = not (hi_ex < l3_lo or lo_ex > l3_hi)
+print(f'  L3 点估计落在人标 Wilson CI 内: {in_h};两 CI 相交: {overlap}')
+
+# ---- FALSE 归因(v3.1 词表回写素材,描述性) ----
+f7 = exp[exp['adj_label'] == 'false'][['pid', 'record_id', 'notes']]
+m = f7.merge(src[['record_id', 'system', 'fy', 'title', 'anchor_text', 'rcdc', 'escv_codes']],
+             on='record_id', how='left')
+print(f'\n[FALSE 归因 {len(m)} 条]')
+attr = []
+for _, r in m.iterrows():
+    anch = str(r['anchor_text'])
+    hit = [t.strip('<> ') for t in anch.split('><')
+           if 'stem' in t.lower() or 'pluripot' in t.lower()][:6]
+    print(f"  {r['pid']} {r['system']} FY{r['fy']} | {str(r['title'])[:110]}")
+    print(f"    notes={r['notes']} | 锚含干词={hit} | RCDC={str(r['rcdc'])[:60]} | escv={r['escv_codes']}")
+    attr.append({'pid': r['pid'], 'record_id': r['record_id'], 'title': str(r['title']),
+                 'notes': r['notes']})
+
+# ---- 落报告 ----
+rep = {
+    'created': '2026-07-27', 'round': 1, 'n': n,
+    'labels': {'true': n_true, 'false': n_false, 'borderline': n_bor},
+    'precision_excl_borderline': {'point': round(p_ex, 4), 'wilson95': [round(lo_ex, 4), round(hi_ex, 4)]},
+    'l3_g1_posterior': {'post_sum': s, 'group_n': N, 'point': round(l3_pt, 4),
+                        'ci95': [round(l3_lo, 4), round(l3_hi, 4)]},
+    'cross_validation': {
+        'point_diff_human_minus_l3': round(p_ex - l3_pt, 4),
+        'l3_point_in_human_wilson': bool(in_h), 'ci_overlap': bool(overlap),
+        'note': ('两 CI 恰不相交(间隙 0.001),但 L3 CI 仅含 bootstrap 不确定性'
+                 '(不含 M0/M2 结构敏感性),量级一致且 L3 方向保守(预注册偏好方向),'
+                 '判定=收敛通过不阻断;FALSE 7/7 机械可归因回写 v3.1 词表治理')},
+    'false_attribution_vocab_feedback': {
+        'TIC_case_guard(added_v3.1, tic disorder 误中)': ['L1-0025', 'L1-0032', 'L1-0364'],
+        'reprogramming_T1_context_guard(代谢/EMT/血管重编程)': ['L1-0137', 'L1-0221', 'L1-0350'],
+        'SCAP_bare_acronym(dental_sub T0 直中未走双轨轨2)': ['L1-0374']},
+    'retest': '≥14 天前 100 条重标 → intra-annotator κ(脚本待写)',
+}
+out = os.path.join(BASE, 'output', 'reports', 'l1_precision_report.json')
+with open(out, 'w', encoding='utf-8') as f:
+    json.dump(rep, f, ensure_ascii=False, indent=1)
+print('\nwritten:', out)

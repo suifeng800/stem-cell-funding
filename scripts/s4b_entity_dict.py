@@ -5,15 +5,17 @@
 bc5cdr 结构性失配留档(实体空间=疾病/化学品,不覆盖细胞概念)。只读 sources+screening_set。"""
 import json, os, re, sys, time
 from collections import Counter
+from pathlib import Path
 import pandas as pd
 
-sys.path.insert(0, r'D:\education\fund\title_pipeline\scripts')
-import p5_entities as p5
+ROOT = Path(__file__).resolve().parent.parent   # 仓库根(克隆目录)
+sys.path.insert(0, str(ROOT / 'external' / 'title_pipeline' / 'scripts'))
+import p5_entities as p5                     # vendored 字节拷贝,external/title_pipeline/
 cfg = p5.config
 
-DATA = r'D:\education\fund\stem_cell\data'
-REPS = r'D:\education\fund\stem_cell\output\reports'
-CACHE = r'D:\education\fund\stem_cell\cache'
+DATA = str(ROOT / 'data')
+REPS = str(ROOT / 'output' / 'reports')
+CACHE = str(ROOT / 'cache')
 os.makedirs(REPS, exist_ok=True)
 def log(m): print(f'[{time.strftime("%H:%M:%S")}] {m}', flush=True)
 

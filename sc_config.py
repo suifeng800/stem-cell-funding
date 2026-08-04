@@ -28,16 +28,16 @@ from pathlib import Path
 
 # ---------------------------------------------------------------- 根
 
-WORKSPACE = Path(__file__).resolve().parent          # D:\education\fund\stem_cell
-FUND_ROOT = WORKSPACE.parent                          # D:\education\fund
-TP        = FUND_ROOT / "title_pipeline"              # 母管道(冻结,只读引用)
+WORKSPACE = Path(__file__).resolve().parent          # 工作区根(仓库克隆目录)
+FUND_ROOT = WORKSPACE.parent                          # 母目录(姐妹布局:数据输入按此派生)
+TP        = FUND_ROOT / "title_pipeline"              # 母管道数据产物(冻结,只读引用;DOI-2 姐妹目录)
 FORMAL    = FUND_ROOT / "formal"
 CORDIS_DATA = FUND_ROOT / "cordis_data"
 
-# 母管道模块只读引用(常量/纯函数单一来源,防配置漂移):
+# 母管道模块:vendored 字节级拷贝(仓内 external/title_pipeline/,见 PROVENANCE.md)
 # 以显式文件位置加载为独立模块名(tp_config/tp_p0),不依赖 sys.path 顺序——
 # 防 site-packages 同名包遮蔽;p0 模块内部 ``import config`` 由其自身
-# sys.path.insert 解析到 title_pipeline/config.py(此时 sys.modules 无
+# sys.path.insert 解析到同布局的 vendored config.py(此时 sys.modules 无
 # 'config' 占位,安全)。
 import importlib.util as _ilu
 
@@ -50,8 +50,9 @@ def _load_tp_module(name: str, path: Path):
     return mod
 
 
-tp_config = _load_tp_module("tp_config", TP / "config.py")                    # 母管道配置(只读)
-tp_p0 = _load_tp_module("tp_p0", TP / "scripts" / "p0_data_foundation.py")    # 母管道 P0 纯函数/常量(只读)
+_TP_VENDOR = WORKSPACE / "external" / "title_pipeline"
+tp_config = _load_tp_module("tp_config", _TP_VENDOR / "config.py")                    # 母管道配置(vendored)
+tp_p0 = _load_tp_module("tp_p0", _TP_VENDOR / "scripts" / "p0_data_foundation.py")    # 母管道 P0 纯函数/常量(vendored)
 
 # ---------------------------------------------------------------- 只读输入
 

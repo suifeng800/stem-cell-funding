@@ -76,7 +76,7 @@ atomic_write_json = tp_p0.atomic_write_json
 DATA = config.DATA_DIR
 RPT = config.REPORT_DIR
 CACHE = config.CACHE_DIR
-SRC = Path(r"D:\education\sources")
+SRC = Path(os.environ.get("STEM_CELL_SOURCES", r"D:\education\sources"))  # sources 正本库根(归档复现:设环境变量指向 DOI-2 解包目录)
 ABS_GLOBS = [SRC / "nih" / "backfill_applid_24fields" / "abstracts_2014_2016" / "batch_*.jsonl",
              SRC / "nih" / "backfill_applid_24fields" / "abstracts_2017_2026" / "batch_*.jsonl"]
 P7_RATIO_SRC = config.TP_REPORT / "p7_robustness.json"

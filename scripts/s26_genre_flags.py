@@ -5,7 +5,7 @@ S26 体裁旗标层(生产单源)【前置:S0 语料 + S20 装配】
 设计:STEM_CELL_S26_DUALARM_DESIGN_2026-07-30.md(v0.2,用户裁定 D-S26-1=v2 尾锚
 / D-S26-2=stem 校准并集 / D-S26-3=画像骨架)。旗标登记册 v1.0 经 stem 适用性
 严格核查(s26_flag_applicability_audit.json)后按密簇重定;本模块为 22 旗标
-**唯一定义源**——mining 探针(cache/_s26_flag_mining.py)与 SW2 双臂
+**唯一定义源**——mining 探针(scripts/_s26_flag_mining.py)与 SW2 双臂
 (s26_sw2_dual.py)一律 import 本模块,禁重写规则。
 
 旗标集(22 = 6 登记册继承 + 16 stem 新增④;另 3 遗留对照列不入并集):
@@ -185,11 +185,8 @@ def build_flags(title: pd.Series, activity: pd.Series) -> pd.DataFrame:
 # ---------------------------------------------------------------- 门 G-S26-1 登记册对账
 
 def gate_register_reconciliation() -> dict:
-    import config as _sc  # 已加载;tp v3/v2 路径经 title_pipeline config
-    sys.path.insert(0, r"D:\education\fund\title_pipeline")
-    import config as tpc  # noqa
-
-    v3 = pd.read_parquet(Path(tpc.DATA_DIR) / "analytical_dataset_v3.parquet",
+    # v3 主分析/v2 全库路径经 sc_config(只读输入在册;s26 门专用 v2  csv 经 FORMAL 派生)
+    v3 = pd.read_parquet(config.READONLY_INPUTS["tp_analytical_v3"],
                          columns=["system", "title", "activity_code", "in_main_analysis"])
     nih = v3[(v3.system == "nih") & v3.in_main_analysis]
     fv3 = build_flags(nih["title"], nih["activity_code"])
@@ -197,7 +194,8 @@ def gate_register_reconciliation() -> dict:
            ["subproject_generic", "overall_component", "conference",
             "institution_name6", "admin_core_v2", "admin_core_v1fam14", "uc7"]}
     # v2 全库基线(procurement/capacity;P0 硬剔除后 v3 无此二码)
-    nih2 = pd.read_csv(tpc.NIH_CSV, usecols=["项目类型", "项目名称"],
+    nih2 = pd.read_csv(config.FORMAL / "data" / "nih_all_2017-2026_v2.csv",
+                       usecols=["项目类型", "项目名称"],
                        encoding="utf-8-sig", low_memory=False)
     fv2 = build_flags(nih2["项目名称"], nih2["项目类型"])
     got["procurement_v2base"] = int(fv2["procurement"].sum())

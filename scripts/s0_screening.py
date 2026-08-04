@@ -4,15 +4,17 @@
 阶段:S0 语料装配 → S1 排除 → S2 词法(T0/acro1/多语/T1/T2) → S3 锚双轨+acro2+摘要旗标 → 产物+门样本。
 """
 import csv, glob, json, os, re, sys, time
+from pathlib import Path
 import numpy as np
 import pandas as pd
 
-VOCAB = json.load(open(r'D:\education\fund\stem_cell\vocab\vocab_v3.1_2026-07-23.json', encoding='utf-8'))
-SRC = r'D:\education\sources'
-OUT_D = r'D:\education\fund\stem_cell\data'
-OUT_R = r'D:\education\fund\stem_cell\output\reports'
-OUT_G = r'D:\education\fund\stem_cell\output\gate_samples'
-CKPT = r'D:\education\fund\stem_cell\output\checkpoints'
+ROOT = Path(__file__).resolve().parent.parent   # 仓库根(克隆目录)
+VOCAB = json.load(open(ROOT / 'vocab' / 'vocab_v3.1_2026-07-23.json', encoding='utf-8'))
+SRC = os.environ.get('STEM_CELL_SOURCES', r'D:\education\sources')  # sources 正本库根(归档复现:设环境变量指向 DOI-2 解包目录)
+OUT_D = str(ROOT / 'data')
+OUT_R = str(ROOT / 'output' / 'reports')
+OUT_G = str(ROOT / 'output' / 'gate_samples')
+CKPT = str(ROOT / 'output' / 'checkpoints')
 for d in (OUT_D, OUT_R, OUT_G, CKPT):
     os.makedirs(d, exist_ok=True)
 def log(m): print(f'[{time.strftime("%H:%M:%S")}] {m}', flush=True)

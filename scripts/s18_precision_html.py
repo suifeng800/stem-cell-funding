@@ -18,7 +18,7 @@ v2(2026-07-27,round-1 完成后补)——对齐指南「重测:首标 ≥14 天�
   v1 平铺格式自动迁移(用户浏览器内已完成 400 条不丢)。
 
 产物:output/gate_samples/precision_400_annotation_tool.html
-回归:cache/_l1tool_regression.js"""
+回归:qc/_l1tool_regression.js"""
 import os, json, re
 import pandas as pd
 

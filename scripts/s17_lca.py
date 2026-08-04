@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = r'D:\education\sources'
+SRC = os.environ.get('STEM_CELL_SOURCES', r'D:\education\sources')  # sources 正本库根(归档复现:设环境变量指向 DOI-2 解包目录)
 RPT = os.path.join(BASE, 'output', 'reports')
 CACHE = os.path.join(BASE, 'cache')
 VOCAB = json.load(open(os.path.join(BASE, 'vocab', 'vocab_v3.1_2026-07-23.json'), encoding='utf-8'))

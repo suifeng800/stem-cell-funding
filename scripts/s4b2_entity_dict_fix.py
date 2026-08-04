@@ -5,12 +5,14 @@ flag 概念(organoid/regenerative_medicine)→ 仅入 flag,不升 core。
 分层逻辑整体重算(确定性,可复跑)。"""
 import json, os, re, sys, time
 from collections import Counter
+from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA = r'D:\education\fund\stem_cell\data'
-REPS = r'D:\education\fund\stem_cell\output\reports'
-DICT_P = r'D:\education\fund\stem_cell\cache\s4b_umls_dict.json'
+ROOT = Path(__file__).resolve().parent.parent   # 仓库根(克隆目录)
+DATA = str(ROOT / 'data')
+REPS = str(ROOT / 'output' / 'reports')
+DICT_P = str(ROOT / 'cache' / 's4b_umls_dict.json')
 def log(m): print(f'[{time.strftime("%H:%M:%S")}] {m}', flush=True)
 
 CORE_TYPES = {'ESC','iPSC','MSC','HSC','NSC','CSC','ADSC','limbal','spermatogonial','dental_pulp',

@@ -4,12 +4,15 @@
 读 screening_set.parquet;写 reports/ 与 gate_samples/。"""
 import csv, glob, json, os, re, time
 from collections import Counter
+from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA = r'D:\education\fund\stem_cell\data'
-REPS = r'D:\education\fund\stem_cell\output\reports'
-GATE = r'D:\education\fund\stem_cell\output\gate_samples'
+ROOT = Path(__file__).resolve().parent.parent   # 仓库根(克隆目录)
+DATA = str(ROOT / 'data')
+REPS = str(ROOT / 'output' / 'reports')
+GATE = str(ROOT / 'output' / 'gate_samples')
+SRC = os.environ.get('STEM_CELL_SOURCES', r'D:\education\sources')  # sources 正本库根(归档复现:设环境变量指向 DOI-2 解包目录)
 os.makedirs(REPS, exist_ok=True); os.makedirs(GATE, exist_ok=True)
 def log(m): print(f'[{time.strftime("%H:%M:%S")}] {m}', flush=True)
 
@@ -24,8 +27,8 @@ rep = {'generated': time.strftime('%F %T')}
 # ---------------- 腿7 阴性对照 ----------------
 # (a) CORDIS 非健康 euroSciVoc 域(物理/工程/数学等)T0 命中率
 esc = {}
-for p in [r'D:\education\sources\cordis\h2020_extracted\euroSciVoc.csv',
-          r'D:\education\sources\cordis\horizon_extracted\euroSciVoc.csv']:
+for p in [os.path.join(SRC, r'cordis\h2020_extracted\euroSciVoc.csv'),
+          os.path.join(SRC, r'cordis\horizon_extracted\euroSciVoc.csv')]:
     for row in csv.DictReader(open(p, encoding='utf-8', errors='replace', newline=''), delimiter=';'):
         esc.setdefault(row['projectID'], []).append(row['euroSciVocPath'].lower())
 HEALTH = ('/21', '/23/43/513', '/29/101')  # /21=medical & health sciences
@@ -110,8 +113,8 @@ log(f"路7: 基因编辑 {int(df.flag_gene_edit.sum())} / 重编程方法 {int(d
 
 # ---------------- topics 人工标注备料(U4) ----------------
 top = Counter()
-for p in [r'D:\education\sources\cordis\h2020_extracted\topics.csv',
-          r'D:\education\sources\cordis\horizon_extracted\topics.csv']:
+for p in [os.path.join(SRC, r'cordis\h2020_extracted\topics.csv'),
+          os.path.join(SRC, r'cordis\horizon_extracted\topics.csv')]:
     for row in csv.DictReader(open(p, encoding='utf-8', errors='replace', newline=''), delimiter=';'):
         top[(row.get('topic') or '', row.get('title') or '')] += 1
 PROV = re.compile(r'stem|regenerative|cell therap|organoid|tissue engineer', re.I)

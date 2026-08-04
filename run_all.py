@@ -80,7 +80,7 @@ STEPS: list[Step] = [
     Step("S18", "腿1 precision_400 标注工具(R4 唯一个人锚点;TRUE/FALSE/borderline;v2 冻结计时+retest 前100)",
          "s18_precision_html.py",
          ("output/gate_samples/precision_400_annotation_tool.html",),
-         gate="DOM 回归 39/39(cache/_l1tool_regression.js)"),
+         gate="DOM 回归 39/39(qc/_l1tool_regression.js)"),
     Step("S19", "时代分层 L3(EM Hui-Walter × 4 时代层 × 3 结构;后验 parquet 供 S20 装配)",
          "s19_era_lca.py",
          ("output/reports/era_lca_report.json", "data/era_post_s19.parquet"),
@@ -144,8 +144,8 @@ STEPS: list[Step] = [
               "captions 格式) |G-S29-3 闭合 21 件"),
     # ---- S26 体裁旗标双臂(2026-07-30,D-S26-1=v2 尾锚/D-S26-2=stem 校准并集/
     # D-S26-3=画像骨架 裁定;07-29「如实优先」配套双臂欠账交付)。
-    # 探针拓扑(兄弟非父子,用户裁定):cache/_s26_flag_audit.py →
-    # s26_flag_applicability_audit.json(冻结,SHA 在册);cache/_s26_flag_mining.py →
+    # 探针拓扑(兄弟非父子,用户裁定):scripts/_s26_flag_audit.py →
+    # s26_flag_applicability_audit.json(冻结,SHA 在册);scripts/_s26_flag_mining.py →
     # s26_flag_mining_report.json(mining **不消费** audit.json 作输入;交叉验证门=
     # 独立复算塌缩 top3+audit 口径 ≥50% 簇集断言相等)。规则单源=
     # scripts/s26_genre_flags.py(build_flags),mining 与 S26B 一律 import 禁重写。
