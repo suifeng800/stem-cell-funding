@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "stem_cell: reproducibility pipeline for the stem cell funding comparison (NIH vs CORDIS, 2014-2026)"
+message: "If you use this pipeline, please cite it as below."
+type: software
+license: MIT
+# TODO(投稿前填写):作者姓名/ORCID 与论文作者一致——占位,Phase B 定稿
+authors:
+  - family-names: "TBD"
+    given-names: "TBD"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+keywords:
+  - stem cell research
+  - research funding
+  - NIH RePORTER
+  - CORDIS
+  - latent class analysis
+  - sliced Wasserstein distance
+  - reproducibility
+# doi: (Phase B 铸造后回填 Zenodo concept/version DOI)

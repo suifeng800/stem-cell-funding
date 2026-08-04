@@ -1,41 +1,110 @@
-# stem_cell 工作区(干细胞全链条比较,2014–2026)
+# stem_cell — Reproducibility Pipeline (NIH vs CORDIS, 2014–2026)
 
-设计文档(单一事实源):`../title_pipeline/STEM_CELL_FULLCHAIN_DESIGN_2026-07-22.md`
-(v2.6,§14 全部闭合,2026-07-22 用户下达阶段 0 启动指令)
+Analysis pipeline for the stem cell funding comparison paper (P1, submitted to
+*目标刊*): screening of stem cell funding records (v3.0 three-group
+structure), L3 latent-class machine validity, era-stratified prevalence, and
+cross-system semantic comparison (sliced Wasserstein SW2) with genre dual-arm
+decomposition and robustness package.
 
-## 定位
+All numbers in the paper are computed at runtime from the registered JSON
+reports under `output/reports/` — nothing is hard-coded.
 
-干细胞研究资助组合全链条比较(NIH × EU 框架计划:政策意图→资助组合→
-知识产出→临床转化→产业影响)。本工作区依托 title_pipeline 的数据与仪器
-(**只读引用**,SHA 基线),扩展时间窗至 2014–2026(主口径 2014–2025
-完整年,2026 不完整年旗标)。
+## Two reproduction paths
 
-## 阶段 0(先行阻断,本目录当前内容)
+### Path 1 — Paper artifacts (minimal, self-contained, ~1 min)
 
-| 步骤 | 脚本 | 内容 | 门 |
-|---|---|---|---|
-| P0E | `scripts/p0e_nih_backfill.py` | NIH 2014–2016 RePORTER 回补 → analytical_dataset_v4(v3 冻结不动,新文件) | **G1 重验**:逐年对账 ±200;appl_id 结构完备;tier 规则 v3 复现率 ≥0.999;零未解截断 |
-| P1E | `scripts/p1e_corpus_extend.py` | title_corpus_v4(v3 原序+新行追加,行位兼容断言)+ 风格特征增量 | — |
-| P2E | `scripts/p2e_embed_extend.py` | 新唯一文本(delta)三模型嵌入增量,commit 锁母管道登记值;行级混合装配 | — |
+Reproduces **all 6 figures (EPS + 600 dpi TIFF), 7 tables (docx + CSV) and
+captions** exactly as archived, using only this repository:
 
-运行:`python run_all.py --list` / `python run_all.py`(顺序执行)。
-长跑步骤经 run_all 心跳监控;断点续跑内建于各脚本。
+```bash
+git clone <repo-url> && cd stem_cell
+python -m venv .venv && .venv/Scripts/activate   # Python 3.12
+pip install -r requirements.txt                  # first 9 packages suffice
+python scripts/s29_figures_tables.py
+```
 
-## 纪律(继承 title_pipeline)
+Outputs land in `output/figures/` and `output/tables/`. The script reads only
+`output/reports/*.json` (tracked in this repo) plus the vendored utility
+modules — it does **not** touch the 22 large read-only inputs and does not run
+`verify_inputs`. Internal gates: G-S29-1 (data anchors must match the unified
+number table digit-for-digit), G-S29-2 (journal artwork spec), G-S29-3
+(closure). Exit code 0 = all gates pass.
 
-- 只读输入:`sc_config.READONLY_INPUTS`(title_pipeline 产物 + cordis_data
-  正本 + formal combined_clean),SHA256 基线 `output/input_manifest.json`;
-  `--rebaseline` 仅限输入清单新增并登记理由(P8 纪律)。
-- 新产物一律写本目录(data/cache/output),**不回写任何只读输入**。
-- 报告数字运行时计算,禁硬编码;质量门不过即停(退出码 5)。
-- 外部数据源新引入须先过设计 §11.1-A 分级登记再入库(合规边界)。
-- data/cache/output 不入 git。
+### Path 2 — Full chain (requires the companion data record)
 
-## 关键口径
+Requires the Zenodo data record **DOI-2 (TBD, ~25 GB)** containing the frozen
+inputs: title_pipeline intermediate products, embedding tensors (6 × 1.14 GB +
+6 extension tensors), the `sources/` canonical data library subset, and key
+`stem_cell/data` intermediates.
 
-- 时代 = **框架归属**(combined_clean.source),非起始年(D5,设计 §3.2)。
-- 主分析口径 = 2014–2025;2026 旗标(is_incomplete_year);CORDIS 2027
-  起始项目不入窗。
-- NIH 新记录 join_confidence = native_api(API 原生 appl_id,无 join 不确定性)。
-- 金额交叉核验:2017–2026 继承 v3 的 0.999834;2014–2016 无本地独立源
-  (ExPORTER 2026-07-22 实测 DNS 不可达),降级声明见 p0e_report.json。
+Layout: unpack DOI-2 so that `title_pipeline/`, `formal/`, `cordis_data/` sit
+as **sibling directories of this clone**, and point the sources root at the
+unpacked `sources/` tree:
+
+```bash
+# bash
+export STEM_CELL_SOURCES=/path/to/unpacked/sources
+# Windows (cmd):  set STEM_CELL_SOURCES=C:\path\to\unpacked\sources
+python sc_config.py            # verifies all 22 read-only inputs against the
+                               # SHA256 baseline (output/input_manifest.json)
+```
+
+Execution order (the orchestrator `run_all.py` covers 21 registered steps but
+is **not** the whole chain — the screening/entity stages run first):
+
+```bash
+python scripts/s0_screening.py        # S0-S3 corpus assembly & screening
+python scripts/s4_entity.py           # entity leg (see offline note below)
+python scripts/s4b_entity_dict.py
+python scripts/s4b2_entity_dict_fix.py
+python scripts/s5_gates_prep.py
+python run_all.py                     # P0E → P1E → P2E → S13 … S27 → S28 → S29
+```
+
+Every step writes JSON reports with internal gates; exit code conventions are
+documented in `run_all.py`.
+
+**Network dependencies (four steps):** P0E pulls from the NIH RePORTER API;
+P2E downloads embedding models (torch/transformers); S4 queries the UMLS UTS
+API; S28 embeds abstracts. For a **frozen offline rerun**, DOI-2 ships the
+seeds that make these skippable: pre-pulled RePORTER snapshots (P0E cache),
+all embedding tensors (P2E skip), and the S4 search+CUI caches — with the
+caches seeded, S4 issues zero UTS requests and never loads SapBERT (verified:
+5,427-entity rerun set ⊂ 6,990-entry cache superset). `UMLS_API_KEY` must
+still be present in the environment (any placeholder value works offline;
+the check precedes cache lookup).
+
+## Repository layout
+
+```
+sc_config.py            single configuration source (paths, gates, SHA baseline)
+run_all.py              orchestrator, 21 registered steps (P0E…S29)
+scripts/                all pipeline scripts (incl. report producers moved
+                        from cache/: _l1_precision, _calib_preflight,
+                        _s26_flag_audit, _s26_flag_mining)
+vocab/                  screening vocabularies v3.1/v3.2 + unit tests
+qc/                     browser/node QC regression tools for the annotation
+                        HTML (manual QC evidence; no runtime dependency)
+external/title_pipeline/  vendored byte-identical upstream modules (3 files,
+                        see PROVENANCE.md for SHA256 + consumption surface)
+output/reports/         all 36 registered JSON/CSV reports (numeric evidence chain)
+output/gate_samples/    annotation tools, blind samples, exports, gate samples
+output/input_manifest.json  SHA256 baseline of the 22 read-only inputs
+```
+
+Not tracked (regenerable): `data/`, `cache/`, `output/figures/`,
+`output/tables/` (rebuilt by s29), logs and checkpoints.
+
+## Data availability
+
+- Code (this repository): archived at Zenodo, **DOI-1 (TBD)**.
+- Frozen inputs (~25 GB): companion Zenodo record, **DOI-2 (TBD)**.
+- Source data are public: NIH RePORTER/ExPORTER (U.S. federal public domain,
+  17 U.S.C. §105; pulled 2026-07-18/2026-07-20) and CORDIS official dumps
+  (© European Union, CC BY 4.0; dump vintage 2026-06-12). Per-file SHA256 and
+  provenance are registered in the data record's PROVENANCE manifest.
+
+## License
+
+Code: MIT (see `LICENSE`). Reports and gate-sample artifacts: CC BY 4.0.
+Upstream data remain under their original terms (public domain / CC BY 4.0).
