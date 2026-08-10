@@ -9,7 +9,9 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent   # 仓库根(克隆目录)
-VOCAB = json.load(open(ROOT / 'vocab' / 'vocab_v3.1_2026-07-23.json', encoding='utf-8'))
+VOCAB = json.load(open(ROOT / 'vocab' / 'vocab_v3.3_2026-08-10.json', encoding='utf-8'))
+# v3.3 切换(2026-08-10,重筛协议 R6):v3.1(07-23)/v3.2(07-24)为 v3.0 生产冻结件;
+# v3.3=六项守卫修订(见词表 v33_guard_amendments),当前=未冻结草案,锚单测全过方许冻结。
 SRC = os.environ.get('STEM_CELL_SOURCES', r'D:\education\sources')  # sources 正本库根(归档复现:设环境变量指向 DOI-2 解包目录)
 OUT_D = str(ROOT / 'data')
 OUT_R = str(ROOT / 'output' / 'reports')
@@ -36,8 +38,15 @@ T1_DIRECT = union_re(VOCAB['T1']['functional'] + VOCAB['T1']['progenitor'] + VOC
 T1_REPROG = union_re(VOCAB['T1']['reprogramming'])
 T2_RE = union_re(VOCAB['T2'])
 STEM_CTX = re.compile(r'stem|pluripotent|progenitor|haematopoietic|hematopoietic|mesenchymal|regenerative|transplant|marrow', re.I)
-METAB_REPROG = re.compile(r'metabolic reprogramming', re.I)
-EXCL_RED = union_re(VOCAB['exclusions']['plant'] + VOCAB['exclusions']['supplier'])
+# 裁定①(2026-08-10):reprog 标题命中须共现干词语境词(SC_PHRASE∪stemness);
+# 旧 STEM_CTX 过宽(mesenchymal 单独即过,EMT 误中 L1-0350)弃用于此支,METAB_REPROG 反卫冗余删除。
+REPROG_CTX = re.compile(r'\bstem[ -]?cell|pluripotent|stemness', re.I)
+# 裁定②(2026-08-10):红线域分解——植物+供应商词无条件排除;微生物 6 词在标题有
+# 干词命中(T0/acro/多语)时豁免(EXCL_RED_MICRO,见 classify 红分支)。
+EXCL_RED_HARD = union_re(VOCAB['exclusions']['plant'] + VOCAB['exclusions']['supplier'])
+EXCL_RED_MICRO = union_re(VOCAB['exclusions']['microbe_exemptible'])
+EXCL_RED = union_re(VOCAB['exclusions']['plant'] + VOCAB['exclusions']['supplier']
+                    + VOCAB['exclusions']['microbe_exemptible'])  # 兼容别名(锚单测等)
 EXCL_BRAIN = union_re(VOCAB['exclusions']['brainstem'])
 EXCL_STEMED = union_re(VOCAB['exclusions']['stem_education'], ci=False)
 EXCL_NSCLC = union_re(VOCAB['exclusions']['nsclc'])
@@ -48,7 +57,10 @@ PROG_PREC = re.compile(r'progenitor|precursor', re.I)
 MSC_GUARD = re.compile(r'\bMSc\b|master of science', re.I)
 ESC_GUARD = re.compile(r'European Society of Cardiology', re.I)
 CSC_GUARD = re.compile(r'cervical spinal cord', re.I)
-BARE_ACRO = {k: re.compile(rf'\b{k}s?\b') for k in ['MSC', 'HSC', 'NSC', 'ESC', 'CSC', 'EPC']}
+BARE_ACRO = {k: re.compile(rf'\b{k}s?\b') for k in VOCAB['acronym_track2_bare']}
+# 轨2 单源化(2026-08-10):键表改读词表 acronym_track2_bare(基形,复数由 s? 派生),
+# 新增 SCAP/HCT/BMT 入轨2(通道级确认);NSC 化合物号守卫(07-26 登记)入下方裸缩写支。
+NSC_COMPOUND = re.compile(r'\bNSC[-\s#]*[\dX]')
 SC_PHRASE = re.compile(r'\bstem[ -]?cell|pluripotent', re.I)
 RCDC_STEM = re.compile(r'Stem Cell Research', re.I)
 LOW_SPEC = re.compile(r'organoid|cell therap|regenerative medicine|tissue engineering', re.I)
@@ -164,12 +176,16 @@ def classify(df):
     for i, t in enumerate(df['title'].values):
         tt = ' '.join(str(t).split())
         if not tt: continue
-        red = EXCL_RED.search(tt)
+        red = EXCL_RED_HARD.search(tt)
+        red_micro = EXCL_RED_MICRO.search(tt)
         t0 = [g for g, p in T0_GROUPS.items() if p.search(tt)]
         ac = [g for g, p in T0_ACRO.items() if p.search(tt)]
         ml = [l for l, p in T0_ML.items() if p.search(tt)]
         if red:
             out['excl_red'][i] = True; excl_rule[i] = 'red:' + red.group(0)[:30]
+            continue
+        if red_micro and not (t0 or ac or ml):   # 裁定②:微生物词×干词共现豁免
+            out['excl_red'][i] = True; excl_rule[i] = 'red_micro:' + red_micro.group(0)[:30]
             continue
         other = None
         for p, nm in [(EXCL_BRAIN, 'brainstem'), (EXCL_STEMED, 'stem_edu'), (EXCL_NSCLC, 'nsclc'),
@@ -189,7 +205,7 @@ def classify(df):
         t1 = False
         if T1_CTX_NEED.search(tt) and STEM_CTX.search(tt): t1 = True
         elif T1_DIRECT.search(tt): t1 = True
-        elif T1_REPROG.search(tt) and STEM_CTX.search(tt) and not METAB_REPROG.search(tt): t1 = True
+        elif T1_REPROG.search(tt) and REPROG_CTX.search(tt): t1 = True   # 裁定①:标题须共现干语境
         if t1:
             out['hit_t1'][i] = True; t0_cls[i] = 'T1'
             continue
@@ -198,7 +214,7 @@ def classify(df):
             ok = True
             if 'MSC' in bare and MSC_GUARD.search(tt): ok = False
             if 'ESC' in bare and ESC_GUARD.search(tt): ok = False
-            if 'NSC' in bare and EXCL_NSCLC.search(tt): ok = False
+            if 'NSC' in bare and (EXCL_NSCLC.search(tt) or NSC_COMPOUND.search(tt)): ok = False
             if 'CSC' in bare and CSC_GUARD.search(tt): ok = False
             if ok:
                 out['hit_bare_acro'][i] = True; t0_cls[i] = 'bare:' + ';'.join(bare)

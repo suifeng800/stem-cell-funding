@@ -101,7 +101,7 @@ def get_matcher(name):
     if name.startswith('T0_GROUPS['):
         return S0.T0_GROUPS[name[10:-1]]
     if name.startswith('T0_ACRO['):
-        return S0.T0_ACRO[name[9:-1]]
+        return S0.T0_ACRO[name[8:-1]]   # 08-10 修:原 name[9:-1] 偏移 1 位(前缀 8 字符),v1 无此匹配器未暴露
     if name.startswith('T0_ML['):
         return S0.T0_ML[name[6:-1]]
     if name.startswith('BARE_ACRO['):
@@ -119,6 +119,20 @@ def probe3():
         for s in t['strings']:
             if t['matcher'] == 'EXCL_ASTRO+PROG_PREC':
                 hit = bool(S0.EXCL_ASTRO.search(s) and S0.PROG_PREC.search(s))
+            elif t['matcher'] == 'T1_REPROG+REPROG_CTX':
+                # 裁定①(08-10):reprog 命中须共现干词语境词
+                hit = bool(S0.T1_REPROG.search(s) and S0.REPROG_CTX.search(s))
+            elif t['matcher'] == 'EXCL_RULE':
+                # hit=排除:植物/供应商无条件;微生物词须标题无干词命中(裁定② 语义复演)
+                stem_hit = (bool(S0.SC_PHRASE.search(s))
+                            or any(p.search(s) for p in S0.T0_GROUPS.values())
+                            or any(p.search(s) for p in S0.T0_ACRO.values())
+                            or any(p.search(s) for p in S0.T0_ML.values()))
+                hit = bool(S0.EXCL_RED_HARD.search(s)
+                           or (S0.EXCL_RED_MICRO.search(s) and not stem_hit))
+            elif t['matcher'] == 'BARE_ACRO[NSC]_GUARDED':
+                # NSC 裸缩写须先过化合物号守卫(07-26 登记规则)
+                hit = bool(S0.BARE_ACRO['NSC'].search(s) and not S0.NSC_COMPOUND.search(s))
             else:
                 m = get_matcher(t['matcher'])
                 hit = bool(m.search(s))
