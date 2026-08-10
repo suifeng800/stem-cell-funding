@@ -38,7 +38,7 @@
 | 文件 | 状态 |
 |---|---|
 | pilot_d1_100_annotation_export.csv | round-1 金标(superseded,留档) |
-| pilot_d1_100_llm_labels_sealed.json | 已开启(2026-07-26,门评估完毕;LLM 标签永不作真值) |
+| pilot_d1_100_llm_labels_sealed.json | 已开启(2026-07-26,门评估完毕;LLM 标签永不作真值)。附注:2026-08-10 `llm_annotator.model` 字段去除会话工具括注、仅留模型名(归档披露策略;`labels` 等全部实质内容零改动,pilot_compare.py 仅读 labels 字段不受影响) |
 | pilot_d1_100_compare_report.json | 门 FAIL 正式记录 |
 | pilot_d1_annotation_tool.html / pilot_d1_100_blind.csv | 工具与底表(历史) |
 | **calib_v3_*** | **现行**:v3.0 校准样本(盲表/工具/manifest/README) |
