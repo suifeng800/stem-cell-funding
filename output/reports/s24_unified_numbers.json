@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-01 14:08:42",
+  "generated_at": "2026-08-10 11:18:58",
   "purpose": "stem_cell P1 统一数字表:论文禁手写数字,全部数字运行时汇编(单一事实源)",
   "citation_discipline": [
     "比率/计数必须声明模型版本+体系范围(07-30 三连口径教训;E4)",
@@ -355,6 +355,76 @@
       },
       "consistency": "7/7 人标 FALSE ↔ L3 后验 ~0(最高 0.084,远低于 G1 q10=0.9985),一致率 100%",
       "meaning": "L3 机器有效性在记录级独立复现人标发现;S2/S3 加权层中 7 条已实质归零(混入防护=权重机制,非点名清除;手工清除违 v3.0 机械组籍纪律且留 ~237 条同类未清=伪干净)"
+    },
+    "retest": {
+      "round": 2,
+      "design": "round-1 盲标前 100 条(L1-0001..0100)≥14 天后隐答案重标(s18 工具 retest 模式,导出 pid 带 -r2;14 天门禁与 override 留痕在工具端)",
+      "n_pairs": 100,
+      "retest_export": "precision_400_annotation_export_retest.csv",
+      "ts_round1_range": [
+        "2026-07-27T02:22:28.600Z",
+        "2026-07-27T02:22:28.600Z"
+      ],
+      "ts_retest_range": [
+        "2026-08-10T02:55:02.143Z",
+        "2026-08-10T02:55:02.143Z"
+      ],
+      "ts_gap_days_min_r2_minus_max_r1": 14.02,
+      "labels_round1": {
+        "true": 98,
+        "false": 2
+      },
+      "labels_retest": {
+        "true": 98,
+        "false": 2
+      },
+      "confusion_3class_r1_rows_r2_cols": {
+        "true": {
+          "true": 98,
+          "false": 0,
+          "borderline": 0
+        },
+        "false": {
+          "true": 0,
+          "false": 2,
+          "borderline": 0
+        },
+        "borderline": {
+          "true": 0,
+          "false": 0,
+          "borderline": 0
+        }
+      },
+      "kappa_3class": {
+        "po": 1.0,
+        "pe": 0.9608,
+        "point": 1.0,
+        "ci95_boot": [
+          1.0,
+          1.0
+        ],
+        "seed": 20260810,
+        "R": 10000,
+        "boot_pe1_excluded": 1326
+      },
+      "kappa_binary_true_vs_not": {
+        "po": 1.0,
+        "pe": 0.9608,
+        "point": 1.0,
+        "ci95_boot": [
+          1.0,
+          1.0
+        ],
+        "seed": 20260810,
+        "R": 10000,
+        "boot_pe1_excluded": 1326
+      },
+      "discordance": {
+        "n": 0,
+        "file": null,
+        "note": "不符清单逐条列 pid/record_id/两轮标签/标题;全符时 file=null"
+      },
+      "threshold": "无预注册阈值(E7' 单人协议:重测信度为一致性证据,描述性呈报非门)"
     }
   },
   "cells_s20": {
@@ -1083,15 +1153,15 @@
       "generic_only": 4157
     },
     "full_aggregation_extra": {
-      "ISC": 443,
-      "pluripotency": 1235,
-      "muscle": 360,
-      "generic": 9959,
-      "organ_specific": 229,
       "ESC": 310,
-      "transplant": 275,
+      "pluripotency": 1235,
+      "generic": 9959,
+      "muscle": 360,
       "adult_somatic": 97,
-      "epithelial_skin": 297
+      "epithelial_skin": 297,
+      "ISC": 443,
+      "organ_specific": 229,
+      "transplant": 275
     },
     "erratum_E5": "doc 值系 t0_class_top(top-20)截断内聚合;iPSC 且漏并同表可见 'pluripotency;iPSC;generic' 370。引用以 full_aggregation_s12 为准",
     "anchor_check_generic_only": true
@@ -1267,7 +1337,7 @@
     "groups_v3_report.json": "9c37f8ee6ca243776848a8034b2e5a64e91280f3718f3316d7c09f20815f81a9",
     "lca_report.json": "c3334d36e9a0356d87e33eeaeab4a7255297748f40141a0d7091ba6614f0c8a6",
     "era_lca_report.json": "93c6bf1ddcbdb95589a4d8e3e23ede60e8faea6c066e9ee7ed6fb797cd22c271",
-    "l1_precision_report.json": "cb0d0b59ac7697ffe501460353f42d492d3d374fd644690a3abcd12942e2893a",
+    "l1_precision_report.json": "763e7130360edc8229baa59cb609338ee619a6c18e7c5cc5652b723795011349",
     "s20_cells_report.json": "0f0891487beb6a9e0b12922e94f459f471a2e643d9010f76c3598e2abbb8bb39",
     "s21_sw2_main.json": "4ee8eefd7325b342cec271babd007ab20f3dda3f28e84363604844426c4a6121",
     "s21_report.json": "d6289f666f93d5c0c3145675db10d03500c514a9a9aa3a1c88c8017a7e63de51",
@@ -1281,5 +1351,5 @@
     "s12_lexical.parquet": "9ad9170ae00995c714e0c7f006944069c5d39a6de0e1a988b478c513e77a30e2",
     "s28_abstract_arm.json": "206c21013aea40791dabb4605dd569aa2c3e3c6d2e28eff353c1ecec465c6492"
   },
-  "elapsed_min": 0.2
+  "elapsed_min": 0.5
 }

@@ -4,7 +4,7 @@ S29 P1 图表生产(#10;基于 s24 统一数字表+注册产物,禁手写数字)
 ================================================================================
 框法:FINDINGS_L0 F1-F10 → 6 图 7 表,全部数字运行时读自
 output/reports/*.json(单一事实源=s24_unified_numbers.json+各步报告),
-零硬编码。官方规格=fund/目标刊.txt(作者复制件,效力优先):
+零硬编码。官方规格=fund/ 下目标刊规格复制件(作者复制件,效力优先;刊名评审期不披露):
 
   图:EPS 矢量+字体嵌入(ps.fonttype=42);TIFF 600dpi 评审版;
      Fig 命名(Fig1.eps…);174mm 单栏宽(≤234mm 高,精确尺寸非 tight);
@@ -618,12 +618,19 @@ def make_tables(d) -> list[dict]:
           "rows": rows5,
           "foot": "Rank correlation B1 across models: sapbert 0.933, scibert 0.933."}
     l1 = u["leg1_precision"]
+    rt = l1["retest"]
     s28 = u["abstract_arm_s28"]
     t6 = {"no": 6, "caption": "Human-anchor precision and abstract-arm validation",
           "header": ["Item", "Value", "Note"],
           "rows": [
               ["Leg-1 precision (400 titles)", f"{l1['precision']['point']:.4f} "
                f"{l1['precision']['wilson95']}", "human anchor (single annotator)"],
+              ["Leg-1 retest (first 100, round 2)",
+               f"po {rt['kappa_3class']['po']:.4f}, kappa {rt['kappa_3class']['point']:.4f} "
+               f"[{rt['kappa_3class']['ci95_boot'][0]}, {rt['kappa_3class']['ci95_boot'][1]}]",
+               f"discordant {rt['discordance']['n']}/{rt['n_pairs']}; po & kappa jointly "
+               f"reported (extreme marginals {rt['labels_round1'].get('true', 0)}"
+               f"/{rt['labels_round1'].get('false', 0)})"],
               ["L3 G1 posterior", f"{l1['l3_g1_posterior']['point']:.4f} "
                f"{l1['l3_g1_posterior']['ci95']}", "conservative direction (pre-registered preference)"],
               ["Abstract arm: drift ratio", f"{s28['drift']['ratio']:.3f}",
@@ -693,7 +700,7 @@ CAPTIONS = [
 
 
 def make_captions_md() -> str:
-    lines = ["# P1 Figure Captions (目标刊 规格: **Fig. N** 起,无尾标点)",
+    lines = ["# P1 Figure Captions (目标刊规格: **Fig. N** 起,无尾标点)",
              "", "图形程序: matplotlib 3.10.9 (Python 3.12), EPS 矢量+TrueType 嵌入;",
              "字体 Arial;174mm 单栏宽;TIFF 600dpi 评审版同存", ""]
     for tag, text in CAPTIONS:
@@ -767,7 +774,7 @@ def main() -> int:
     g = gates(RPT)
     all_pass = g1["pass"] and all(v["pass"] for v in g.values())
     rpt = {"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-           "purpose": "P1 图表生产(#10;目标刊 官方规格 fund/目标刊.txt)",
+           "purpose": "P1 图表生产(#10;目标刊官方规格 fund/ 下复制件,刊名评审期不披露)",
            "spec": {"figures": "EPS 矢量+TrueType 嵌入/174mm 宽/Arial/图内无标题/色盲图案化",
                     "tables": "python-docx 真 w:tbl/caption 上置/Times 10pt",
                     "palette": "Okabe-Ito(色盲安全)纯色"},

@@ -306,6 +306,7 @@ def main() -> int:
         "cross_validation": get(l1, "cross_validation", src="l1"),
         "false_attribution": get(l1, "false_attribution_vocab_feedback", src="l1"),
         "record_level_convergence": get(l1, "record_level_convergence", src="l1"),
+        "retest": get(l1, "retest", src="l1"),
     }
 
     # ---------------- S20 格子 ----------------

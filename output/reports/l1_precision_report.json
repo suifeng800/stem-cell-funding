@@ -73,7 +73,76 @@
    "L1-0374"
   ]
  },
- "retest": "≥14 天前 100 条重标 → intra-annotator κ(脚本待写)",
+ "retest": {
+  "round": 2,
+  "design": "round-1 盲标前 100 条(L1-0001..0100)≥14 天后隐答案重标(s18 工具 retest 模式,导出 pid 带 -r2;14 天门禁与 override 留痕在工具端)",
+  "n_pairs": 100,
+  "retest_export": "precision_400_annotation_export_retest.csv",
+  "ts_round1_range": [
+   "2026-07-27T02:22:28.600Z",
+   "2026-07-27T02:22:28.600Z"
+  ],
+  "ts_retest_range": [
+   "2026-08-10T02:55:02.143Z",
+   "2026-08-10T02:55:02.143Z"
+  ],
+  "ts_gap_days_min_r2_minus_max_r1": 14.02,
+  "labels_round1": {
+   "true": 98,
+   "false": 2
+  },
+  "labels_retest": {
+   "true": 98,
+   "false": 2
+  },
+  "confusion_3class_r1_rows_r2_cols": {
+   "true": {
+    "true": 98,
+    "false": 0,
+    "borderline": 0
+   },
+   "false": {
+    "true": 0,
+    "false": 2,
+    "borderline": 0
+   },
+   "borderline": {
+    "true": 0,
+    "false": 0,
+    "borderline": 0
+   }
+  },
+  "kappa_3class": {
+   "po": 1.0,
+   "pe": 0.9608,
+   "point": 1.0,
+   "ci95_boot": [
+    1.0,
+    1.0
+   ],
+   "seed": 20260810,
+   "R": 10000,
+   "boot_pe1_excluded": 1326
+  },
+  "kappa_binary_true_vs_not": {
+   "po": 1.0,
+   "pe": 0.9608,
+   "point": 1.0,
+   "ci95_boot": [
+    1.0,
+    1.0
+   ],
+   "seed": 20260810,
+   "R": 10000,
+   "boot_pe1_excluded": 1326
+  },
+  "discordance": {
+   "n": 0,
+   "file": null,
+   "note": "不符清单逐条列 pid/record_id/两轮标签/标题;全符时 file=null"
+  },
+  "threshold": "无预注册阈值(E7' 单人协议:重测信度为一致性证据,描述性呈报非门)"
+ },
  "record_level_convergence": {
   "date": "2026-07-27",
   "type": "记录级收敛效度(与格级交叉验证互补)",

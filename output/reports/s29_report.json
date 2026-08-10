@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-08-04 20:06:03",
-  "purpose": "P1 图表生产(#10;目标刊 官方规格 fund/目标刊.txt)",
+  "generated_at": "2026-08-10 11:19:17",
+  "purpose": "P1 图表生产(#10;目标刊官方规格 fund/ 下复制件,刊名评审期不披露)",
   "spec": {
     "figures": "EPS 矢量+TrueType 嵌入/174mm 宽/Arial/图内无标题/色盲图案化",
     "tables": "python-docx 真 w:tbl/caption 上置/Times 10pt",
@@ -69,7 +69,7 @@
   },
   "all_pass": true,
   "inputs_sha256": {
-    "s24_unified_numbers.json": "7fcb0de4f8f8e391f76f73caab079f642d8c594e20205992166aa3101855b742",
+    "s24_unified_numbers.json": "2c83e1a993e355996ad8a840d2efdf318ccda5e3c53483f5d7a39f561df14e43",
     "s21_sw2_main.json": "4ee8eefd7325b342cec271babd007ab20f3dda3f28e84363604844426c4a6121",
     "s27_robustness_pack.json": "d5aa32fa7030879a7475cf733ce89007c366f1ac9de58bcaf2e41aeb0ebc9b7e",
     "s26_sw2_dual.json": "6d6b1b7f1187c754532ac376c170efd64c3e8553d5d07e470f6c83575ee977ad",
