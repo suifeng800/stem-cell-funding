@@ -38,9 +38,12 @@ inputs: title_pipeline intermediate products, embedding tensors (6 × 1.14 GB +
 `stem_cell/data` intermediates, and the formal v2 full-corpus CSV
 (`formal/data/nih_all_2017-2026_v2.csv`, 2.05 GB, s26 gate baseline).
 
-Layout: unpack DOI-2 so that `title_pipeline/`, `formal/`, `cordis_data/` sit
-as **sibling directories of this clone**, and point the sources root at the
-unpacked `sources/` tree:
+Layout: unpack DOI-2 so that `title_pipeline/` sits as a **sibling directory
+of this clone** and the `stem_cell/` payload lands in the clone's `data/` and
+`cache/`; point the sources root at the unpacked `sources/` tree. All raw
+source data lives under `sources/` only (2026-08-10 ruling: no NIH/CORDIS raw
+data is shipped from outside `sources/`; the s26 gate's full-corpus baseline
+now recomputes from the sources universe):
 
 ```bash
 # bash

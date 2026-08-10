@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-22 20:07:18",
+  "generated_at": "2026-08-10 23:01:10",
   "workspace": "stem_cell",
   "inputs": {
     "tp_analytical_v3": {
@@ -134,27 +134,6 @@
       "size": 3333,
       "mtime_ns": 1784628805495872000,
       "sha256": "31015203765c500b434a4a9a4e0e0c47b8bf3aab8a4ef93dcb41a866fc473965"
-    },
-    "cordis_topics_h2020": {
-      "path": "D:\\education\\fund\\cordis_data\\h2020_extracted\\topics.csv",
-      "exists": true,
-      "size": 2486765,
-      "mtime_ns": 1781260716000000000,
-      "sha256": "19043356a10a2e646c861e291a67c7016e4e04be7e09a69b16e14b898db93b33"
-    },
-    "cordis_topics_horizon": {
-      "path": "D:\\education\\fund\\cordis_data\\horizon_extracted\\topics.csv",
-      "exists": true,
-      "size": 1915505,
-      "mtime_ns": 1781244612000000000,
-      "sha256": "b05d7025bd28f30a2b159ef6203b22b835d07ccfe4ff4a0caa98015657c01bc8"
-    },
-    "formal_combined_clean": {
-      "path": "D:\\education\\fund\\formal\\data\\combined_clean.csv",
-      "exists": true,
-      "size": 33625210,
-      "mtime_ns": 1784355969408267800,
-      "sha256": "548743fbe3d5231e84309203ee75abce2e80e95631648a5c8e03a55a012b53f5"
     }
   }
 }

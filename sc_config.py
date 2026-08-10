@@ -83,10 +83,10 @@ READONLY_INPUTS: dict[str, Path] = {
     "tp_p0_report":            TP_REPORT / "p0_report.json",
     "tp_p1_style":             TP_REPORT / "p1_style_asymmetry.json",
     "tp_p2_report":            TP_REPORT / "p2_report.json",
-    # cordis_data 正本(A3 需求侧;D5 框架归属以 combined_clean.source 为准)
-    "cordis_topics_h2020":     CORDIS_DATA / "h2020_extracted"  / "topics.csv",
-    "cordis_topics_horizon":   CORDIS_DATA / "horizon_extracted" / "topics.csv",
-    "formal_combined_clean":   FORMAL / "data" / "combined_clean.csv",
+    # 2026-08-10 用户裁定:sources 为唯一源数据,sources 外 NIH/CORDIS 源数据不入档。
+    # 移除三键:cordis_topics×2(内容与 sources/cordis 字节级相同,s5 实际已读 sources)、
+    # formal_combined_clean(无运行时读者)。formal v2 csv 的 s26 门基线已换源
+    # (sources 宇宙去重,见 s26_genre_flags 门注记)。19 键。
 }
 
 # ---------------------------------------------------------------- 本工作区产物

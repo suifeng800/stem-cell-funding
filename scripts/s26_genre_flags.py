@@ -48,6 +48,7 @@ S26 体裁旗标层(生产单源)【前置:S0 语料 + S20 装配】
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -193,13 +194,23 @@ def gate_register_reconciliation() -> dict:
     got = {k: int(fv3[k].sum()) for k in
            ["subproject_generic", "overall_component", "conference",
             "institution_name6", "admin_core_v2", "admin_core_v1fam14", "uc7"]}
-    # v2 全库基线(procurement/capacity;P0 硬剔除后 v3 无此二码)
-    nih2 = pd.read_csv(config.FORMAL / "data" / "nih_all_2017-2026_v2.csv",
-                       usecols=["项目类型", "项目名称"],
-                       encoding="utf-8-sig", low_memory=False)
-    fv2 = build_flags(nih2["项目名称"], nih2["项目类型"])
-    got["procurement_v2base"] = int(fv2["procurement"].sum())
-    got["capacity_v2base"] = int(fv2["capacity"].sum())
+    # 全库基线 procurement/capacity 换源(2026-08-10 用户裁定:sources 为唯一源数据,
+    # sources 外 NIH/CORDIS 数据不入档)——v2 csv(含登记缺损,2 列 2GB)退役,改扫
+    # sources 正典宇宙 jsonl,(appl_id, fiscal_year) 去重口径(与 v2 年度记录口径对齐)。
+    SRC = Path(os.environ.get('STEM_CELL_SOURCES', r'D:\education\sources'))
+    PROC_CODES, CAP_CODES = {"C06", "G20", "S10", "S15"}, {"S06", "S21"}
+    seen = set()
+    for fp in sorted((SRC / "nih" / "reporter_universe_2017_2026").glob("*.jsonl")):
+        with open(fp, encoding="utf-8") as f:
+            for line in f:
+                if ('"C06"' in line or '"G20"' in line or '"S10"' in line
+                        or '"S15"' in line or '"S06"' in line or '"S21"' in line):
+                    d = json.loads(line)
+                    ac = (d.get("activity_code") or "").strip()
+                    if ac in PROC_CODES or ac in CAP_CODES:
+                        seen.add((d.get("appl_id"), d.get("fiscal_year"), ac))
+    got["procurement_v2base"] = sum(1 for *_x, a in seen if a in PROC_CODES)
+    got["capacity_v2base"] = sum(1 for *_x, a in seen if a in CAP_CODES)
 
     checks = [
         ("subproject_generic", got["subproject_generic"], 16_801, "exact"),
@@ -210,15 +221,16 @@ def gate_register_reconciliation() -> dict:
         ("admin_core_v2", got["admin_core_v2"], 41_316,
          "v2 正典(尾锚 41,320 - lesion 守卫 4;v1 19,949 退役;fam14 近似 19,979 对照=%d)"
          % got["admin_core_v1fam14"]),
-        ("procurement_v2base", got["procurement_v2base"], 1_438,
-         "勘误:登记册 2,145 系六码合计误植四码行(六码=1,438+707=2,145)"),
+        ("procurement_v2base", got["procurement_v2base"], 1_452,
+         "口径升级(2026-08-10):sources 正典宇宙(appl_id,fy)去重=1,452;原 v2 csv 基线 1,438 "
+         "系缺损语料(NINDS 分页损毁+快照差,+14),勘误登记; capacity 三口径一致 707"),
         ("capacity_v2base", got["capacity_v2base"], 707, "exact(不入 stem 并集:stem 全灭)"),
         ("uc7", got["uc7"], 266, "exact(不入 stem 并集:stem 全灭)"),
     ]
     detail = [{"flag": n, "got": g, "expect": e, "note": note, "pass": g == e}
               for n, g, e, note in checks]
     return {"pass": all(d["pass"] for d in detail), "detail": detail,
-            "base": "tp v3 主分析 662,769(标题级)/ v2 全库 731,185(机制级)"}
+            "base": "tp v3 主分析 662,769(标题级)/ sources 宇宙去重全库(机制级,2026-08-10 起;原 v2 csv 731,185 口径退役)"}
 
 
 # ---------------------------------------------------------------- 门 G-S26-2 锚单测
