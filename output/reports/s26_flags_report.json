@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-30 23:17:44",
+  "generated_at": "2026-08-10 23:33:19",
   "purpose": "S26 体裁旗标层:22 旗标生产单源+登记册对账+锚单测+物化",
   "design": "STEM_CELL_S26_DUALARM_DESIGN_2026-07-30.md v0.2(D-S26-1/2/3 已裁定)",
   "flag_set": {
@@ -515,6 +515,7 @@
   },
   "register_errata": [
     "procurement_construction 登记 2,145 系六码(C06/G20/S10/S15/S06/S21)合计误植;四码实测 1,438(v2 全库基线),capacity 707,合计 2,145=P0 机制过滤数",
+    "procurement 全库基线口径升级(2026-08-10 用户裁定,sources 唯一源数据):sources 正典宇宙 (appl_id,fy) 去重=1,452;原 v2 csv 基线 1,438 系缺损语料(NINDS 分页损毁+快照差),+14 即其登记缺损在体裁码上的显影;v2 csv 自此不入档",
     "institution_name 登记 11,566 vs 实现 11,516,Δ+50 词元化失传(07-29 内联),以本实现为 v1.1 正典",
     "admin_core v1(19,949/76.3%/RCDC 三联)不可复现退役;v2 尾锚 41,320 正典",
     "capacity/UC7 在 stem 语料全灭(筛选排除),不入选 stem 并集"
@@ -566,9 +567,9 @@
         },
         {
           "flag": "procurement_v2base",
-          "got": 1438,
-          "expect": 1438,
-          "note": "勘误:登记册 2,145 系六码合计误植四码行(六码=1,438+707=2,145)",
+          "got": 1452,
+          "expect": 1452,
+          "note": "口径升级(2026-08-10):sources 正典宇宙(appl_id,fy)去重=1,452;原 v2 csv 基线 1,438 系缺损语料(NINDS 分页损毁+快照差,+14),勘误登记; capacity 三口径一致 707",
           "pass": true
         },
         {
@@ -586,7 +587,7 @@
           "pass": true
         }
       ],
-      "base": "tp v3 主分析 662,769(标题级)/ v2 全库 731,185(机制级)"
+      "base": "tp v3 主分析 662,769(标题级)/ sources 宇宙去重全库(机制级,2026-08-10 起;原 v2 csv 731,185 口径退役)"
     },
     "G-S26-2_anchor_unit_tests": {
       "pass": true,
@@ -914,5 +915,5 @@
     }
   },
   "all_pass": true,
-  "elapsed_min": 0.3
+  "elapsed_min": 0.4
 }

@@ -186,7 +186,7 @@ def build_flags(title: pd.Series, activity: pd.Series) -> pd.DataFrame:
 # ---------------------------------------------------------------- 门 G-S26-1 登记册对账
 
 def gate_register_reconciliation() -> dict:
-    # v3 主分析/v2 全库路径经 sc_config(只读输入在册;s26 门专用 v2  csv 经 FORMAL 派生)
+    # v3 主分析经 sc_config(只读输入在册);全库基线自 2026-08-10 起改扫 sources 宇宙
     v3 = pd.read_parquet(config.READONLY_INPUTS["tp_analytical_v3"],
                          columns=["system", "title", "activity_code", "in_main_analysis"])
     nih = v3[(v3.system == "nih") & v3.in_main_analysis]
@@ -344,6 +344,9 @@ def main() -> int:
         "register_errata": [
             "procurement_construction 登记 2,145 系六码(C06/G20/S10/S15/S06/S21)合计误植;"
             "四码实测 1,438(v2 全库基线),capacity 707,合计 2,145=P0 机制过滤数",
+            "procurement 全库基线口径升级(2026-08-10 用户裁定,sources 唯一源数据):"
+            "sources 正典宇宙 (appl_id,fy) 去重=1,452;原 v2 csv 基线 1,438 系缺损语料"
+            "(NINDS 分页损毁+快照差),+14 即其登记缺损在体裁码上的显影;v2 csv 自此不入档",
             "institution_name 登记 11,566 vs 实现 11,516,Δ+50 词元化失传(07-29 内联),"
             "以本实现为 v1.1 正典",
             "admin_core v1(19,949/76.3%/RCDC 三联)不可复现退役;v2 尾锚 41,320 正典",

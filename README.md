@@ -32,11 +32,10 @@ number table digit-for-digit), G-S29-2 (journal artwork spec), G-S29-3
 
 ### Path 2 — Full chain (requires the companion data record)
 
-Requires the Zenodo data record **DOI-2 (TBD, ~31 GB; 24 tar volumes + PROVENANCE manifest)** containing the frozen
+Requires the Zenodo data record **DOI-2 (TBD, ~29 GB; 21 tar volumes + PROVENANCE manifest)** containing the frozen
 inputs: title_pipeline intermediate products, embedding tensors (6 × 1.14 GB +
-6 extension tensors), the `sources/` canonical data library subset, key
-`stem_cell/data` intermediates, and the formal v2 full-corpus CSV
-(`formal/data/nih_all_2017-2026_v2.csv`, 2.05 GB, s26 gate baseline).
+6 extension tensors), the `sources/` canonical data library (the sole source
+of all raw NIH/CORDIS data), and key `stem_cell/data` intermediates.
 
 Layout: unpack DOI-2 so that `title_pipeline/` sits as a **sibling directory
 of this clone** and the `stem_cell/` payload lands in the clone's `data/` and
