@@ -1,79 +1,254 @@
 {
- "version": "anchor_unit_tests_v2_2026-08-10_draft",
+ "version": "anchor_unit_tests_v2_2026-08-10",
  "purpose": "每锚模式必中/必拒单元测试——词表治理门。TOPIC_A 教训(2026-07-25):锚模式无单测致子串误燃 1,850 条。匹配器=s0_screening 生产对象(import 同规,禁重写)。",
- "semantics": "must_hit=匹配器应命中;must_reject=匹配器应拒;对排除类(EXCL_*),must_hit=排除应触发,must_reject=排除不应触发;复合匹配器(EXCL_RULE/T1_REPROG+REPROG_CTX/BARE_ACRO[NSC]_GUARDED)由 s22 probe3 特判复演 s0 分类语义。v2(2026-08-10):两组 candidate_reject 经用户裁定转正;**未冻结草案——先更新不冻结,核查后方许冻结**。",
+ "semantics": "must_hit=匹配器应命中;must_reject=匹配器应拒;对排除类(EXCL_*),must_hit=排除应触发,must_reject=排除不应触发;复合匹配器(EXCL_RULE/T1_REPROG+REPROG_CTX/BARE_ACRO[NSC]_GUARDED)由 s22 probe3 特判复演 s0 分类语义。v2(2026-08-10):两组 candidate_reject 经用户裁定转正;2026-08-10 随 v3.3 词表同冻结(53/53 全过为冻结门)。",
  "tests": [
-  {"id": "SC_PHRASE.accept.core", "matcher": "SC_PHRASE", "type": "must_hit",
-   "strings": ["Mesenchymal stem cells in regenerative therapy", "stem-cell derived neurons", "pluripotent states in early embryo"]},
-  {"id": "SC_PHRASE.reject.bare_stem", "matcher": "SC_PHRASE", "type": "must_reject",
-   "strings": ["Systems biology of cancer", "findings stem from prior work", "ecosystem services"]},
-
-  {"id": "TOPIC_A.reject.system_substring", "matcher": "TOPIC_A", "type": "must_reject",
-   "strings": ["System-level analysis of immune signaling", "Ecosystem dynamics in coastal wetlands", "regenerative braking system efficiency"]},
-  {"id": "TOPIC_A.accept.phrase", "matcher": "TOPIC_A", "type": "must_hit",
-   "strings": ["stem cell niche engineering", "Regenerative medicine for cardiac repair", "organoid platform", "cell therapy manufacturing"]},
-
-  {"id": "T1_DIRECT.reject.tic_disorder", "matcher": "T1_DIRECT", "type": "must_reject",
+  {
+   "id": "SC_PHRASE.accept.core",
+   "matcher": "SC_PHRASE",
+   "type": "must_hit",
+   "strings": [
+    "Mesenchymal stem cells in regenerative therapy",
+    "stem-cell derived neurons",
+    "pluripotent states in early embryo"
+   ]
+  },
+  {
+   "id": "SC_PHRASE.reject.bare_stem",
+   "matcher": "SC_PHRASE",
+   "type": "must_reject",
+   "strings": [
+    "Systems biology of cancer",
+    "findings stem from prior work",
+    "ecosystem services"
+   ]
+  },
+  {
+   "id": "TOPIC_A.reject.system_substring",
+   "matcher": "TOPIC_A",
+   "type": "must_reject",
+   "strings": [
+    "System-level analysis of immune signaling",
+    "Ecosystem dynamics in coastal wetlands",
+    "regenerative braking system efficiency"
+   ]
+  },
+  {
+   "id": "TOPIC_A.accept.phrase",
+   "matcher": "TOPIC_A",
+   "type": "must_hit",
+   "strings": [
+    "stem cell niche engineering",
+    "Regenerative medicine for cardiac repair",
+    "organoid platform",
+    "cell therapy manufacturing"
+   ]
+  },
+  {
+   "id": "T1_DIRECT.reject.tic_disorder",
+   "matcher": "T1_DIRECT",
+   "type": "must_reject",
    "note": "TIC 已移出 T1_DIRECT 入大小写敏感 acro 轨(07-27 已裁 case 守卫,08-10 实施;腿1 FALSE×3:L1-0025/0032/0364)",
-   "strings": ["New Advances in Research for Tourette Syndrome and Tic Disorders", "microbiota and inflammation in tic fluctuations", "Linking Brain and Behavior in Chronic Tic Disorders"]},
-  {"id": "T1_DIRECT.accept.added_terms", "matcher": "T1_DIRECT", "type": "must_hit",
+   "strings": [
+    "New Advances in Research for Tourette Syndrome and Tic Disorders",
+    "microbiota and inflammation in tic fluctuations",
+    "Linking Brain and Behavior in Chronic Tic Disorders"
+   ]
+  },
+  {
+   "id": "T1_DIRECT.accept.added_terms",
+   "matcher": "T1_DIRECT",
+   "type": "must_hit",
    "note": "原 tumor_initiating 组之 TIC 串移交 T0_ACRO[TIC] 用例",
-   "strings": ["side population cells in glioma", "CFU-S colonies after irradiation"]},
-  {"id": "T0_ACRO[TIC].accept.caps", "matcher": "T0_ACRO[TIC]", "type": "must_hit",
+   "strings": [
+    "side population cells in glioma",
+    "CFU-S colonies after irradiation"
+   ]
+  },
+  {
+   "id": "T0_ACRO[TIC].accept.caps",
+   "matcher": "T0_ACRO[TIC]",
+   "type": "must_hit",
    "note": "全大写 TIC=tumor-initiating cell,大小写敏感命中",
-   "strings": ["TIC frequency predicts relapse in acute myeloid leukemia", "TICs drive relapse in glioblastoma models"]},
-  {"id": "T0_ACRO[TIC].reject.tic_disorder", "matcher": "T0_ACRO[TIC]", "type": "must_reject",
-   "strings": ["New Advances in Research for Tourette Syndrome and Tic Disorders", "microbiota and inflammation in tic fluctuations", "Linking Brain and Behavior in Chronic Tic Disorders"]},
-
-  {"id": "T1_REPROG+REPROG_CTX.accept.with_context", "matcher": "T1_REPROG+REPROG_CTX", "type": "must_hit",
+   "strings": [
+    "TIC frequency predicts relapse in acute myeloid leukemia",
+    "TICs drive relapse in glioblastoma models"
+   ]
+  },
+  {
+   "id": "T0_ACRO[TIC].reject.tic_disorder",
+   "matcher": "T0_ACRO[TIC]",
+   "type": "must_reject",
+   "strings": [
+    "New Advances in Research for Tourette Syndrome and Tic Disorders",
+    "microbiota and inflammation in tic fluctuations",
+    "Linking Brain and Behavior in Chronic Tic Disorders"
+   ]
+  },
+  {
+   "id": "T1_REPROG+REPROG_CTX.accept.with_context",
+   "matcher": "T1_REPROG+REPROG_CTX",
+   "type": "must_hit",
    "note": "裁定①(08-10):标题共现干词语境词(SC_PHRASE∪stemness)则命中",
-   "strings": ["direct reprogramming of fibroblasts into induced pluripotent stem cells", "cellular reprogramming restores pluripotent potential"]},
-  {"id": "T1_REPROG+REPROG_CTX.reject.no_context_channel_fallback", "matcher": "T1_REPROG+REPROG_CTX", "type": "must_reject",
+   "strings": [
+    "direct reprogramming of fibroblasts into induced pluripotent stem cells",
+    "cellular reprogramming restores pluripotent potential"
+   ]
+  },
+  {
+   "id": "T1_REPROG+REPROG_CTX.reject.no_context_channel_fallback",
+   "matcher": "T1_REPROG+REPROG_CTX",
+   "type": "must_reject",
    "note": "标题无干语境→标题层不命中;若官方标注/锚词含干词组,经锚通道入 G2 兜底(裁定①条件 ii——构造型 G2,标题未自证不入 G1)",
-   "strings": ["direct reprogramming of fibroblasts to neurons", "cellular reprogramming efficiency"]},
-  {"id": "T1_REPROG+REPROG_CTX.reject.metabolic_epigenetic", "matcher": "T1_REPROG+REPROG_CTX", "type": "must_reject",
+   "strings": [
+    "direct reprogramming of fibroblasts to neurons",
+    "cellular reprogramming efficiency"
+   ]
+  },
+  {
+   "id": "T1_REPROG+REPROG_CTX.reject.metabolic_epigenetic",
+   "matcher": "T1_REPROG+REPROG_CTX",
+   "type": "must_reject",
    "note": "裁定①:腿1 FALSE×3(L1-0137/0221/0350),代谢/表观/EMT 重编程非干",
-   "strings": ["Metabolic and epigenetic reprogramming of vital organs in SARS-CoV-2 induced systemic toxicity", "Early Life Stress Induced Reprogramming of Vascular Function by the Endothelium", "SUV420H2-mediated reprogramming in the epithelial to mesenchymal transition"]},
-
-  {"id": "T0_dental_sub.reject.scap_protein", "matcher": "T0_GROUPS[dental_sub]", "type": "must_reject",
+   "strings": [
+    "Metabolic and epigenetic reprogramming of vital organs in SARS-CoV-2 induced systemic toxicity",
+    "Early Life Stress Induced Reprogramming of Vascular Function by the Endothelium",
+    "SUV420H2-mediated reprogramming in the epithelial to mesenchymal transition"
+   ]
+  },
+  {
+   "id": "T0_dental_sub.reject.scap_protein",
+   "matcher": "T0_GROUPS[dental_sub]",
+   "type": "must_reject",
    "note": "SCAP 已移出 T0 直中入轨2(腿1 FALSE×1:L1-0374=SREBP 裂解激活蛋白)",
-   "strings": ["High Throughput Screening for SCAP Inhibitors as Pancreas Cancer Therapeutics"]},
-  {"id": "T0_dental_sub.accept.dental_terms", "matcher": "T0_GROUPS[dental_sub]", "type": "must_hit",
+   "strings": [
+    "High Throughput Screening for SCAP Inhibitors as Pancreas Cancer Therapeutics"
+   ]
+  },
+  {
+   "id": "T0_dental_sub.accept.dental_terms",
+   "matcher": "T0_GROUPS[dental_sub]",
+   "type": "must_hit",
    "note": "原 scap_dental 组:SCAP 全称串移交 BARE_ACRO[SCAP] 用例",
-   "strings": ["dental follicle stem cell niches", "SHED-derived constructs for regeneration"]},
-  {"id": "BARE_ACRO[SCAP].accept.track2", "matcher": "BARE_ACRO[SCAP]", "type": "must_hit",
+   "strings": [
+    "dental follicle stem cell niches",
+    "SHED-derived constructs for regeneration"
+   ]
+  },
+  {
+   "id": "BARE_ACRO[SCAP].accept.track2",
+   "matcher": "BARE_ACRO[SCAP]",
+   "type": "must_hit",
    "note": "SCAP 裸缩写走轨2(通道级确认,下游定组)",
-   "strings": ["SCAP (stem cells from apical papilla) odontogenic differentiation"]},
-
-  {"id": "BARE_ACRO[NSC]_GUARDED.reject.compound_number", "matcher": "BARE_ACRO[NSC]_GUARDED", "type": "must_reject",
+   "strings": [
+    "SCAP (stem cells from apical papilla) odontogenic differentiation"
+   ]
+  },
+  {
+   "id": "BARE_ACRO[NSC]_GUARDED.reject.compound_number",
+   "matcher": "BARE_ACRO[NSC]_GUARDED",
+   "type": "must_reject",
    "note": "NSC 化合物号守卫(07-26 登记规则)双点落地:s0 裸缩写支新增(08-10)+s13 清除层保留(s13_groups_v3.py:42 原规未动)",
-   "strings": ["NSC-681239 derivatives as antitumor agents", "NSC 733504 screening"]},
-  {"id": "BARE_ACRO[NSC]_GUARDED.accept.bare", "matcher": "BARE_ACRO[NSC]_GUARDED", "type": "must_hit",
-   "strings": ["NSC transplantation in stroke model"]},
-  {"id": "BARE_ACRO_MSC.reject.degree", "matcher": "MSC_GUARD", "type": "must_hit",
-   "strings": ["MSc degree program in bioinformatics", "master of science training"]},
-
-  {"id": "EXCL_RED.accept.plant_supplier", "matcher": "EXCL_RED", "type": "must_hit",
-   "strings": ["root apical meristem development in Arabidopsis", "STEMCELL Technologies supplier catalog"]},
-  {"id": "EXCL_RULE.reject.microbe_exempt", "matcher": "EXCL_RULE", "type": "must_reject",
+   "strings": [
+    "NSC-681239 derivatives as antitumor agents",
+    "NSC 733504 screening"
+   ]
+  },
+  {
+   "id": "BARE_ACRO[NSC]_GUARDED.accept.bare",
+   "matcher": "BARE_ACRO[NSC]_GUARDED",
+   "type": "must_hit",
+   "strings": [
+    "NSC transplantation in stroke model"
+   ]
+  },
+  {
+   "id": "BARE_ACRO_MSC.reject.degree",
+   "matcher": "MSC_GUARD",
+   "type": "must_hit",
+   "strings": [
+    "MSc degree program in bioinformatics",
+    "master of science training"
+   ]
+  },
+  {
+   "id": "EXCL_RED.accept.plant_supplier",
+   "matcher": "EXCL_RED",
+   "type": "must_hit",
+   "strings": [
+    "root apical meristem development in Arabidopsis",
+    "STEMCELL Technologies supplier catalog"
+   ]
+  },
+  {
+   "id": "EXCL_RULE.reject.microbe_exempt",
+   "matcher": "EXCL_RULE",
+   "type": "must_reject",
    "note": "裁定②(08-10):微生物词×干词共现豁免(不排除);探针1 误杀型(35 条中 31 条 post>0.5)",
-   "strings": ["mesenchymal stem cell therapy for bacterial sepsis", "hematopoietic stem cell transplantation in fungal infection"]},
-  {"id": "EXCL_RULE.accept.unconditional", "matcher": "EXCL_RULE", "type": "must_hit",
+   "strings": [
+    "mesenchymal stem cell therapy for bacterial sepsis",
+    "hematopoietic stem cell transplantation in fungal infection"
+   ]
+  },
+  {
+   "id": "EXCL_RULE.accept.unconditional",
+   "matcher": "EXCL_RULE",
+   "type": "must_hit",
    "note": "植物/供应商词无条件排除(plant stem cells 域外应排);纯微生物标题无干词命中仍排除",
-   "strings": ["plant stem cells in arabidopsis roots", "yeast two-hybrid screening for protein interactions"]},
-
-  {"id": "EXCL_BRAIN.accept.brainstem", "matcher": "EXCL_BRAIN", "type": "must_hit",
-   "strings": ["brainstem glioma prognosis"]},
-  {"id": "EXCL_RNA.accept.stemloop", "matcher": "EXCL_RNA", "type": "must_hit",
-   "strings": ["stem-loop structure of the riboswitch"]},
-  {"id": "EXCL_ASTRO.accept.progenitor_star", "matcher": "EXCL_ASTRO+PROG_PREC", "type": "must_hit",
-   "strings": ["progenitor stars of supernova remnants", "stellar precursor evolution"]},
-  {"id": "EXCL_ASTRO.reject.medical_progenitor", "matcher": "EXCL_ASTRO+PROG_PREC", "type": "must_reject",
-   "strings": ["cardiac progenitor cell therapy"]},
-
-  {"id": "T0_ML.accept.multilingual", "matcher": "T0_ML[de]", "type": "must_hit",
-   "strings": ["Stammzellen im Knochenmark"]},
-  {"id": "T0_CORE.accept.canonical", "matcher": "T0_GROUPS[MSC]", "type": "must_hit",
-   "strings": ["mesenchymal stem cell therapy", "bone marrow mesenchymal stromal cells"]}
+   "strings": [
+    "plant stem cells in arabidopsis roots",
+    "yeast two-hybrid screening for protein interactions"
+   ]
+  },
+  {
+   "id": "EXCL_BRAIN.accept.brainstem",
+   "matcher": "EXCL_BRAIN",
+   "type": "must_hit",
+   "strings": [
+    "brainstem glioma prognosis"
+   ]
+  },
+  {
+   "id": "EXCL_RNA.accept.stemloop",
+   "matcher": "EXCL_RNA",
+   "type": "must_hit",
+   "strings": [
+    "stem-loop structure of the riboswitch"
+   ]
+  },
+  {
+   "id": "EXCL_ASTRO.accept.progenitor_star",
+   "matcher": "EXCL_ASTRO+PROG_PREC",
+   "type": "must_hit",
+   "strings": [
+    "progenitor stars of supernova remnants",
+    "stellar precursor evolution"
+   ]
+  },
+  {
+   "id": "EXCL_ASTRO.reject.medical_progenitor",
+   "matcher": "EXCL_ASTRO+PROG_PREC",
+   "type": "must_reject",
+   "strings": [
+    "cardiac progenitor cell therapy"
+   ]
+  },
+  {
+   "id": "T0_ML.accept.multilingual",
+   "matcher": "T0_ML[de]",
+   "type": "must_hit",
+   "strings": [
+    "Stammzellen im Knochenmark"
+   ]
+  },
+  {
+   "id": "T0_CORE.accept.canonical",
+   "matcher": "T0_GROUPS[MSC]",
+   "type": "must_hit",
+   "strings": [
+    "mesenchymal stem cell therapy",
+    "bone marrow mesenchymal stromal cells"
+   ]
+  }
  ]
 }

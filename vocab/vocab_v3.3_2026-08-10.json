@@ -1,7 +1,7 @@
 {
  "version": "vocab_v3.3_2026-08-10",
- "frozen_at": null,
- "approved": "筛选稿 v3.0 §9.5/R6 重筛协议;裁定 2026-08-10:reprog 双通道守卫+红线精细化豁免",
+ "frozen_at": "2026-08-10",
+ "approved": "筛选稿 v3.0 §9.5/R6 重筛协议;裁定 2026-08-10:reprog 双通道守卫+红线精细化豁免;冻结裁定 2026-08-10",
  "governance": "任何修订 → 版本号+1(登记制);旗标不参与召回,其修订仅增量重标不触发重筛。v3.2 = v3.1 + 路7 旗标层 2→5 组(PASTE 入基因编辑组;化学重编程/外泌体/通用型免疫隐身新增)。 v3.3 = v3.2 + 六项守卫修订(见 v33_guard_amendments);未冻结草案。",
  "case_rules": {
   "fullword": "case-insensitive, word-boundary",
@@ -604,7 +604,7 @@
    "b2m_ciita": "仅与 iPSC/universal/off-the-shelf/HLA 编辑共现"
   }
  },
- "status": "draft_unfrozen(08-10 用户裁定:先更新不冻结,锚单测全过+核查后方许冻结)",
+ "status": "frozen(2026-08-10 用户核查后裁定冻结;锚单测 v2 53/53 全过)",
  "v33_guard_amendments": {
   "date": "2026-08-10",
   "rulings": {
