@@ -1,0 +1,17 @@
+{
+  "incident": "s12_lexical.parquet accidental overwrite and restoration",
+  "date": "2026-08-10",
+  "what_happened": "During rescreen-vocabulary guard testing, an ad-hoc S0.classify() call on five test titles overwrote data/s12_lexical.parquet (production artifact, 992,378 rows) because classify() wrote the file unconditionally at its end (s0_screening.py former line 232).",
+  "scope": "Only data/s12_lexical.parquet affected (single classify call, single write site; verified by filesystem scan of all artifacts modified that day).",
+  "restoration": "Regenerated from data/s0_corpus.parquet (intact, 992,378 rows) using the s0 code at git a74bb6d with ONE revert: the reprog branch restored to the 2026-07-23 production semantics (bare T1_REPROG hit; the STEM_CTX+METAB_REPROG context guard was added post-production, as evidenced by leg-1 false positives L1-0137/0221 lacking any STEM_CTX word yet sitting in G1). Restoration script: cache/_restore_s12_lexical.py.",
+  "verification_anchors": {
+    "rows": {"got": 992378, "frozen": 992378, "pass": true},
+    "hit_records_t0_or_acro_or_ml": {"got": 13051, "frozen": 13051, "source": "s23 gate G-S23-3", "pass": true},
+    "hit_t0": {"got": 12868, "frozen": 12868, "source": "s24 F6", "pass": true},
+    "excl_red": {"got": 15182, "frozen": 15182, "source": "screening scheme register", "pass": true},
+    "leg1_reprog_fps_t1_hit": {"pids": ["L1-0137", "L1-0221", "L1-0350"], "all_hit": true, "note": "production behavior preserved"}
+  },
+  "note": "The restored file is value-exact against every frozen anchor; parquet bytes differ from the original production file (metadata), which does not affect any consumer (s23/s24 read values).",
+  "root_cause_fix": "s0_screening.py classify() now takes write_path=None (compute-only default); the pipeline main flow passes the s12 path explicitly. Verified: bare classify() call no longer writes (mtime unchanged); anchor unit tests 53/53 pass after the change.",
+  "lesson": "Functions must not write production artifacts as a side effect; writes belong to explicit call-site decisions."
+}

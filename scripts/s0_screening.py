@@ -165,7 +165,7 @@ def build_corpus():
     return df
 
 # ---------------------------------------------------------------- S1+S2 词法
-def classify(df):
+def classify(df, write_path=None):   # write_path=None=只算不写(默认安全);主流程显式传 s12 路径
     n = len(df)
     out = {k: np.zeros(n, dtype=bool) for k in
            ['hit_t0', 'hit_acro1', 'hit_ml', 'hit_t1', 'hit_t2', 'hit_bare_acro',
@@ -229,7 +229,8 @@ def classify(df):
     df['excl_red'] = out['excl_red']; df['excl_other'] = out['excl_other']
     df['conflict'] = out['conflict']; df['nonascii'] = out['nonascii']
     df['hit_classes'] = t0_cls; df['excl_rule'] = excl_rule
-    df.to_parquet(os.path.join(OUT_D, 's12_lexical.parquet'), engine='fastparquet', index=False)
+    if write_path is not None:   # 2026-08-10 事故修复:写盘从 classify 内移出为显式参数——
+        df.to_parquet(write_path, engine='fastparquet', index=False)  # 此前任何试探性调用 classify 都会覆盖生产件
     log(f'S1+S2 词法: T0 {int(df.hit_t0.sum()):,} acro1 {int(df.hit_acro1.sum()):,} ml {int(df.hit_ml.sum()):,} '
         f'T1 {int(df.hit_t1.sum()):,} T2 {int(df.hit_t2.sum()):,} bare {int(df.hit_bare_acro.sum()):,} '
         f'排除red {int(df.excl_red.sum()):,} 排除other {int(df.excl_other.sum()):,} 冲突 {int(df.conflict.sum()):,}')
@@ -346,7 +347,7 @@ if __name__ == '__main__':
         df = pd.read_parquet(os.path.join(OUT_D, 's12_lexical.parquet'), engine='fastparquet')
         log('S1+S2 复用')
     else:
-        df = classify(df); done('s12.done')
+        df = classify(df, write_path=os.path.join(OUT_D, 's12_lexical.parquet')); done('s12.done')
     if has('s3.done'):
         df = pd.read_parquet(os.path.join(OUT_D, 'screening_set.parquet'), engine='fastparquet')
         log('S3 复用')
