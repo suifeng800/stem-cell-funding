@@ -32,7 +32,7 @@ number table digit-for-digit), G-S29-2 (journal artwork spec), G-S29-3
 
 ### Path 2 — Full chain (requires the companion data record)
 
-Requires the Zenodo data record **DOI-2 (TBD, ~27 GB)** containing the frozen
+Requires the Zenodo data record **DOI-2 (TBD, ~27 GB on disk)** containing the frozen
 inputs: title_pipeline intermediate products, embedding tensors (6 × 1.14 GB +
 6 extension tensors), the `sources/` canonical data library subset, key
 `stem_cell/data` intermediates, and the formal v2 full-corpus CSV
@@ -98,7 +98,7 @@ Not tracked (regenerable): `data/`, `cache/`, `output/figures/`,
 
 ## Data availability
 
-- Code (this repository): archived at Zenodo, **DOI-1 (TBD)**.
+- Code (this repository): archived at Zenodo, **DOI-1: [10.5281/zenodo.21873625](https://doi.org/10.5281/zenodo.21873625)** (all versions: [10.5281/zenodo.21873624](https://doi.org/10.5281/zenodo.21873624)).
 - Frozen inputs (~27 GB): companion Zenodo record, **DOI-2 (TBD)**.
 - Source data are public: NIH RePORTER/ExPORTER (U.S. federal public domain,
   17 U.S.C. §105; pulled 2026-07-18/2026-07-20) and CORDIS official dumps
