@@ -32,7 +32,7 @@ number table digit-for-digit), G-S29-2 (journal artwork spec), G-S29-3
 
 ### Path 2 — Full chain (requires the companion data record)
 
-Requires the Zenodo data record **DOI-2 (TBD, ~29 GB; 21 tar volumes + PROVENANCE manifest)** containing the frozen
+Requires the Zenodo data record **DOI-2 ([10.5281/zenodo.21875871](https://doi.org/10.5281/zenodo.21875871); ~29 GB, 21 tar volumes + PROVENANCE manifest)** containing the frozen
 inputs: title_pipeline intermediate products, embedding tensors (6 × 1.14 GB +
 6 extension tensors), the `sources/` canonical data library (the sole source
 of all raw NIH/CORDIS data), and key `stem_cell/data` intermediates.
@@ -101,7 +101,7 @@ Not tracked (regenerable): `data/`, `cache/`, `output/figures/`,
 ## Data availability
 
 - Code (this repository): archived at Zenodo, **DOI-1: [10.5281/zenodo.21873625](https://doi.org/10.5281/zenodo.21873625)** (all versions: [10.5281/zenodo.21873624](https://doi.org/10.5281/zenodo.21873624)).
-- Frozen inputs (~31 GB, 24 tar volumes + PROVENANCE manifest): companion Zenodo record, **DOI-2 (TBD)**.
+- Frozen inputs (28.58 GB, 21 tar volumes + PROVENANCE manifest): companion Zenodo record, **DOI-2: [10.5281/zenodo.21875871](https://doi.org/10.5281/zenodo.21875871)**.
 - Source data are public: NIH RePORTER/ExPORTER (U.S. federal public domain,
   17 U.S.C. §105; pulled 2026-07-18/2026-07-20) and CORDIS official dumps
   (© European Union, CC BY 4.0; dump vintage 2026-06-12). Per-file SHA256 and
