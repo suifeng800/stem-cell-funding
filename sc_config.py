@@ -137,7 +137,8 @@ MANIFEST_PATH  = OUTPUT_DIR / "input_manifest.json"
 # 仓内随版发行的冻结报告件(S26 适用性核查等):运行时仅补缺播种至 output/reports/
 FROZEN_REPORT_SEEDS = WORKSPACE / "qc" / "frozen_reports"
 
-ALL_DIRS = (DATA_DIR, CACHE_DIR, OUTPUT_DIR, LOG_DIR, REPORT_DIR, CHECKPOINT_DIR)
+ALL_DIRS = (DATA_DIR, CACHE_DIR, OUTPUT_DIR, LOG_DIR, REPORT_DIR, CHECKPOINT_DIR,
+            OUTPUT_DIR / "gate_samples")
 
 
 def ensure_dirs() -> None:
