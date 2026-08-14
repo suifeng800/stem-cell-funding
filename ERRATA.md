@@ -1,0 +1,34 @@
+# ERRATA — 对旧公开件的勘误台账(stem_cell_v2)
+
+本仓取代旧公开件:DOI-1(代码仓 v1.0.1 及以前)与 DOI-2(数据包 2026-08-11 卷)。
+以下缺陷均于 2026-08-13/14 Phase C 全链复现战役中实证定位,本仓已逐项修复。
+**已发表数字全部不受影响**(正典产物均生成于各事故之前;Phase C 全链重跑
+与正典逐位一致,S21 57 值 / S26B 833 值 max|Δ|=0)。
+
+## DOI-1(代码侧)
+
+| # | 缺陷 | 实证 | v2 修复 |
+|---|---|---|---|
+| E1 | s0 TOPIC_A 为 07-25 词组级修复版,与 07-23 生产产物(子串版语义)脱节——净跑 S13 组籍漂移(G1 +2,034、topic_purged 1,857→0) | 变体重算全命中归档向量(_diag/result_guarded_substr.json) | 生产语义基线化(子串版),注释留证 |
+| E2 | 08-10 s12 恢复稿误采 bare T1_REPROG 语义(生产=守卫版;恢复稿证据 L1 三人组实中 STEM_CTX 子串:mesenchymal 词面、Systems/systemic 含 stem) | 生产 screening_set 实测 hit_t1=551 vs bare 2,586 | s0 恢复守卫版;v1 锚单测 TOPIC_A 用例改按 S13 清除层评估(S22 探针3) |
+| E3 | S16 无尾逗号 bug | 08-12 沙盒首跑即崩 | 已修(08-12) |
+| E4 | S13 断言失败静默 exit 0,run_all 误标 ok 放行下游 | 08-13 错组事件 | S13 断言失败非零退出 |
+| E5 | 防覆写守卫只看「产物在库+checkpoint 完成」,输入版本切换后误留旧件(S27′ 短路假象、S21 回放两役) | 两役实证 | s21/s25/s26b/s27 全改输入指纹判据(size+头尾内容哈希,耐 mtime) |
+| E6 | pandas 3.0.3 + fastparquet 2026.5 环境:fastparquet 读回 string[pyarrow],比较产 bool[pyarrow],其 writer 拒写(S20 崩溃) | 微测定界:仅 bool[pyarrow] 炸 | s13/s20 归一化 shim(值中立)+ 环境逐位钉版 |
+| E7 | s0 等脚本反斜杠路径字面量,非跨平台 | 08-12 已记 | 全部改 os.path.join;源根走 STEM_CELL_SOURCES 环境变量 |
+| E8 | run_all 在 GBK 控制台打印 ↔/≥ 等字符即 UnicodeEncodeError | 08-14 --list 实测 | 启动 stdout/stderr 重配 UTF-8 |
+| E9 | v1.0.1 HEAD 含 v3.3 重筛词表/脚本与 v3.1 时代冻结报告并存(KI-1 已登记) | 08-12 发现 | v2 只含生产复现主线;v3.3 属重筛支线不入本仓 |
+
+## DOI-2(数据侧)
+
+| # | 缺陷 | 实证 | v2 处置 |
+|---|---|---|---|
+| D1 | **vol19 s12_lexical.parquet 系 08-10 误恢复件**(bare 语义,hit_t1=2,586≠生产 551;与同包 screening_set 自相矛盾;SHA dca9b1d9 对撞实锤) | 08-13 对撞 | s12 为链内自生件,一键重导即正;不入新数据包 |
+| D2 | **S26 门基线 nih_all_2017-2026_v2.csv 未入 DOI-2**,公开复现者无法跑 S26 门;且该件本身有构建缺陷(与宇宙差 1,522 条) | PROVENANCE 8,128 件无此件;宇宙对撞 | 已从 sources 重建(732,707 行+appl_id 首列),随新数据包发行,SHA 7a0e0b60 |
+| D3 | DOI-2 README「P0E 快照随 DOI-2」句不实 | 08-12 已记 | 新数据包 README 重写 |
+| D4 | formal/cordis_data 原件均有小错误(用户裁定隔离):combined_clean 双版本 skew 等 | 08-13 用户裁定 | 本链零消费件出册;combined_clean 待 sources 重导对撞(收尾审计) |
+
+## 处置总原则
+
+- 旧 DOI 版本不篡改:Zenodo 发新版本,旧版挂勘误链注指向本台账。
+- 本仓 = 修复后的可复现基线;S31 复现报告为一键验收证据。

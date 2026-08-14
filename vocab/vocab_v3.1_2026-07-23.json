@@ -1,0 +1,97 @@
+{
+  "version": "vocab_v3.1_2026-07-23",
+  "frozen_at": "2026-07-23",
+  "approved": "用户确认 STEM_CELL_2x2_SCREENING_V2 §10 全部七项(2026-07-23)",
+  "governance": "任何修订 → 版本号+1 并重筛(登记制);一轮计划内迭代后冻结为 v3.1",
+  "case_rules": {
+    "fullword": "case-insensitive, word-boundary",
+    "abbrev": "case-sensitive core + lowercase-prefix convention",
+    "iPSC_family": "fixed spelling pattern"
+  },
+  "precedence": ["T0_unambiguous→include(+conflict_flag if exclusion co-hits)",
+                 "exclusion→exclude(rule logged)",
+                 "T1_context→include(flagged)",
+                 "T2→flag tier(non-core)"],
+  "T0": {
+    "pluripotency": ["totipotent", "pluripotent", "pluripotency", "multipotent", "oligopotent", "unipotent"],
+    "ESC": ["embryonic stem", "ES cell", "ES cells", "ESC line", "embryoid body", "embryoid bodies", "inner cell mass", "blastocyst stem", "gastruloid", "blastoid", "embryonal carcinoma", "EC cell", "EC cells"],
+    "iPSC": ["iPSC", "iPS cell", "iPS cells", "induced pluripotent", "reprogrammed pluripotent"],
+    "adult_somatic": ["adult stem cell", "adult stem cells", "somatic stem cell", "somatic stem cells"],
+    "MSC": ["mesenchymal stem", "mesenchymal stromal", "marrow stromal cell"],
+    "HSC": ["hematopoietic stem", "haematopoietic stem", "hematopoietic progenitor", "HSPC", "bone marrow stem", "cord blood stem", "umbilical cord blood", "peripheral blood stem", "PBSC", "mobilized stem", "hematopoetic", "haematopoetic",
+            "myeloid progenitor", "lymphoid progenitor", "erythroid progenitor", "megakaryocyte progenitor"],
+    "NSC": ["neural stem", "neural progenitor", "neurosphere", "neuroepithelial stem"],
+    "CSC": ["cancer stem", "tumor-initiating", "tumour-initiating", "cancer-initiating cell", "stemness",
+            "leukemic stem", "leukaemic stem", "leukemia stem", "leukaemia stem", "tumor stem", "tumour stem"],
+    "ADSC": ["adipose-derived stem", "adipose stem"],
+    "epithelial_skin": ["epithelial stem", "epidermal stem", "skin stem", "hair follicle stem", "limbal stem", "bulge stem", "hair follicle bulge"],
+    "ISC": ["intestinal stem", "crypt stem", "Lgr5"],
+    "muscle": ["satellite cell", "satellite cells", "muscle stem"],
+    "organ_specific": ["hepatic stem", "liver progenitor", "oval cell", "oval cells", "pancreatic progenitor", "beta-cell progenitor", "cardiac progenitor", "cardiomyocyte progenitor", "retinal stem", "retinal progenitor", "bronchial stem", "alveolar progenitor", "renal progenitor", "kidney stem", "mammary stem", "tendon stem", "synovial stem", "dental pulp stem", "periodontal ligament stem"],
+    "germ": ["spermatogonial", "oogonial", "germline stem", "germ stem cell"],
+    "endothelial": ["endothelial progenitor"],
+    "neural_crest": ["neural crest stem", "NCSC"],
+    "dental_sub": ["SHED", "dental follicle stem", "SCAP"],
+    "extended_pluri": ["EPSC", "extended pluripotent"],
+    "olfactory": ["olfactory stem", "olfactory ensheathing", "olfactory neural stem"],
+    "inner_ear": ["cochlear progenitor", "otic progenitor", "inner ear stem", "hair cell progenitor"],
+    "rare": ["VSEL", "Muse cell", "parthenogenetic stem", "trophoblast stem", "Wharton's jelly stem", "menstrual blood stem", "amniotic fluid stem", "placental stem"],
+    "animal_model": ["neoblast", "germline stem", "planarian stem", "axolotl regeneration", "zebrafish stem", "blastema"],
+    "transplant": ["stem cell transplant", "HSCT", "hematopoietic transplant", "bone marrow transplant", "stem cell graft"],
+    "generic": ["stem cell", "stem cells", "stem-cell", "stem cells'", "stem/progenitor", "stem-like cell", "stemcell"]
+  },
+  "T0_acro_case_sensitive": {
+    "iPSC": ["hiPSC", "hiPSCs", "miPSC", "miPSCs", "hiPS", "miPS"],
+    "ESC": ["hESC", "hESCs", "mESC", "mESCs", "rESC", "rESCs", "huESC", "huESCs"],
+    "MSC": ["hMSC", "hMSCs", "bMSC", "bMSCs", "BM-MSC", "BM-MSCs", "UC-MSC", "UC-MSCs", "UCB-MSC", "UCB-MSCs", "CB-MSC", "CB-MSCs", "WJ-MSC", "WJ-MSCs", "AD-MSC", "AD-MSCs", "AT-MSC", "AT-MSCs", "PL-MSC", "PL-MSCs", "AF-MSC", "AF-MSCs"],
+    "NSC": ["hNSC", "hNSCs"],
+    "dental": ["DPSC", "DPSCs", "PDLSC", "PDLSCs", "GMSC", "GMSCs"],
+    "HSC": ["HSPC", "HSPCs"]
+  },
+  "T0_multilingual": {
+    "de": ["Stammzell"],
+    "fr": ["cellule souche", "cellules souches"],
+    "es": ["célula madre", "células madre", "célula troncal", "células troncales"],
+    "it": ["cellula staminale", "cellule staminali"],
+    "pt": ["célula-tronco", "células-tronco"],
+    "nl": ["stamcel"]
+  },
+  "multilingual_note": "de/nl 为子串模式(覆盖合成词 Stammzellforschung/stamceltherapie);多语短语为子串即可,无歧义",
+  "T1": {
+    "yamanaka": ["Oct4", "Sox2", "Klf4", "c-Myc", "Nanog", "Lin28"],
+    "surface": ["CD34+", "CD133", "Sca-1", "c-Kit", "CXCR4", "Nestin", "Aldh1", "CD44", "EpCAM"],
+    "tertiary": ["hemogenic endothelium", "XEN cell"],
+    "functional": ["self-renewal", "clonogenic", "colony-forming unit", "CFU"],
+    "progenitor": ["progenitor cell", "precursor cell"],
+    "reprogramming": ["reprogramming", "transdifferentiation", "dedifferentiation"],
+    "added_v3.1": ["side population", "holoclone", "LTC-IC", "SCID-repopulating", "LT-HSC", "ST-HSC", "CFU-S", "TIC", "Lgr6", "Bmi1", "SCNT", "somatic cell nuclear transfer", "radial glia", "assembloid"]
+  },
+  "T2": ["organoid", "spheroid", "assembloid", "regenerative medicine", "regenerative therapy", "cell therapy", "cell-based therapy", "tissue engineering", "bone marrow", "stem cell niche", "GVHD", "engraftment", "chimerism", "stem cell factor", "teratoma", "animal regeneration", "CAR-T", "CAR T", "TCR-T", "TIL therapy", "NK cell therapy"],
+  "exclusions": {
+    "brainstem": ["brainstem", "brain stem"],
+    "stem_education": ["STEM education", "STEM learning", "STEM pipeline", "STEM workforce", "STEM career", "STEM training", "STEM students", "STEM fields", "STEM disciplines", "STEM major", "STEM teacher", "STEM curriculum", "STEM school", "STEAM", "MSc", "master of science"],
+    "nsclc": ["NSCLC", "non-small cell"],
+    "plant": ["meristem", "cambium", "plant", "plants", "arabidopsis", "rice", "wheat", "maize", "tobacco", "moss", "algae", "fungal", "fungus", "yeast", "bacteria", "bacterial", "microbial", "crop", "root apical", "shoot apical", "anther culture", "somatic embryogenesis", "xylem", "phloem", "stem rot", "stem rust", "stem borer", "stem girdling", "stem elongation", "woody stem", "phytoplankton", "gametophyte", "sporophyte", "pollen tube"],
+    "non_bio": ["data stem", "stem-and-leaf", "stem plot", "word stem", "stemming", "stem the tide", "stems from", "stem from", "valve stem", "stem glass"],
+    "rna_structure": ["stem-loop", "stem loop"],
+    "astro_context": ["supernova", "stellar", "galaxy", "astrophysics", "exoplanet", "black hole", "white dwarf", "neutron star", "star formation"],
+    "supplier": ["STEMCELL Technologies"],
+    "abbrev_guards": {"ESC": "European Society of Cardiology context", "MSC": "MSc / master of science", "NSC": "NSCLC", "CSC": "cervical spinal cord"}
+  },
+  "exclusion_notes": {
+    "callus_protoplast": "仅与植物语境共现时排除(bone/fracture callus 保留)",
+    "astro_rule": "astro_context 词与 progenitor/precursor 共现才排除",
+    "bare_embryonic": "embryonic 单独(无 stem/pluripotent 上下文)不命中",
+    "bare_mesenchymal": "mesenchymal/stromal 单独不命中"
+  },
+  "anchors": {
+    "nih_trackA": {"terms_phrase": "stem[ -]cell|pluripotent(词组级)", "rcdc": "Stem Cell Research"},
+    "nih_trackB": {"terms_low_spec_no_stem_phrase": ["organoid", "cell therapy", "regenerative medicine", "tissue engineering"]},
+    "cordis_trackA": {"keywords_phrase": "stem[ -]cell|pluripotent", "euroscivoc_codes": ["/21/37/163/657"], "topics": "人工标注清单(待 U4;暂以词组级正则 provisional)"},
+    "cordis_trackB": {"euroscivoc_codes": ["/21/37/167"], "topics_broad": "人工标注清单(待 U4)"}
+  },
+  "acronym_track2_bare": ["MSC", "MSCs", "HSC", "HSCs", "NSC", "NSCs", "ESC", "CSC", "EPC", "EPCs"],
+  "tier1_activity_codes_nih": ["DP1", "DP2", "DP3", "DP4", "DP5", "P01", "R00", "R01", "R03", "R15", "R21", "R33", "R35", "R37", "R56", "R61"],
+  "cordis_tier1_patterns": ["RIA", "ERC"],
+  "cordis_tier2_overrides": ["POC"]
+}

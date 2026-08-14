@@ -1,0 +1,7 @@
+data/
+cache/
+output/
+external/*
+!external/title_pipeline/
+__pycache__/
+*.pyc

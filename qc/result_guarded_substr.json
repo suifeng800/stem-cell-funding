@@ -1,0 +1,24 @@
+{
+ "variant": "guarded+substr",
+ "hit_t0": 12868,
+ "union_t0_acro_ml": 13051,
+ "hit_t1": 551,
+ "hit_t2": 4104,
+ "hit_bare_acro": 400,
+ "excl_red": 15182,
+ "cordis_trackA_total": 2698,
+ "cordis_captured": 222,
+ "nih_captured": 12941,
+ "abstract_hit": 2831,
+ "out_with_abstract_hit": 2044,
+ "layers": {
+  "CORDIS|core": 290,
+  "CORDIS|d1_pool": 2563,
+  "CORDIS|flag": 167,
+  "CORDIS|out": 54897,
+  "NIH|core": 13644,
+  "NIH|d1_pool": 98130,
+  "NIH|flag": 3937,
+  "NIH|out": 818750
+ }
+}

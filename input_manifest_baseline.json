@@ -1,0 +1,293 @@
+{
+  "generated_at": "2026-08-14 08:32:01",
+  "workspace": "stem_cell_v2",
+  "inputs": {
+    "tp_analytical_v3": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\data\\analytical_dataset_v3.parquet",
+      "exists": true,
+      "size": 65281771,
+      "mtime_ns": 1786666126182795600,
+      "sha256": "1df4325f533d54aa19c41f68bb935cebefae46999f6a1ae10c38daa2633e2766"
+    },
+    "tp_title_corpus": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\data\\title_corpus.parquet",
+      "exists": true,
+      "size": 79456266,
+      "mtime_ns": 1786666126245964000,
+      "sha256": "c1d4e63b52182bc1f3dbb3e01eee33a3ddca3c9e1037457973a00dc27985d8f3"
+    },
+    "tp_style_features": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\data\\style_features.parquet",
+      "exists": true,
+      "size": 9098945,
+      "mtime_ns": 1786666126245964000,
+      "sha256": "d403d9c2246506e027d199352fee121662f07ca53e22dfc36644675df3a286b4"
+    },
+    "tp_appl_id_backfill": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\data\\appl_id_backfill.parquet",
+      "exists": true,
+      "size": 23120579,
+      "mtime_ns": 1786666126261635100,
+      "sha256": "3317e5e4e252631a1520192e5673bd332637bb0275f4cc175cdb7656618f22cf"
+    },
+    "tp_cordis_project_years": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\data\\cordis_project_years.parquet",
+      "exists": true,
+      "size": 266869,
+      "mtime_ns": 1786666126277298700,
+      "sha256": "a1c1154611bdc8e1817581a5fd4d6eaccd6efa114347110b28201dd67316d62c"
+    },
+    "tp_p5_entities": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\data\\p5_entities.jsonl",
+      "exists": true,
+      "size": 11442195,
+      "mtime_ns": 1786666126277298700,
+      "sha256": "fad8ccc0cb01be277db370c77d347dac7f1f28df470d742f66a1dacec01f1e78"
+    },
+    "tp_cordis_durations": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\cache\\cordis_durations_v2.parquet",
+      "exists": true,
+      "size": 617259,
+      "mtime_ns": 1786666126309165100,
+      "sha256": "79a6e8ac170b5ce3d80da591d425933ed2c2d8704de33e3e0b3bbeea30c73027"
+    },
+    "tp_emb_meta_pubmedbert": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\cache\\emb_pubmedbert.meta.json",
+      "exists": true,
+      "size": 873,
+      "mtime_ns": 1786666126309165100,
+      "sha256": "8d98a09cc6ba6d437f14f70e1cd33914248af0748383797b7c5a27f85718f643"
+    },
+    "tp_emb_meta_sapbert": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\cache\\emb_sapbert.meta.json",
+      "exists": true,
+      "size": 848,
+      "mtime_ns": 1786666126309165100,
+      "sha256": "1e736d2fc473edf0b3fa32231b29643e3af377f88a74ab10a8a535d9c9028141"
+    },
+    "tp_emb_meta_scibert": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\cache\\emb_scibert.meta.json",
+      "exists": true,
+      "size": 835,
+      "mtime_ns": 1786666126309165100,
+      "sha256": "cb08834d5838acc89b3075319c1358170ea941b994da6cca61a1081a43a96afe"
+    },
+    "tp_emb_pubmedbert_mean": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\cache\\emb_pubmedbert_mean.f16",
+      "exists": true,
+      "size": 1141533696,
+      "mtime_ns": 1786666141613598500,
+      "sha256": "26425341b927100003e2311f22ed5e2a214077c0436735dff8cae161a042e930"
+    },
+    "tp_emb_pubmedbert_cls": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\cache\\emb_pubmedbert_cls.f16",
+      "exists": true,
+      "size": 1141533696,
+      "mtime_ns": 1786666142921857000,
+      "sha256": "cacbdbc852b36045b57e3e30c32e6e2ff54686f16d425e3d7d1278c09329f04d"
+    },
+    "tp_emb_sapbert_mean": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\cache\\emb_sapbert_mean.f16",
+      "exists": true,
+      "size": 1141533696,
+      "mtime_ns": 1786666144122307800,
+      "sha256": "573478943a25c5b9f46b675418b476f3aebac75055b7b42c68b38c6551d29379"
+    },
+    "tp_emb_sapbert_cls": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\cache\\emb_sapbert_cls.f16",
+      "exists": true,
+      "size": 1141533696,
+      "mtime_ns": 1786666145353489000,
+      "sha256": "852b8d1ccf5f3109727954e34b70244c98eae4ae98a6da771b05958cb77373a7"
+    },
+    "tp_emb_scibert_mean": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\cache\\emb_scibert_mean.f16",
+      "exists": true,
+      "size": 1141533696,
+      "mtime_ns": 1786666146600899400,
+      "sha256": "ad639f502322ba6fc02d9e37cbeabcdbe51db9fce6bf1ecf973c56a5412376f7"
+    },
+    "tp_emb_scibert_cls": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\cache\\emb_scibert_cls.f16",
+      "exists": true,
+      "size": 1141533696,
+      "mtime_ns": 1786666147862913500,
+      "sha256": "cdc32d4f9900b7c13368105179e21923e7145657eb4c01e9f1b707287d517280"
+    },
+    "tp_p0_report": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\output\\reports\\p0_report.json",
+      "exists": true,
+      "size": 9759,
+      "mtime_ns": 1786666126340486200,
+      "sha256": "b10e150b051868b5f969cf3da954adb6932e1cd635503b352bc7fbe090c1bf6e"
+    },
+    "tp_p1_style": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\output\\reports\\p1_style_asymmetry.json",
+      "exists": true,
+      "size": 1861,
+      "mtime_ns": 1786666126340486200,
+      "sha256": "952304e8f20b9f649c85f3412b03764dff0a9a479bec7dbef00c80bb7bfafdfd"
+    },
+    "tp_p2_report": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\output\\reports\\p2_report.json",
+      "exists": true,
+      "size": 3333,
+      "mtime_ns": 1786666126340486200,
+      "sha256": "31015203765c500b434a4a9a4e0e0c47b8bf3aab8a4ef93dcb41a866fc473965"
+    },
+    "cordis_topics_h2020": {
+      "path": "D:\\education\\sources\\cordis\\h2020_extracted\\topics.csv",
+      "exists": true,
+      "size": 2486765,
+      "mtime_ns": 1781260716000000000,
+      "sha256": "19043356a10a2e646c861e291a67c7016e4e04be7e09a69b16e14b898db93b33"
+    },
+    "cordis_topics_horizon": {
+      "path": "D:\\education\\sources\\cordis\\horizon_extracted\\topics.csv",
+      "exists": true,
+      "size": 1915505,
+      "mtime_ns": 1781244612000000000,
+      "sha256": "b05d7025bd28f30a2b159ef6203b22b835d07ccfe4ff4a0caa98015657c01bc8"
+    },
+    "seed_emb_ext_pubmedbert_mean": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\emb_ext_pubmedbert_mean.f16",
+      "exists": true,
+      "size": 308550144,
+      "mtime_ns": 1786666162970145500,
+      "sha256": "80c47933ebd36d0bbe765873ba0f6d57756b56bf589c559db029e6d60616c31f"
+    },
+    "seed_emb_ext_pubmedbert_cls": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\emb_ext_pubmedbert_cls.f16",
+      "exists": true,
+      "size": 308550144,
+      "mtime_ns": 1786666163238387800,
+      "sha256": "ab9ba38576e24339c6d870fc37eff85d76fed8e0b49a998cf2a77a7ae028f47f"
+    },
+    "seed_emb_ext_pubmedbert_meta": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\emb_ext_pubmedbert.meta.json",
+      "exists": true,
+      "size": 1458,
+      "mtime_ns": 1786666163238387800,
+      "sha256": "c0f468787a6e3c3d19d8b87fbe72fc8da73b87280b3fb075c43fb3c19231f595"
+    },
+    "seed_emb_ext_sapbert_mean": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\emb_ext_sapbert_mean.f16",
+      "exists": true,
+      "size": 308550144,
+      "mtime_ns": 1786666163553270400,
+      "sha256": "2316f3f5631f642a0ff092d5118c56bdbf0b4bc114983a753960277d0a7100ef"
+    },
+    "seed_emb_ext_sapbert_cls": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\emb_ext_sapbert_cls.f16",
+      "exists": true,
+      "size": 308550144,
+      "mtime_ns": 1786666163916038300,
+      "sha256": "895c92534a6cf9141ecc6a422973217aafab33c812e11a5e9b2dfcd83517be6f"
+    },
+    "seed_emb_ext_sapbert_meta": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\emb_ext_sapbert.meta.json",
+      "exists": true,
+      "size": 1430,
+      "mtime_ns": 1786666163916038300,
+      "sha256": "33e801b1cb66bc64435065523a01593903052cb66227519d682bb527c73c1bfe"
+    },
+    "seed_emb_ext_scibert_mean": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\emb_ext_scibert_mean.f16",
+      "exists": true,
+      "size": 308550144,
+      "mtime_ns": 1786666164199698400,
+      "sha256": "538a6a93eb81cb505b7671f90e28ff5cf18a2942c2e7f48c2a47549c7e72a654"
+    },
+    "seed_emb_ext_scibert_cls": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\emb_ext_scibert_cls.f16",
+      "exists": true,
+      "size": 308550144,
+      "mtime_ns": 1786666164499317100,
+      "sha256": "2f1e32365ff36c23866749278f19540adc48c89a48b38bce2be7b1831f19169e"
+    },
+    "seed_emb_ext_scibert_meta": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\emb_ext_scibert.meta.json",
+      "exists": true,
+      "size": 1417,
+      "mtime_ns": 1786666164514396200,
+      "sha256": "249d184c64b1c73d93843807bcd838bd4e9f4ba0099def466a564b568d81c66a"
+    },
+    "seed_emb_abs_s28_pubmedbert_mean": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\emb_abs_s28_pubmedbert_mean.f16",
+      "exists": true,
+      "size": 31683072,
+      "mtime_ns": 1786666164577166800,
+      "sha256": "780af9dfbf718abc0c81038b07284c6c4f91238d8557cb2b25a1c6c6659735a6"
+    },
+    "seed_emb_abs_s28_pubmedbert_meta": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\emb_abs_s28_pubmedbert_mean.meta.json",
+      "exists": true,
+      "size": 775,
+      "mtime_ns": 1786666164577166800,
+      "sha256": "25eb0b2c4f1944d93d1ebc817a26af6fabb4063e3edf877c9507fa6fc48bc361"
+    },
+    "seed_emb_abs_s28_detrunc_mean": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\emb_abs_s28_detrunc_mean.f16",
+      "exists": true,
+      "size": 31683072,
+      "mtime_ns": 1786666164624432500,
+      "sha256": "d1d286fde78d9b4a325377b0428b0cefc89604605a3c5208e83ac1ce3b6396a4"
+    },
+    "seed_lca_abs_hits": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\lca_abs_hits.json",
+      "exists": true,
+      "size": 607548,
+      "mtime_ns": 1786666164624432500,
+      "sha256": "8af3f4b1981922fd0ebd685037cfd5ec917335262e10209600ae1dcf36aeef51"
+    },
+    "seed_reporter_universe_2014_2016": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\reporter_universe_2014_2016.parquet",
+      "exists": true,
+      "size": 12576779,
+      "mtime_ns": 1786666164640309900,
+      "sha256": "1f2d6dc2d2585c43b43e417179406cdccd4650a2a2bd30da5a66ac9d89acad04"
+    },
+    "seed_s4b_umls_dict": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\s4b_umls_dict.json",
+      "exists": true,
+      "size": 5298,
+      "mtime_ns": 1786666164640309900,
+      "sha256": "69bcae5e70b25a482e4d09e7dfcba10a81cb09e8dd9c06750e3eeb4ce90ca199"
+    },
+    "seed_s4_cui_cache": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\s4_cui_cache.jsonl",
+      "exists": true,
+      "size": 968106,
+      "mtime_ns": 1786666164640309900,
+      "sha256": "0d257e6332bff3b67138c0b2b3359032f8b1db5f6c15d3c8ecc396909a9d1038"
+    },
+    "seed_s4_entities": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\s4_entities.jsonl",
+      "exists": true,
+      "size": 5124524,
+      "mtime_ns": 1786666164656434200,
+      "sha256": "4d5fed32ee4a91339eea9a3faf33afc52ee2b58b9b59c844c5c7dc5e8eec8a4d"
+    },
+    "seed_s4_search_cache": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\s4_search_cache.jsonl",
+      "exists": true,
+      "size": 4778281,
+      "mtime_ns": 1786666164656434200,
+      "sha256": "78c1f09a3a13b39da87ce106b7ea9b0c7d8b01d1f8c1a6afea6b1ca0fdbf7972"
+    },
+    "human_l1_annotation_r1": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\gate_samples_seeds\\precision_400_annotation_export.csv",
+      "exists": true,
+      "size": 26947,
+      "mtime_ns": 1786667394640636100,
+      "sha256": "65997651922c746a48de68155717c687d8c9e8baa49e36c77c447d820e1fc935"
+    },
+    "human_l1_annotation_retest": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\gate_samples_seeds\\precision_400_annotation_export_retest.csv",
+      "exists": true,
+      "size": 7296,
+      "mtime_ns": 1786667394640636100,
+      "sha256": "c3f6f80bc07aec4a15a06fd52c17ecb2ba61f71a10846eeb1d9ebc136b39d7a2"
+    }
+  }
+}
