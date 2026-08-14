@@ -51,6 +51,18 @@ python run_all.py            # 全链 29 步;CPU 约 10–12 小时
 逐值对账,**all_pass=true 即复现成立**。判据容差:int 精确;float ≤1e-9
 (实证:2026-08-13 全链重跑 S21 主比较 57 值、S26B 双臂 833 值与正典 max|Δ|=0)。
 
+复现验收记录(2026-08-15):
+
+- 代码态:commit `e4150124ce329f38267d9686008757d28524a567`
+  (`Fix one-click chain gaps exposed by 2026-08-14 full re-run`)
+- 全链 29 步复跑:S31 `all_pass=true`,canonical ledger 610 值 0 mismatch / 0 missing;
+  链状态 28 步 `ok` + S16 `not_implemented`(R4 废止桩,预期)。
+- 交叉核对:与 `stem_cell`(最早原始结果)共享数值逐位一致;数据件
+  `s0_corpus/screening_groups_v3/era_post_s19/s20_cells/s23/s26_genre_flags/
+  title_corpus_v4/style_features_v4/emb_ext` 字节级一致;差异仅为时间戳、elapsed、
+  已登记的 08-13 s0 语义修正、procurement 1,452、S28 E8 与 R4 废止等既定变更。
+  输入/输出全量清单见 `INPUT_OUTPUT_INVENTORY.md`。
+
 主要步时长参考(CPU):S0 ~80 min、S17/S19 各 ~30 min、S21 ~3.3 h、
 S26B ~3 h、S28 ~28 min,其余分钟级。
 
