@@ -76,7 +76,8 @@ S16 为 R4 废止桩(`not_implemented`,预期终态,不计异常)。
 | vocab/vocab_v3.1_2026-07-23.json, vocab_v3.2_2026-07-24.json | 冻结词表 |
 | vocab/anchor_unit_tests.json, s23_type_unit_tests.json, s26_flag_unit_tests.json | 锚单测用例 |
 | qc/canonical_ledger.json | S31 正典对账基线(610 值,Phase C 已验证) |
-| qc/frozen_reports/s26_flag_applicability_audit.json | S26 适用性核查冻结件(本次补入;播种至 output/reports/) |
+| qc/frozen_reports/s26_flag_applicability_audit.json | S26 适用性核查冻结件(播种至 output/reports/) |
+| qc/frozen_reports/p0e_pull_summary.json | 2014–2016 拉取对账摘要(P0E --skip-pull 的 G1a 来源;播种至 output/reports/) |
 | qc/_build_canonical_ledger.py, _rebuild_nih_v2_csv.py, _*.js | 正典生成器/DOM 回归(检核工具) |
 | external/title_pipeline/{config.py, PROVENANCE.md, scripts/p0_data_foundation.py, scripts/p5_entities.py} | 母管道 vendored 纯函数/常量(共享纪律) |
 
@@ -124,7 +125,7 @@ S16 为 R4 废止桩(`not_implemented`,预期终态,不计异常)。
 | 文件 | 生产者 | 文件 | 生产者 |
 |---|---|---|---|
 | screening_report.json | S0 | s4_report.json / s4b_report.json | S4 / S4B·S4B2 |
-| s5_gates_prep.json | S5 | p0e_report.json, p0e_pull_summary.json | P0E |
+| s5_gates_prep.json | S5 | p0e_report.json, p0e_pull_summary.json(冻结播种) | P0E |
 | p1e_report.json | P1E | p2e_report.json | P2E |
 | groups_v3_report.json, purge_registry_v3.json | S13 | lca_report.json | S17 |
 | l1_precision_report.json | S18B/S18C | era_lca_report.json | S19 |
