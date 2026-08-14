@@ -1,0 +1,1066 @@
+{
+  "generated": "2026-07-30",
+  "purpose": "S26 前置:07-29 旗标 stem 适用性核查",
+  "q1_applicability": {
+    "NIH": {
+      "corpus_n": 934461,
+      "admin_core_v2": {
+        "corpus": 56494,
+        "s1": 169,
+        "s2": 3403,
+        "s3": 4651
+      },
+      "admin_core_v1fam14": {
+        "corpus": 26660,
+        "s1": 46,
+        "s2": 1319,
+        "s3": 1937
+      },
+      "subproject_generic": {
+        "corpus": 21052,
+        "s1": 174,
+        "s2": 2215,
+        "s3": 3119
+      },
+      "institution_name6": {
+        "corpus": 16415,
+        "s1": 55,
+        "s2": 1075,
+        "s3": 1536
+      },
+      "overall_component": {
+        "corpus": 103,
+        "s1": 0,
+        "s2": 6,
+        "s3": 6
+      },
+      "conference": {
+        "corpus": 6431,
+        "s1": 47,
+        "s2": 652,
+        "s3": 866
+      },
+      "procurement": {
+        "corpus": 1835,
+        "s1": 0,
+        "s2": 106,
+        "s3": 187
+      },
+      "capacity": {
+        "corpus": 723,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      },
+      "uc7": {
+        "corpus": 0,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      },
+      "flag_union_AB": {
+        "corpus": 96284,
+        "s1": 399,
+        "s2": 6922,
+        "s3": 9627
+      },
+      "s1_n": 13659,
+      "s2_n": 94091,
+      "s3_n": 115678
+    },
+    "CORDIS": {
+      "corpus_n": 57917,
+      "admin_core_v2": {
+        "corpus": 12,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      },
+      "admin_core_v1fam14": {
+        "corpus": 0,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      },
+      "subproject_generic": {
+        "corpus": 0,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      },
+      "institution_name6": {
+        "corpus": 187,
+        "s1": 1,
+        "s2": 3,
+        "s3": 3
+      },
+      "overall_component": {
+        "corpus": 1,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      },
+      "conference": {
+        "corpus": 0,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      },
+      "procurement": {
+        "corpus": 0,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      },
+      "capacity": {
+        "corpus": 0,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      },
+      "uc7": {
+        "corpus": 0,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      },
+      "flag_union_AB": {
+        "corpus": 200,
+        "s1": 1,
+        "s2": 3,
+        "s3": 3
+      },
+      "s1_n": 290,
+      "s2_n": 886,
+      "s3_n": 1162
+    }
+  },
+  "q3_cluster_audit": {
+    "k200": {
+      "n_clusters": 200,
+      "big_clusters_ge100": 198,
+      "flag_share_ge50": 12,
+      "flag_share_lt10": 166,
+      "top_flagged": [
+        {
+          "cluster": 91,
+          "mass": 157,
+          "nih": 157,
+          "cordis": 0,
+          "flag_share": 1.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 1.0
+        },
+        {
+          "cluster": 131,
+          "mass": 174,
+          "nih": 174,
+          "cordis": 0,
+          "flag_share": 0.9827586206896551,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.9827586206896551
+        },
+        {
+          "cluster": 156,
+          "mass": 541,
+          "nih": 541,
+          "cordis": 0,
+          "flag_share": 0.9482439926062847,
+          "admin_core": 0.9371534195933456,
+          "subproject": 0.0,
+          "inst6": 0.011090573012939002,
+          "conference": 0.0
+        },
+        {
+          "cluster": 59,
+          "mass": 200,
+          "nih": 200,
+          "cordis": 0,
+          "flag_share": 0.935,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.935
+        },
+        {
+          "cluster": 135,
+          "mass": 738,
+          "nih": 738,
+          "cordis": 0,
+          "flag_share": 0.8794037940379403,
+          "admin_core": 0.7235772357723578,
+          "subproject": 0.7642276422764228,
+          "inst6": 0.0040650406504065045,
+          "conference": 0.0
+        },
+        {
+          "cluster": 101,
+          "mass": 701,
+          "nih": 701,
+          "cordis": 0,
+          "flag_share": 0.8359486447931527,
+          "admin_core": 0.6776034236804565,
+          "subproject": 0.26390870185449355,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 179,
+          "mass": 736,
+          "nih": 736,
+          "cordis": 0,
+          "flag_share": 0.8260869565217391,
+          "admin_core": 0.6970108695652174,
+          "subproject": 0.004076086956521739,
+          "inst6": 0.12907608695652173,
+          "conference": 0.0
+        },
+        {
+          "cluster": 121,
+          "mass": 891,
+          "nih": 891,
+          "cordis": 0,
+          "flag_share": 0.7598204264870931,
+          "admin_core": 0.6038159371492705,
+          "subproject": 0.02356902356902357,
+          "inst6": 0.1414141414141414,
+          "conference": 0.001122334455667789
+        },
+        {
+          "cluster": 10,
+          "mass": 498,
+          "nih": 498,
+          "cordis": 0,
+          "flag_share": 0.7208835341365462,
+          "admin_core": 0.6867469879518072,
+          "subproject": 0.024096385542168676,
+          "inst6": 0.010040160642570281,
+          "conference": 0.0
+        },
+        {
+          "cluster": 176,
+          "mass": 513,
+          "nih": 513,
+          "cordis": 0,
+          "flag_share": 0.7115009746588694,
+          "admin_core": 0.6023391812865497,
+          "subproject": 0.26120857699805067,
+          "inst6": 0.015594541910331383,
+          "conference": 0.0
+        },
+        {
+          "cluster": 144,
+          "mass": 364,
+          "nih": 364,
+          "cordis": 0,
+          "flag_share": 0.5851648351648352,
+          "admin_core": 0.019230769230769232,
+          "subproject": 0.5659340659340659,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 79,
+          "mass": 417,
+          "nih": 417,
+          "cordis": 0,
+          "flag_share": 0.5755395683453237,
+          "admin_core": 0.5635491606714629,
+          "subproject": 0.02158273381294964,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 104,
+          "mass": 542,
+          "nih": 542,
+          "cordis": 0,
+          "flag_share": 0.45940959409594095,
+          "admin_core": 0.17712177121771217,
+          "subproject": 0.02214022140221402,
+          "inst6": 0.26752767527675275,
+          "conference": 0.007380073800738007
+        },
+        {
+          "cluster": 192,
+          "mass": 212,
+          "nih": 205,
+          "cordis": 7,
+          "flag_share": 0.44339622641509435,
+          "admin_core": 0.3632075471698113,
+          "subproject": 0.11320754716981132,
+          "inst6": 0.009433962264150943,
+          "conference": 0.009433962264150943
+        },
+        {
+          "cluster": 169,
+          "mass": 563,
+          "nih": 562,
+          "cordis": 1,
+          "flag_share": 0.4351687388987567,
+          "admin_core": 0.31793960923623443,
+          "subproject": 0.056838365896980464,
+          "inst6": 0.0674955595026643,
+          "conference": 0.0
+        }
+      ],
+      "top_unflagged": [
+        {
+          "cluster": 116,
+          "mass": 378,
+          "nih": 378,
+          "cordis": 0,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 120,
+          "mass": 424,
+          "nih": 423,
+          "cordis": 1,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 27,
+          "mass": 398,
+          "nih": 396,
+          "cordis": 2,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 123,
+          "mass": 729,
+          "nih": 728,
+          "cordis": 1,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 127,
+          "mass": 734,
+          "nih": 732,
+          "cordis": 2,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 130,
+          "mass": 656,
+          "nih": 654,
+          "cordis": 2,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 132,
+          "mass": 891,
+          "nih": 890,
+          "cordis": 1,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 139,
+          "mass": 753,
+          "nih": 752,
+          "cordis": 1,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 143,
+          "mass": 544,
+          "nih": 542,
+          "cordis": 2,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 145,
+          "mass": 429,
+          "nih": 404,
+          "cordis": 25,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 148,
+          "mass": 729,
+          "nih": 718,
+          "cordis": 11,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 152,
+          "mass": 533,
+          "nih": 532,
+          "cordis": 1,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 154,
+          "mass": 456,
+          "nih": 453,
+          "cordis": 3,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 160,
+          "mass": 609,
+          "nih": 609,
+          "cordis": 0,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        },
+        {
+          "cluster": 199,
+          "mass": 869,
+          "nih": 867,
+          "cordis": 2,
+          "flag_share": 0.0,
+          "admin_core": 0.0,
+          "subproject": 0.0,
+          "inst6": 0.0,
+          "conference": 0.0
+        }
+      ]
+    }
+  },
+  "q4_new_flag_candidates": {
+    "61": {
+      "mass": 1064,
+      "top_titles": [
+        [
+          "Function of the Stem Cell Transcription Factor Sox2 in Prostate Cancer",
+          9
+        ],
+        [
+          "The role of the PI3K pathway in immune resistance",
+          7
+        ],
+        [
+          "The Role of CTIP in Breast Carcinogenesis",
+          5
+        ],
+        [
+          "SOX9 Mediation of AR and ERG Driven Prostate Cancer",
+          5
+        ],
+        [
+          "Functional Significance of CD133 in Pancreatic Cancer",
+          5
+        ],
+        [
+          "Role and Regulation of Id1 during Breast Cancer Metastasis Initiation",
+          5
+        ],
+        [
+          "Evaluation of the BAP1 tumor suppressor gene in renal cell carcinoma",
+          5
+        ],
+        [
+          "Complex Role of HSF1 in Breast Cancer",
+          5
+        ],
+        [
+          "Role of SHOX2 in breast tumor progression and metastasis",
+          5
+        ],
+        [
+          "CD117 Signaling as a Mechanism of Prostate Cancer Metastasis",
+          5
+        ]
+      ]
+    },
+    "117": {
+      "mass": 1019,
+      "top_titles": [
+        [
+          "Interplay Between KSHV and PDGFRA in AIDS-Kaposi's Sarcoma Oncogenesis",
+          8
+        ],
+        [
+          "Full Project 1: LSR Alters Metabolic Signaling to Drive Aggressive Breast Cancer Behaviors",
+          7
+        ],
+        [
+          "Chronic inhibition of androgen receptor signaling leads to neuroendocrine prostate cancer by trans differentiation of stem/progenitor cells",
+          6
+        ],
+        [
+          "The role of Mtss1 in Hedgehog-mediated intestinal cancer stem cell function",
+          6
+        ],
+        [
+          "Research Project 1 - Targeting the MAPK and PI3K pathways in melanoma PDX",
+          6
+        ],
+        [
+          "Role of heat shock transcription factor HSF1 in tumoroginesis",
+          5
+        ],
+        [
+          "Regulation of cancer stem cell quiescence: Implications to tumor recurrence and t",
+          5
+        ],
+        [
+          "RNDI- Mediated Breast Cancer Suppression",
+          5
+        ],
+        [
+          "Induction of Mesechymal and Stem-Cell Traits in Breast Cancer Cells Via Heteroty",
+          5
+        ],
+        [
+          "A p53/NFkB-mediated metabolic mechanism for chemotherapy protection",
+          5
+        ]
+      ]
+    },
+    "2": {
+      "mass": 1005,
+      "top_titles": [
+        [
+          "Functional Analysis of Human Breast Cancer Susceptibility Gene Variants",
+          7
+        ],
+        [
+          "Functional Analysis of Breast Cancer Susceptibility Genes in Mice",
+          7
+        ],
+        [
+          "Collaborative Study on the Genetics of Alcoholism (COGA)",
+          7
+        ],
+        [
+          "1/2 Genomic Strategies to Identify High-impact Psychiatric Risk Variants",
+          7
+        ],
+        [
+          "Effects of psychosis high-risk mtations on mouse synaptic function",
+          6
+        ],
+        [
+          "Functional Analysis of T2D Associated Non-coding SNPs",
+          6
+        ],
+        [
+          "Using functional genomics to inform gene environment interactions for colorectal cancer",
+          6
+        ],
+        [
+          "Identification and characterization of AD risk networks using multi-dimensional \"omics\" data",
+          6
+        ],
+        [
+          "Identifying and validating novel susceptibility genes for breast cancer",
+          5
+        ],
+        [
+          "Colorectal cancer risk loci: GWAS, fine-mapping, and functional analysis",
+          5
+        ]
+      ]
+    },
+    "108": {
+      "mass": 990,
+      "top_titles": [
+        [
+          "Regulatory non-Smad signaling in TGF-b-induced epithelial-mesenchymal transition",
+          5
+        ],
+        [
+          "Norrin/Frizzled4 Signaling in Retinal Angiogenesis: The Role of TSPAN12",
+          5
+        ],
+        [
+          "Glia maturation factor-gamma modulation of signaling pathways in macrophages",
+          5
+        ],
+        [
+          "Regulation of ABCA1 functions by JAK2/STAT3 pathway",
+          5
+        ],
+        [
+          "Notch Signaling and Satellite Cell Activation",
+          5
+        ],
+        [
+          "Temporal-spatial Regulation of MSCs by IGF-1",
+          5
+        ],
+        [
+          "Novel regulators of stress erythropoiesis",
+          5
+        ],
+        [
+          "Novel growth factor and signaling requirements for human capillary tube assembly",
+          5
+        ],
+        [
+          "Mechanotransductory regulation of transcription factor activity in fibrosis",
+          4
+        ],
+        [
+          "Roles of Hsp20-Exosomes in Myocardial Angiogenesis",
+          4
+        ]
+      ]
+    },
+    "89": {
+      "mass": 959,
+      "top_titles": [
+        [
+          "Exploring the Therapeutic Potential of Stem Cell Biology in Gliomas",
+          8
+        ],
+        [
+          "The role of cancer stem cells in liver cancer heterogeneity and subtypes",
+          8
+        ],
+        [
+          "The Role of Non-Cell Autonomous Wnt Activation in Hair Follicle Growth and Cancer",
+          6
+        ],
+        [
+          "Defining the formation and function of carcinoma-associated mesenchymal stem cells in the ovarian cancer microenvironment",
+          6
+        ],
+        [
+          "(PQ1) Characterization of Premalignant Fields in a Murine Model of Head and Neck and Esophageal Cancers",
+          6
+        ],
+        [
+          "Plastic States Associated with Cellular Stress and Malignancy: Insights for Prevention and Treatment of Lethal Metaplastic Cancers",
+          6
+        ],
+        [
+          "Ceramide Signaling in the Regulation of Head & Neck Cancer Cell Death and Therapy",
+          6
+        ],
+        [
+          "Defining the Function of Age-Related Epimutation in Intestinal Tumorigenesis",
+          6
+        ],
+        [
+          "Understanding How Breast Cancers Activate and Respond to the Systemic Environment",
+          5
+        ],
+        [
+          "Pathogenetic and prognostic studies for improved therapy of Merkel cell carcinoma",
+          5
+        ]
+      ]
+    },
+    "188": {
+      "mass": 934,
+      "top_titles": [
+        [
+          "Regulatory T Cell Control of Intestinal Tumorigenesis",
+          8
+        ],
+        [
+          "Musashi-mediated control of pancreatic cancer growth and progression",
+          8
+        ],
+        [
+          "Signaling Mechanisms of EphrinB1 in Cell Adhesion, Migration and Invasion",
+          7
+        ],
+        [
+          "Stellate cells and their progenitor precursors in pancreas cancer progression",
+          7
+        ],
+        [
+          "Project 3: Prostatic Epithelial Stromal Interactions Facilitate Bone Metastasis",
+          7
+        ],
+        [
+          "Project 1: Molecular Mechanisms Initiating Prostate Cancer Metastasis",
+          7
+        ],
+        [
+          "Tumor Microenvironment in Cancer Progression",
+          6
+        ],
+        [
+          "Biomarkers and Therapeutic Targets in Angiogenesis and Metastasis",
+          6
+        ],
+        [
+          "Biology of Mammary Gland Development and Tumorigenesis",
+          6
+        ],
+        [
+          "Microenvironmental regulation of glioblastoma radiosensitivity",
+          6
+        ]
+      ]
+    },
+    "149": {
+      "mass": 932,
+      "top_titles": [
+        [
+          "Intestinal Stem Cell Response to Infection",
+          9
+        ],
+        [
+          "Regulation of distinct pools of intestinal stem cells",
+          9
+        ],
+        [
+          "Regulation of actively proliferating and quiescent intestinal stem cells",
+          9
+        ],
+        [
+          "Chromatin and transcriptional control of LGR5+ crypt base stem cells",
+          8
+        ],
+        [
+          "The regulation of melanocyte stem cells by Wnt signaling",
+          7
+        ],
+        [
+          "Regulation and function of hematopoietic stem cell niches",
+          7
+        ],
+        [
+          "Metabolic regulation of hematopoietic stem cell specification and function",
+          6
+        ],
+        [
+          "Mechanisms of fetal intestinal stem cell regulation and maturation",
+          6
+        ],
+        [
+          "Development and regulation of stem cell lineages in skin",
+          5
+        ],
+        [
+          "Molecular Genetic Study of Stem Cells, Cancer Stem Cells, and Stem Cell Aging",
+          5
+        ]
+      ]
+    },
+    "46": {
+      "mass": 926,
+      "top_titles": [
+        [
+          "Integrative Network Biology Approaches to Identify, Characterize and Validate Molecular Subtypes in Alzheimer's Disease",
+          8
+        ],
+        [
+          "Targeting the hematopoietic system: the role of hematopoietic growth factors in restricting A-beta accumulation in Alzheimers disease",
+          6
+        ],
+        [
+          "The PPAR-delta pathway in neural function and Huntington's disease neuropathology",
+          6
+        ],
+        [
+          "The National Institute on Aging (NIA) Late Onset of Alzheimer's Disease (LOAD) Family-Based Study (FBS)",
+          6
+        ],
+        [
+          "Protective genetic factors of Alzheimer disease in PSEN1 Mutation Carriers in Puerto Rico",
+          6
+        ],
+        [
+          "Microglia as Mediators of Dendritic Spine Loss and Plaque Formation in the AD Brain",
+          5
+        ],
+        [
+          "Presenilins in the hippocampal network and Alzheimer's disease",
+          5
+        ],
+        [
+          "Manipulating DNA repair enzymes to examine the interactions between aging and Alzheimers disease with iPSC-derived microglia",
+          5
+        ],
+        [
+          "Investigating the vulnerability of WFS1-expressing excitatory neurons to tau pathology in early Alzheimer's disease.",
+          5
+        ],
+        [
+          "Novel pathogenetic mechanism for hippocampal sclerosis, a common Alzheimers mimic",
+          5
+        ]
+      ]
+    },
+    "181": {
+      "mass": 906,
+      "top_titles": [
+        [
+          "Neuron and Glial Cellular Signatures from Normal and Diseased iPS Cells",
+          9
+        ],
+        [
+          "Modeling Susceptibility to Chemotherapy-Induced Cardiotoxicity Using Human iPSCs",
+          7
+        ],
+        [
+          "Mechanisms of circuit failure and treatments in patient-derived neurons in autism",
+          7
+        ],
+        [
+          "Modeling Parkinson's Disease with Isogenic hiPSC-Derived Dopaminergic Neurons",
+          7
+        ],
+        [
+          "Multimodal analysis of high-risk psychosis mutations in induced neuronal cells",
+          6
+        ],
+        [
+          "Gene regulatory elements and transcriptome in iPSCs and embryonic human cortex",
+          6
+        ],
+        [
+          "iPSC derived human cortical interneurons as developmental model of Schizophrenia",
+          6
+        ],
+        [
+          "Biorepository of Human iPSCs for Studying Dilated and Hypertrophic Cardiomyopathy",
+          5
+        ],
+        [
+          "Project 3:  Using Human iPS Cells to Study the Pathogenesis of AD and FTD",
+          5
+        ],
+        [
+          "Dystrophin signaling and the epigenetic landscape of human iPSC-derived muscles",
+          5
+        ]
+      ]
+    },
+    "146": {
+      "mass": 898,
+      "top_titles": [
+        [
+          "cis-Acting Elements Regulating Developmental Control of Replication Timing",
+          7
+        ],
+        [
+          "Regulation of X-chromosome Inactivation and Imprinting by Non-coding Elements",
+          7
+        ],
+        [
+          "The Epigenetic Landscape of Heart Development",
+          6
+        ],
+        [
+          "Regulation of Cardiac Development by Chromatin Modifying Enzymes",
+          6
+        ],
+        [
+          "Control of Myogenesis and Regulation of MyoD Post-Transcriptional Modifications",
+          6
+        ],
+        [
+          "Understanding epigenetic remodeling in primordial germ cells",
+          6
+        ],
+        [
+          "Reversible Mitochondrial Protein Acetylation and Metabolic Regulation",
+          6
+        ],
+        [
+          "Regulation of Cell-Type Specific Transcription in Spermatocytes",
+          6
+        ],
+        [
+          "Mechanisms of genomic reprogramming and transcriptional activation in the embryo",
+          6
+        ],
+        [
+          "Epigenetic regulation of skin development and keratinocyte differentiation",
+          5
+        ]
+      ]
+    },
+    "132": {
+      "mass": 891,
+      "top_titles": [
+        [
+          "Role of TET2 mutations in malignant transformation and acute myeloid leukemia",
+          6
+        ],
+        [
+          "Role of Asxl1 in normal hematopoiesis and pathogenesis of myeloid malignancies",
+          6
+        ],
+        [
+          "Functional and translational studies of RUNX1 and CBFB in hematopoiesis",
+          6
+        ],
+        [
+          "The Tumor Suppressor Function of Dnmt3a in Chronic Lymphocytic Leukemia",
+          6
+        ],
+        [
+          "The role of the SCF/FBW7 ubiquitin ligase complex in hematopiesis and leukemia.",
+          5
+        ],
+        [
+          "The role and functional mechanism of TET1 in MLL-rearranged leukemia",
+          5
+        ],
+        [
+          "A Mouse Model of DNMT3A-Associated Hematologic Malignancy",
+          5
+        ],
+        [
+          "Role of AML1-ETO in Acute Leukemia",
+          5
+        ],
+        [
+          "Role of p21 activated kinase in Leukemogenesis",
+          5
+        ],
+        [
+          "HDAC8 Mediated Regulation of Acute Myeloid Leukemia Pathogenesis and Maintenance",
+          5
+        ]
+      ]
+    },
+    "155": {
+      "mass": 882,
+      "top_titles": [
+        [
+          "Tumor stem cells and metastatic outcomes in mouse models of prostate cancer",
+          8
+        ],
+        [
+          "Phenotype Transitions in Small Cell Lung Cancer",
+          7
+        ],
+        [
+          "gp130 as a novel therapeutic target in ovarian cancer",
+          6
+        ],
+        [
+          "Targeting Mesenchymal Stem Cells in Head and Neck Cancer",
+          6
+        ],
+        [
+          "The Role of LSD1 in the Evolution of Castration Resistant Prostate Cancer",
+          5
+        ],
+        [
+          "Characterization of Epigenetic Targets in Prostate Cancer",
+          5
+        ],
+        [
+          "Targeting Mucin and EGFR Axis in Pancreatic Cancer",
+          5
+        ],
+        [
+          "NFAT Transcription Factors as Therapeutic Targets in Pancreatic Cancer",
+          5
+        ],
+        [
+          "Defining Response and Resistance to PI3K and AR inhibition in Prostate Cancer",
+          5
+        ],
+        [
+          "Three-dimensional Model of Human Ewing Sarcoma",
+          5
+        ]
+      ]
+    }
+  },
+  "collapse_s3": {
+    "top10": [
+      [
+        "administrative core",
+        448
+      ],
+      [
+        "cancer center support grant",
+        235
+      ],
+      [
+        "developmental funds",
+        88
+      ],
+      [
+        "core a administrative core",
+        67
+      ],
+      [
+        "project 1",
+        59
+      ],
+      [
+        "clinical core",
+        53
+      ],
+      [
+        "flow cytometry shared resource",
+        52
+      ],
+      [
+        "admin core",
+        52
+      ],
+      [
+        "project 2",
+        48
+      ],
+      [
+        "flow cytometry core",
+        47
+      ]
+    ]
+  }
+}

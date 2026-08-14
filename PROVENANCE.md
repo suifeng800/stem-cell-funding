@@ -54,6 +54,10 @@ stem_cell 自有;2026-07-30 GPU 期算自 sources 文本;随包发行,运行时�
 | lca_abs_hits.json | S17/S19 摘要命中缓存(源自 sources 摘要批次) |
 | reporter_universe_2014_2016.parquet | P0E 用的 2014–2016 宇宙缓存(源自 sources/nih/reporter_universe_2014_2016) |
 
+另:仓内 `qc/frozen_reports/s26_flag_applicability_audit.json`(2026-07-30 体裁旗标
+适用性核查冻结件,SHA `1b7f14a4…`)随版发行,运行时由 seed_cache 仅补缺播种至
+`output/reports/`;S26 以其存在性+SHA 登记为输入(不重导)。
+
 ## E 组:人工标注冻结件(gate_samples_seeds/,2 件)
 
 人判产物,不可机器重导,随包发行;运行时播种至 `output/gate_samples/`,

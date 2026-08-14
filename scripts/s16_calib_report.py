@@ -5,10 +5,17 @@ s16_calib_report.py — v3.0 校准报告(2026-07-26)
 读 calib_v3_annotation_export.csv → 各格 focus 比例(Wilson 95% CI)+ 序贯截断状态 +
 G2/G3 校正值(delta 法 SE)。非门:无阈值判定,纯测量呈报。
 用法:python scripts/s16_calib_report.py
+
+桩协议(run_all 退出码约定):R4(2026-07-26)已废止人标校准,正常复现流程不会生成
+calib_v3_annotation_export.csv;此时本步以退出码 3 宣告「未实现(桩)」,run_all
+记 not_implemented 并继续 S17。若冻结样本日后用于备援 PPI 且存在标注导出,本脚本
+仍可离线手工运行以产出 legacy 报告。
 """
 import os, json, sys
 import numpy as np
 import pandas as pd
+
+EXIT_NOT_IMPLEMENTED = 3  # run_all 约定:桩模块退出码
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GS = os.path.join(BASE, 'output', 'gate_samples')
@@ -40,7 +47,9 @@ def main():
     exp_path = os.path.join(GS, 'calib_v3_annotation_export.csv')
     blind = pd.read_csv(os.path.join(GS, 'calib_v3_blind.csv'), dtype=str).fillna('')
     if not os.path.exists(exp_path):
-        print('尚无标注导出(calib_v3_annotation_export.csv)。'); sys.exit(0)
+        print('尚无标注导出(calib_v3_annotation_export.csv);R4 已废止人标校准,'
+              'S16 按桩处理(由 S17 L3 取代)。')
+        sys.exit(EXIT_NOT_IMPLEMENTED)
     exp = pd.read_csv(exp_path, dtype=str).fillna('')
     exp = exp[exp['adj_label'].str.strip() != ''].drop_duplicates(subset='calib_id', keep='last')
     df = blind.drop(columns=['adj_label', 'stem_type', 'notes']) \

@@ -299,7 +299,7 @@ def main() -> int:
             and sum(1 for k in multi if k.startswith("B3")) >= n_multi_need
             and len([k for k in rob if k.startswith("B1")]) >= 2
             and "B1_union_stem|fy_traj" in results)
-    if full and OUT_SW2.exists() and OUT_RPT.exists():
+    if prog.get("completed") and full and OUT_SW2.exists() and OUT_RPT.exists():
         save_prog({"results": results, "multi": multi,
                    "robustness": rob, "completed": True})
         print("[S26B] checkpoint 全量已完成,产物保留不重写(防覆写)", flush=True)

@@ -45,6 +45,7 @@ class Step:
     script: str
     outputs: tuple[str, ...]
     gate: str = ""
+    args: tuple[str, ...] = ()
 
 
 STEPS: list[Step] = [
@@ -74,13 +75,14 @@ STEPS: list[Step] = [
          "s5_gates_prep.py",
          ("data/screening_set.parquet", "output/reports/s5_gates_prep.json"),
          gate="10 腿样本落 gate_samples;终值入 s5_gates_prep.json"),
-    Step("P0E", "NIH 2014–2016 回补(RePORTER 全宇宙→v4 数据集)",
+    Step("P0E", "NIH 2014–2016 回补(RePORTER 全宇宙→v4 数据集;--skip-pull 用冻结宇宙种子,确定性复现)",
          "p0e_nih_backfill.py",
          ("data/nih_2014_2016_records.parquet", "data/analytical_dataset_v4.parquet",
           "data/appl_id_backfill_v4.parquet", "data/cordis_project_years_v4.parquet",
           "output/reports/p0e_report.json"),
          gate="G1 重验:2014–2016 逐年对账 ±200;appl_id 结构完备; "
-              "tier 规则 v3 复现率 ≥0.999;无未解拉取截断"),
+              "tier 规则 v3 复现率 ≥0.999;无未解拉取截断",
+         args=("--skip-pull",)),
     Step("P1E", "语料扩展(NIH 2014–2016 并入;风格特征增量)",
          "p1e_corpus_extend.py",
          ("data/title_corpus_v4.parquet", "data/style_features_v4.parquet",
@@ -154,37 +156,6 @@ STEPS: list[Step] = [
          ("data/s23_stem_types.parquet", "output/reports/s23_stem_types_report.json"),
          gate="G-S23-1 词表一致 |G-S23-2 单测 46 组 |G-S23-3 s12 复现 0 不符 |"
               "G-S23-4 闭合 116,840"),
-    # ---- S24 统一数字表(2026-07-31;#8;P8 纪律:论文禁手写数字,单一事实源)。
-    # 汇编=运行时全量重算(区间/边际/聚合禁手抄);实施期抓出 FINDINGS 勘误
-    # E5(F6 top-20 截断聚合)/E6(F2 RCDC Se 0.33 无源→0.6709)已登记修订。
-    Step("S24", "统一数字表(P1 单一事实源;FINDINGS 全数字汇编+互洽对账)",
-         "s24_unified_numbers.py",
-         ("output/reports/s24_unified_numbers.json",),
-         gate="G-S24-1 键存在 |G-S24-2 互洽对账 12 项(闭合/三口径/ArmA 冻结/"
-              "18 负号/BH/份额端点/边际自算/F6 锚) |G-S24-3 双口径登记"),
-    # ---- S28 摘要臂(2026-07-31;打包序 #11,用户裁定做):F2 冰山(title Se 0.22)
-    # 引出的标题代表性干语料专项验证(P7 协议同构;判据预注册于脚本 docstring)。
-    # 不挡 P1 成稿;产物入 P1 稳健性节。
-    Step("S28", "摘要臂:标题代表性验证(title vs abstract SW2,抽样 ~20.6K,"
-         "pubmedbert mean 同 P 投影)",
-         "s28_abstract_arm.py",
-         ("data/s28_abstract_sample.parquet", "output/reports/s28_abstract_arm.json"),
-         gate="G-S28-1 覆盖≥90%+截断披露 |G-S28-2 仪器同一 |G-S28-3 方向一致 "
-              "(drift 两模态 p≤0.05) |G-S28-4a drift ratio∈[0.3,1.0] |"
-              "G-S28-5 序保持(G1↔G2 更正对比) |"
-              "G-S28-4b 判据废止(误设:可见度混杂对比不适用 P7 带,阴性发现 F10)"),
-    # ---- S29 P1 图表(2026-07-31;#10;官方规格=fund/ 下目标刊规格复制件[刊名评审期不披露])。
-    # 全数字读自产物(s24 统一数字表+各步报告,禁手写);规格硬约束:EPS 矢量+
-    # TrueType 嵌入/174mm 宽/Arial/图内无标题/色盲图案化;表格 python-docx 真
-    # w:tbl+caption 上置;实施期视觉 QC 五轮(图例碰撞/端点误标/CI 上移段线化)。
-    Step("S29", "P1 图表生产(6 图 EPS+TIFF600+7 表 docx/csv+captions;"
-         "目标刊官方规格)",
-         "s29_figures_tables.py",
-         ("output/figures/Fig1.eps", "output/figures/Fig6.eps",
-          "output/figures/captions.md", "output/tables/P1_tables.docx",
-          "output/reports/s29_report.json"),
-         gate="G-S29-1 数据锚点 5/5 |G-S29-2 规格(EPS 字体/TIFF 600dpi/宽≤174mm/"
-              "captions 格式) |G-S29-3 闭合 21 件"),
     # ---- S26 体裁旗标双臂(2026-07-30,D-S26-1=v2 尾锚/D-S26-2=stem 校准并集/
     # D-S26-3=画像骨架 裁定;07-29「如实优先」配套双臂欠账交付)。
     # 探针拓扑(兄弟非父子,用户裁定):scripts/_s26_flag_audit.py →
@@ -192,6 +163,8 @@ STEPS: list[Step] = [
     # s26_flag_mining_report.json(mining **不消费** audit.json 作输入;交叉验证门=
     # 独立复算塌缩 top3+audit 口径 ≥50% 簇集断言相等)。规则单源=
     # scripts/s26_genre_flags.py(build_flags),mining 与 S26B 一律 import 禁重写。
+    # 顺序注记(2026-08-14 修复):S24 统一数字表消费 S26/S26A/S26B/S27/S28 报告,
+    # 故 S26 系列先于 S24 运行。
     Step("S26", "体裁旗标层(22 旗标生产单源;登记册对账含 procurement 1,438 勘误/"
          "institution Δ50/admin_core v2 代 v1;锚单测 39 组)",
          "s26_genre_flags.py",
@@ -216,6 +189,37 @@ STEPS: list[Step] = [
          ("output/reports/s27_robustness_pack.json",),
          gate="G-S27-1 去重×count==记录级 |Δ|<1e-9 |G-S27-2 S1 格量披露 |"
               "G-S27-3 BH 族 17 检 |G-S27-4 秩相关 ≥0.8"),
+    # ---- S28 摘要臂(2026-07-31;打包序 #11,用户裁定做):F2 冰山(title Se 0.22)
+    # 引出的标题代表性干语料专项验证(P7 协议同构;判据预注册于脚本 docstring)。
+    # 不挡 P1 成稿;产物入 P1 稳健性节。
+    Step("S28", "摘要臂:标题代表性验证(title vs abstract SW2,抽样 ~20.6K,"
+         "pubmedbert mean 同 P 投影)",
+         "s28_abstract_arm.py",
+         ("data/s28_abstract_sample.parquet", "output/reports/s28_abstract_arm.json"),
+         gate="G-S28-1 覆盖≥90%+截断披露 |G-S28-2 仪器同一 |G-S28-3 方向一致 "
+              "(drift 两模态 p≤0.05) |G-S28-4a drift ratio∈[0.3,1.0] |"
+              "G-S28-5 序保持(G1↔G2 更正对比) |"
+              "G-S28-4b 判据废止(误设:可见度混杂对比不适用 P7 带,阴性发现 F10)"),
+    # ---- S24 统一数字表(2026-07-31;#8;P8 纪律:论文禁手写数字,单一事实源)。
+    # 汇编=运行时全量重算(区间/边际/聚合禁手抄);实施期抓出 FINDINGS 勘误
+    # E5(F6 top-20 截断聚合)/E6(F2 RCDC Se 0.33 无源→0.6709)已登记修订。
+    Step("S24", "统一数字表(P1 单一事实源;FINDINGS 全数字汇编+互洽对账)",
+         "s24_unified_numbers.py",
+         ("output/reports/s24_unified_numbers.json",),
+         gate="G-S24-1 键存在 |G-S24-2 互洽对账 12 项(闭合/三口径/ArmA 冻结/"
+              "18 负号/BH/份额端点/边际自算/F6 锚) |G-S24-3 双口径登记"),
+    # ---- S29 P1 图表(2026-07-31;#10;官方规格=fund/ 下目标刊规格复制件[刊名评审期不披露])。
+    # 全数字读自产物(s24 统一数字表+各步报告,禁手写);规格硬约束:EPS 矢量+
+    # TrueType 嵌入/174mm 宽/Arial/图内无标题/色盲图案化;表格 python-docx 真
+    # w:tbl+caption 上置;实施期视觉 QC 五轮(图例碰撞/端点误标/CI 上移段线化)。
+    Step("S29", "P1 图表生产(6 图 EPS+TIFF600+7 表 docx/csv+captions;"
+         "目标刊官方规格)",
+         "s29_figures_tables.py",
+         ("output/figures/Fig1.eps", "output/figures/Fig6.eps",
+          "output/figures/captions.md", "output/tables/P1_tables.docx",
+          "output/reports/s29_report.json"),
+         gate="G-S29-1 数据锚点 5/5 |G-S29-2 规格(EPS 字体/TIFF 600dpi/宽≤174mm/"
+              "captions 格式) |G-S29-3 闭合 21 件"),
     # ---- S31 复现报告(2026-08-14 设):全链终步,聚合各步门布尔 +
     # canonical ledger(qc/canonical_ledger.json,Phase C 已验证正典值)逐值对账,
     # 出 PASS/FAIL 总报——「一键跑通且复现正典」的验收证据。
@@ -267,7 +271,7 @@ def run_step(step: Step, state: dict) -> str:
         logf.write(f"\n===== {step.key} started {started} =====\n".encode("utf-8"))
         logf.flush()
         proc = subprocess.Popen(
-            [sys.executable, str(script_path)],
+            [sys.executable, str(script_path), *step.args],
             cwd=str(config.WORKSPACE),
             env=env,
             stdout=logf,

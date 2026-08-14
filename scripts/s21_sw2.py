@@ -574,7 +574,7 @@ def main() -> int:
     done_keys = all(n in results for n, _, _, _ in COMPARISONS) and "fy_traj" in results
     full = (done_keys and len(multi) >= len(MAIN_CROSS) * (len(MULTI_SEEDS) - 1)
             and len(rob) >= len(MODELS) - 1)
-    if full and OUT_SW2.exists() and OUT_RPT.exists():
+    if prog.get("completed") and full and OUT_SW2.exists() and OUT_RPT.exists():
         save_prog({"results": results, "multi": multi, "robustness": rob, "completed": True})
         print("[S21] checkpoint 全量已完成,产物保留不重写(防覆写)", flush=True)
         return 0

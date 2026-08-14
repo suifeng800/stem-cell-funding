@@ -79,8 +79,11 @@ def main() -> int:
     chain = {}
     if STATE.exists():
         st = json.loads(STATE.read_text(encoding='utf-8'))['steps']
-        chain = {k: v.get('status') for k, v in st.items()}
-        not_ok = {k: v for k, v in chain.items() if v != 'ok'}
+        # S31 自身的 run_state 在本步运行期间恒为 running,不参与链状态判定;
+        # S16 系 R4 废止的人标校准桩(not_implemented=预期终态),不计异常。
+        chain = {k: v.get('status') for k, v in st.items() if k != 'S31'}
+        not_ok = {k: v for k, v in chain.items()
+                  if v != 'ok' and not (k == 'S16' and v == 'not_implemented')}
     else:
         not_ok = {'run_state': 'missing'}
     all_pass = n_fail == 0 and not not_ok

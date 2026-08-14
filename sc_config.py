@@ -134,6 +134,8 @@ LOG_DIR        = OUTPUT_DIR / "logs"
 REPORT_DIR     = OUTPUT_DIR / "reports"
 CHECKPOINT_DIR = OUTPUT_DIR / "checkpoints"
 MANIFEST_PATH  = OUTPUT_DIR / "input_manifest.json"
+# 仓内随版发行的冻结报告件(S26 适用性核查等):运行时仅补缺播种至 output/reports/
+FROZEN_REPORT_SEEDS = WORKSPACE / "qc" / "frozen_reports"
 
 ALL_DIRS = (DATA_DIR, CACHE_DIR, OUTPUT_DIR, LOG_DIR, REPORT_DIR, CHECKPOINT_DIR)
 
@@ -244,12 +246,15 @@ def build_manifest() -> dict:
 
 
 def seed_cache() -> int:
-    """冻结种子播种:cache_seeds/→cache/、gate_samples_seeds/→output/gate_samples/
+    """冻结种子播种:cache_seeds/→cache/、gate_samples_seeds/→output/gate_samples/、
+    qc/frozen_reports/→output/reports/
     (仅补缺,不覆盖;run_all 启动时调用)。无 GPU 环境下这些 sources 派生/人工
     冻结件是链跑通的前提(P2E/S4/S28 回放校验、S18B/S18C 评分输入)。"""
     ensure_dirs()
     n = 0
-    for src_dir, dst_dir in ((SEEDS, CACHE_DIR), (GATE_SEEDS, OUTPUT_DIR / "gate_samples")):
+    for src_dir, dst_dir in ((SEEDS, CACHE_DIR),
+                             (GATE_SEEDS, OUTPUT_DIR / "gate_samples"),
+                             (FROZEN_REPORT_SEEDS, REPORT_DIR)):
         if not src_dir.exists():
             continue
         for f in sorted(src_dir.iterdir()):
@@ -258,7 +263,7 @@ def seed_cache() -> int:
                 shutil.copy2(f, dst)
                 n += 1
     if n:
-        print(f"[sc_config] 冻结种子播种 {n} 件(cache/gate_samples)")
+        print(f"[sc_config] 冻结种子播种 {n} 件(cache/gate_samples/reports)")
     return n
 
 
