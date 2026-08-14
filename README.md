@@ -40,6 +40,10 @@ python run_all.py            # 全链 29 步;CPU 约 10–12 小时
 冻结种子播种(仅补缺)→ 逐步执行。断点续跑:`python run_all.py --from S13`;
 单步重跑:`--force S13`;步清单:`--list`。
 
+> 运维注记(08-14 整改实证):**改动 `sc_config.READONLY_INPUTS` 后,须先删
+> `output/input_manifest.json` 运行时副本再运行**——该校验以它为基线,旧副本会把
+> 新增键误判为"只读输入被改动"。随仓基线本身不受影响(仅无基线时才被拷贝采用)。
+
 ## 验收
 
 终步 **S31** 输出 `output/reports/s31_reproduction_report.json`:
