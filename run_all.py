@@ -222,7 +222,7 @@ STEPS: list[Step] = [
     Step("S31", "复现报告(全链门聚合+canonical ledger 逐值对账→PASS/FAIL 总报)",
          "s31_reproduction_report.py",
          ("output/reports/s31_reproduction_report.json",),
-         gate="G-S31 全链复现总门(各步门布尔+560 值对账)"),
+         gate="G-S31 全链复现总门(各步门布尔+610 值对账)"),
 ]
 
 STATE_PATH = config.CHECKPOINT_DIR / "run_state.json"

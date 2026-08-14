@@ -80,6 +80,10 @@ combined_clean 存在双版本(cordis_data 件 f532aec5 ≠ formal 件 548743f8)
 
 ## 不入册说明
 
+- **键数沿革**(08-14 发表级验收整改留痕):staging 清单 38 键 → 随仓基线 41 键
+  (+2 人工标注件;cordis topics 2 键直取 sources 在册)→ **42 键**(+formal_nih_v2
+  入 SHA 预检面——S26 门基线文件,08-14 验收发现遗漏即补)。权威清单=仓内
+  `input_manifest_baseline.json`;输入包内 `INPUTS_MANIFEST.json` 为其同步副本。
 - **链内自生件**(s0_corpus/s12_lexical/screening_set/groups_v3/P0E/P1E 产物等):
   一键跑通时从 sources+本册冻结件现场重导,非输入,不入册。
 - **模型权重**(pubmedbert/sapbert/scibert/BC5CDR):计算仪器非数据源,

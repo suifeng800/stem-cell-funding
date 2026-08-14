@@ -11,10 +11,12 @@
 import csv, glob, json, os, sys, time
 
 SRC = r'D:\education\sources'
-VOCAB_P = r'D:\education\phase_c\stem-cell-funding\vocab\vocab_v3.2_2026-07-24.json'
-# 注:本脚本系 2026-08-13 实际重建时所用;OUT/VOCAB_P 为当时路径留证,复跑请改指
-# stem_cell_v2_inputs/formal/data/ 与本仓 vocab/ 下的对应文件。
-OUT = r'F:\education\fund\formal\data\nih_all_2017-2026_v2.csv.new'
+VOCAB_P = os.environ.get('STEM_CELL_VOCAB',
+                         r'D:\education\phase_c\stem-cell-funding\vocab\vocab_v3.2_2026-07-24.json')
+# 注:本脚本系 2026-08-13 实际重建时所用;OUT/VOCAB_P 默认值为当时路径留证,
+# 复跑请用环境变量改指(本仓 vocab/ 与 stem_cell_v2_inputs/formal/data/)。
+OUT = os.environ.get('NIH_V2_OUT',
+                     r'F:\education\fund\formal\data\nih_all_2017-2026_v2.csv.new')
 
 def log(m): print(f'[{time.strftime("%H:%M:%S")}] {m}', flush=True)
 

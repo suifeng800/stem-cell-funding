@@ -40,7 +40,8 @@ TP        = INPUTS_ROOT / "title_pipeline"            # 母管道冻结产物(�
 FORMAL    = INPUTS_ROOT / "formal"
 SEEDS     = INPUTS_ROOT / "cache_seeds"               # 冻结种子中间件(emb_ext/s4 缓存等)
 GATE_SEEDS = INPUTS_ROOT / "gate_samples_seeds"       # 人工标注冻结件(腿1 证据链)
-CORDIS_DATA = Path(r"D:\education\sources\cordis")    # 直取 sources(08-13 纪律)
+SOURCES_ROOT = Path(os.environ.get("STEM_CELL_SOURCES", r"D:\education\sources"))
+CORDIS_DATA = SOURCES_ROOT / "cordis"                 # 直取 sources(08-13 纪律;随 STEM_CELL_SOURCES 联动)
 
 # 母管道模块:vendored 字节级拷贝(仓内 external/title_pipeline/,见 PROVENANCE.md)
 # 以显式文件位置加载为独立模块名(tp_config/tp_p0),不依赖 sys.path 顺序——
@@ -97,6 +98,8 @@ READONLY_INPUTS: dict[str, Path] = {
     "cordis_topics_horizon":   CORDIS_DATA / "horizon_extracted" / "topics.csv",
     # formal_combined_clean 出册(08-13):原件系隔离件(内容错误),本链零脚本消费,
     # 待从 sources 重建后回归登记;verify_inputs 不再核此键。
+    # ---- S26 门基线(08-14 验收整改:入预检面;s26_genre_flags 经 config.FORMAL 消费) ----
+    "formal_nih_v2":                FORMAL / "data" / "nih_all_2017-2026_v2.csv",
     # ---- 冻结种子中间件(stem_cell 自有;07-30 GPU 期算自 sources 文本,溯源见 PROVENANCE.md) ----
     "seed_emb_ext_pubmedbert_mean": SEEDS / "emb_ext_pubmedbert_mean.f16",
     "seed_emb_ext_pubmedbert_cls":  SEEDS / "emb_ext_pubmedbert_cls.f16",
