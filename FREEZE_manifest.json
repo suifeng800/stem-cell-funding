@@ -1,0 +1,575 @@
+{
+    "freeze":  {
+                   "repo":  "stem_cell_v2",
+                   "commit":  "a9ee34ac9a21d80298d1ea247d4930eb8fefd19a",
+                   "tag":  "v2.0-p1-canon-20260815",
+                   "created":  "2026-08-15 21:04:31",
+                   "scope_note":  "tracked files at commit + output/reports + qc/frozen_reports + leg1 annotation exports; data/, cache/, output/logs are regenerable (verified by canonical ledger S31); frozen inputs are covered by stem_cell_v2_inputs/INPUTS_MANIFEST.json (referenced below)."
+               },
+    "counts":  {
+                   "tracked_files":  72,
+                   "output_reports":  32,
+                   "qc_frozen_reports":  2,
+                   "gate_annotation_exports":  2
+               },
+    "tracked_files":  [
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\.gitignore",
+                              "sha256":  "2CB58958A6E25F8406BE5FC72D30EA5A47AEC5A003660B61D44CE46074B5E2AA",
+                              "bytes":  92
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\CITATION.cff",
+                              "sha256":  "94B404F41C452BCDF32A440DD6F8E7DCFE355CEF6D9C0B49B9A0FB1F8A0F3ABA",
+                              "bytes":  566
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\CONTRIBUTING.md",
+                              "sha256":  "D89EC42D65C787470994E19EFAE0D715AEB6AACF7381A733ABBD36BFD7084026",
+                              "bytes":  655
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\ERRATA.md",
+                              "sha256":  "F13D203682AE86711E9530BF89EE88ED87A1E0A70A5E945EF7C1BF4B668FBCBA",
+                              "bytes":  3301
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\FINDINGS_L0_2026-07-30.md",
+                              "sha256":  "98C0C56AEA79E489675893952D28E7A53B37A4587FCD15FF540EE89A78ABDD63",
+                              "bytes":  21916
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\INPUT_OUTPUT_INVENTORY.md",
+                              "sha256":  "E173DE865E15BAD4A89A7BAAA3915006E7F009D21D9130159AD8C2740A70622D",
+                              "bytes":  10488
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\LICENSE",
+                              "sha256":  "00B8CF6B3CFEF0F4560666AA5B7B868D1DAFB645497E771D4593C6E158446D5B",
+                              "bytes":  1743
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\PROVENANCE.md",
+                              "sha256":  "ECC2856B688B97AFE86981CE354BB7D4E173E4112F908D69A760853506CFCA43",
+                              "bytes":  6627
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\README.md",
+                              "sha256":  "A6C1901EF83C589C7209B33D2AD7FD9CF73295894078BFE3F269875432EA1162",
+                              "bytes":  4181
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\REPRODUCTION.md",
+                              "sha256":  "0107C13656BAF45842F0E7E900FEB882C355888CBDFCE6605E0D420A99B20EBF",
+                              "bytes":  5781
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\STEM_CELL_S26_DUALARM_DESIGN_2026-07-30.md",
+                              "sha256":  "24BBB745C6CA6D22A97CEB35CE9276560748A46D0F2966CDB3EFB8D38F226761",
+                              "bytes":  16225
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\external\\title_pipeline\\PROVENANCE.md",
+                              "sha256":  "8246B98D1B036C8615F35C9CC09D32E06A8320F7C018ECB2C7CA225576C839E1",
+                              "bytes":  1699
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\external\\title_pipeline\\config.py",
+                              "sha256":  "B8FBDB2D524D690CD071FBB61A259ED09808A88A6210147B87F467703F35D679",
+                              "bytes":  10864
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\external\\title_pipeline\\scripts\\p0_data_foundation.py",
+                              "sha256":  "3E8603FAC28B9E36D93464F13BBAD78F3AADC71CD9A2FD7A7E06CE738C5A950F",
+                              "bytes":  44077
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\external\\title_pipeline\\scripts\\p5_entities.py",
+                              "sha256":  "AF4F62CAFDA5AFBA4700BF26C62834B0E2A600E3B19EFE99378837EF42E307D6",
+                              "bytes":  61674
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\input_manifest_baseline.json",
+                              "sha256":  "DC5ACEB18BC4781D29F3D0B0E13F707EDD3316D2C43BA599808BEB5703AC2BA0",
+                              "bytes":  13253
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\prepare.py",
+                              "sha256":  "592C48062AB64EA3629C4E9E24D03F9C2C93553733A44D9079CC3647C28706E7",
+                              "bytes":  5161
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\qc\\_build_canonical_ledger.py",
+                              "sha256":  "18AFD9FB8990ABB6099CB51890911F4C24904B9A6D39D4EF44FDEC3E7D7CF389",
+                              "bytes":  7645
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\qc\\_calib_tool_check.js",
+                              "sha256":  "BA49BE0A9F663C4EC098F705D85C8819E377ACDCD9D8EE2F6C72623179060930",
+                              "bytes":  967934
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\qc\\_d1tool_regression.js",
+                              "sha256":  "C4BDFC6490FCB0DD79D93FFC3DA130E2956564B006C8D79440BCD20AADDF4B3A",
+                              "bytes":  3461
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\qc\\_diag_s0_semantics_variant.py",
+                              "sha256":  "66B8E0BE5913938B906ECEB3D2CE250535EF1D586C15CCD5009D26A0D3F4E1C2",
+                              "bytes":  3150
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\qc\\_l1_check.js",
+                              "sha256":  "3E904891F2B607DD81D427171389D5787A7E8988803E9120D799E1ACEE795F8A",
+                              "bytes":  1656900
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\qc\\_l1tool_regression.js",
+                              "sha256":  "7ABD3CFC1BFF43C00A872D85F42F51FDF4CA5B7761CE02CA3DABE30E9151A7F3",
+                              "bytes":  8854
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\qc\\_rebuild_nih_v2_csv.py",
+                              "sha256":  "925F17CC2C269FD45E4D02949A1497EBA4F4A030B722CB77EF24457EF37D1D9A",
+                              "bytes":  4181
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\qc\\canonical_ledger.json",
+                              "sha256":  "DFBD03AC314B06F6B32EAAB622FFB3D53A4D8975C58E3ECC6ED7B079604582BA",
+                              "bytes":  33650
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\qc\\frozen_reports\\p0e_pull_summary.json",
+                              "sha256":  "C5C61E1089F3983CEE3484834E1F9B744B0DEEE8F1207F5A27CECE05FE215962",
+                              "bytes":  3060
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\qc\\frozen_reports\\s26_flag_applicability_audit.json",
+                              "sha256":  "1B7F14A406F23F2EA9EF8F35069CA5FDFED920C0825D851883B098F5153CAE8D",
+                              "bytes":  27841
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\qc\\result_guarded_substr.json",
+                              "sha256":  "F684DF4DDF06FC5677DC1FBE4B52D2C1ACC91A7225B9F8D751C3ECC87F72C0CE",
+                              "bytes":  506
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\requirements.txt",
+                              "sha256":  "D0F116F3530FDAD300AA3CC70939A00F42AD70842CF8930E705938AB24E4F9C5",
+                              "bytes":  1011
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\run_all.py",
+                              "sha256":  "421FC389FD78B1CBE5B53D5BFA8320127A1ACE8DB72BB60DB4D720E85CE06B10",
+                              "bytes":  22028
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\sc_config.py",
+                              "sha256":  "BDC6B04562F5096E7B9BBFD877FA5D0229710F7DDED898D14B823750331B4EAA",
+                              "bytes":  16794
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\_calib_preflight.py",
+                              "sha256":  "07684AB57AFF7A846050E2A14D14E35F91780C08691F7A11C2D6F877263B1560",
+                              "bytes":  6886
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\_l1_precision.py",
+                              "sha256":  "3B96967579D31913B0AC6F0650AA0E2E33B948313DD577A88824A99AAAA455DD",
+                              "bytes":  5818
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\_l1_retest_kappa.py",
+                              "sha256":  "6F9B13A0E3695D8615D8C5CA9DA4BC11695C4B64B6B1179015C28EB79230E4F1",
+                              "bytes":  8981
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\_s26_flag_audit.py",
+                              "sha256":  "AF02FF5DA8FB908D92DB648F769A18FD17BBEBDC9FAF3462D2C987F8C0859640",
+                              "bytes":  8754
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\_s26_flag_mining.py",
+                              "sha256":  "3521B363AAD91D3FEADF2543AA93DCB0DD84A2EAC601B19F73BD403E2F16CDD5",
+                              "bytes":  10720
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\p0e_nih_backfill.py",
+                              "sha256":  "C1BF11BF3ADF5E10F23DE2EF186D8454DBDD27DC770D02222B611D5252A90911",
+                              "bytes":  29103
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\p1e_corpus_extend.py",
+                              "sha256":  "4323E0EA9B47CBA41E3C4179AFD61EF52DC41A25A3EC338CEE987870E78D6681",
+                              "bytes":  10655
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\p2e_embed_extend.py",
+                              "sha256":  "18A807D9381586FB7112A49DB27C775BAF5826BBE3364BD3FA0AA6DD786E8081",
+                              "bytes":  15280
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s0_screening.py",
+                              "sha256":  "E5A31DD8D54FDA35357355743A7B8DA4627F7394FAC5C423B93003AEDE72A798",
+                              "bytes":  21390
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s13_groups_v3.py",
+                              "sha256":  "77852FFBE8B2A8C800DF5C7450999A65E5FC529DA0C052C93C8787101DDDC106",
+                              "bytes":  12577
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s14_calib_sample.py",
+                              "sha256":  "F749688668B92F9E06690CB2284108BC4EACB22C17868262562A56D01EE553E5",
+                              "bytes":  4254
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s15_calib_html.py",
+                              "sha256":  "394A2CE71C0A5026D8FF8FEA752C2E3240E90EC4E9BE191D3585E841C0BEC09A",
+                              "bytes":  12919
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s16_calib_report.py",
+                              "sha256":  "EC312CD67041D7C203D2432A9534DD3F277D9401288859858E1BB36310F1A60F",
+                              "bytes":  5249
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s17_lca.py",
+                              "sha256":  "75181510E7891F17A5B8D0B565455514B3F9D8A30099FF0F36BF4364E4F11F18",
+                              "bytes":  18896
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s18_precision_html.py",
+                              "sha256":  "5C079A097831288BEE8182A99410849617AE80A61E352CC92DC6348AE4E7FE67",
+                              "bytes":  20129
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s19_era_lca.py",
+                              "sha256":  "B63D9553BB19BA1987911D56C925A0D5CA527C04A65884ACE912841B86BF91DF",
+                              "bytes":  9751
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s20_cells_assembly.py",
+                              "sha256":  "18343997151A4CA30356F2D35EA76BA699C9CE91FDC873AB83B59E80E128B6E2",
+                              "bytes":  9404
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s21_sw2.py",
+                              "sha256":  "81D9B6618DB60B13D960832B9FF1F358D022224DB82C5050476F78887164DDAB",
+                              "bytes":  29471
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s22_v31_probes.py",
+                              "sha256":  "938A89C29D478BBE9B747FC03A189036F25AAAFE6658A8E10E669B3ABB96565A",
+                              "bytes":  11245
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s23_stem_type.py",
+                              "sha256":  "AFB26A765371254636AD98B7BCACEA2635B483D9BE8AEB4A08556535ABDE76CE",
+                              "bytes":  26435
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s24_unified_numbers.py",
+                              "sha256":  "B627D6979117C1D4FB053D260BB99D7D54D9D39BAAC34F4FE900B5E64B4675D8",
+                              "bytes":  31668
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s25_localization.py",
+                              "sha256":  "F1A00DFE84E915A068EC89004548A6F64BE24EBFC940C1C0027712F3416ADCBB",
+                              "bytes":  18291
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s26_cluster_audit.py",
+                              "sha256":  "DC46CB554F6FF036582F8202CFA76933643902E41ED237ED74CBDAE2629FD90F",
+                              "bytes":  11273
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s26_genre_flags.py",
+                              "sha256":  "3D7C64D66737B7A2F712D73F403B03F6C73C701F1B422DE7E27829EA551E1916",
+                              "bytes":  19489
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s26_sw2_dual.py",
+                              "sha256":  "B67F1C0D4BCAEC277C802A78E2FB45F1D62B5781B5F9961487916F5AB1DF4827",
+                              "bytes":  17924
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s27_robustness_pack.py",
+                              "sha256":  "6690D06AB16AEEF275BEEF2192575016EC52C44CE32A98EC32736E7702FB12B4",
+                              "bytes":  15554
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s28_abstract_arm.py",
+                              "sha256":  "4FE1085CE5DB34FA411DB2351AD14E2D02BE10FA72B66D8B2FD3084C5DB63E6A",
+                              "bytes":  25581
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s29_figures_tables.py",
+                              "sha256":  "D64A534BA51383831CFA88FF46A548A6828781B97AFE36868E6D4118C3FD3F19",
+                              "bytes":  43378
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s31_reproduction_report.py",
+                              "sha256":  "8E616D99B8AF96351A3F4950EC1302C85E43DA52067799FEC997485DD089843B",
+                              "bytes":  4984
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s4_entity.py",
+                              "sha256":  "E349F02F841F08249CAAA4B54C26A424D0F229587058365DD0FF661774811660",
+                              "bytes":  10361
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s4b2_entity_dict_fix.py",
+                              "sha256":  "94146D46A7B6691241C5F1B469309B64FD45C3D1D9172667B3A09A73FBD2A008",
+                              "bytes":  4724
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s4b_entity_dict.py",
+                              "sha256":  "920E83E91A0E0309F18A9595BF67CDA07798066C9105589D1A7E4844006410DC",
+                              "bytes":  4941
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s5_gates_prep.py",
+                              "sha256":  "7719CE5CBC314F26595C1C5DFA43576FAE6A3271FD34055982FFD2DC5FC17A15",
+                              "bytes":  9964
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s7_flags_v32.py",
+                              "sha256":  "8402237C3C9A853847CFF5A08DE3D67F4AA2421C3FF10A3903814A284F1D7DF3",
+                              "bytes":  7115
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s8_pilot_sample.py",
+                              "sha256":  "5BCCA32DA28EB7156768A4736C3EA373ECFBACD70038C12870ED1D185B70387F",
+                              "bytes":  2659
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\scripts\\s9_pilot_html.py",
+                              "sha256":  "44F2C0D5A274BF46FBC9AF25B68EE63C6BA81A3E3B59A4B9C7AEE8BEDCC50B7B",
+                              "bytes":  13034
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\vocab\\anchor_unit_tests.json",
+                              "sha256":  "103F6C399F1F3DEDDC9E89840CBA7D2EACD6EAE072C60FBD9709A14E6DDCC165",
+                              "bytes":  5330
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\vocab\\s23_type_unit_tests.json",
+                              "sha256":  "0933EA0D58F70641EB51CA02B8A9BF390F76C8B4A2DB151EDD769C84A3CB1A43",
+                              "bytes":  8654
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\vocab\\s26_flag_unit_tests.json",
+                              "sha256":  "1B79ADD585ABD30B4DAD99AC35A4DBF897E7A98C702AE613CF9CE8E6B4DFA9DD",
+                              "bytes":  10331
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\vocab\\vocab_v3.1_2026-07-23.json",
+                              "sha256":  "AC545AC714F25A7F580CE5C0DE9D6DC83E5C2CE694A7F29A454191AABE1B63FA",
+                              "bytes":  8401
+                          },
+                          {
+                              "path":  "D:\\education\\fund\\stem_cell_v2\\vocab\\vocab_v3.2_2026-07-24.json",
+                              "sha256":  "89221BC854942F2BE358D7AE76A758925D24B0227E7FCEF6BFA52400DD6268B3",
+                              "bytes":  13026
+                          }
+                      ],
+    "output_reports":  [
+                           {
+                               "path":  "output\\reports\\era_lca_report.json",
+                               "sha256":  "0FEDF51B5ED744A1DC0DAB363DBBFD27650CED95F133FAD8A1F7FE88522DF4FF",
+                               "bytes":  15602
+                           },
+                           {
+                               "path":  "output\\reports\\groups_v3_report.json",
+                               "sha256":  "9C37F8EE6CA243776848A8034B2E5A64E91280F3718F3316D7C09F20815F81A9",
+                               "bytes":  1613
+                           },
+                           {
+                               "path":  "output\\reports\\l1_precision_report.json",
+                               "sha256":  "30B06C132BF63F0D724A908D61121708B06906DAA2619E998FC34425AECF8998",
+                               "bytes":  3510
+                           },
+                           {
+                               "path":  "output\\reports\\lca_report.json",
+                               "sha256":  "6F833F997B44AC390F8447B1E28D68D98463B439B14E78C455DA9B20A5F509A6",
+                               "bytes":  7755
+                           },
+                           {
+                               "path":  "output\\reports\\p0e_pull_summary.json",
+                               "sha256":  "C5C61E1089F3983CEE3484834E1F9B744B0DEEE8F1207F5A27CECE05FE215962",
+                               "bytes":  3060
+                           },
+                           {
+                               "path":  "output\\reports\\p0e_report.json",
+                               "sha256":  "1BEA3397D93EB6522B704649E5C8EF5E7BEF605E57F475BAC36038AD43E62F35",
+                               "bytes":  11462
+                           },
+                           {
+                               "path":  "output\\reports\\p1e_report.json",
+                               "sha256":  "1208851957F4E893109FC0B9B0479C52130F353C1C7659425C5CFB85DC5BBA2C",
+                               "bytes":  1829
+                           },
+                           {
+                               "path":  "output\\reports\\p2e_report.json",
+                               "sha256":  "5D4B0B8727601BCF30C08564C73208BFC55ADCFECD0276E827939187053EF64C",
+                               "bytes":  5586
+                           },
+                           {
+                               "path":  "output\\reports\\purge_registry_v3.json",
+                               "sha256":  "89DE00EDBC6167BA9B01C7AC107C6392A9CBB35DE63BA77C7DDA03791B6ECB57",
+                               "bytes":  936
+                           },
+                           {
+                               "path":  "output\\reports\\s20_cells_report.json",
+                               "sha256":  "2A280CDEF467C78302BD961DAB61DF346D93108ACBDAE7BA33BE80AE082A22C4",
+                               "bytes":  15570
+                           },
+                           {
+                               "path":  "output\\reports\\s21_report.json",
+                               "sha256":  "73DF6A88F0EF11D9DA8A30840D18D00DA4E166CB6F63B4FD6D9A29322B36DA4A",
+                               "bytes":  2208
+                           },
+                           {
+                               "path":  "output\\reports\\s21_sw2_main.json",
+                               "sha256":  "EA8B6220ECE0B475C692032ED19206F45DA2AABAD357330B1AB564E6C1410F38",
+                               "bytes":  36406
+                           },
+                           {
+                               "path":  "output\\reports\\s23_stem_types_report.json",
+                               "sha256":  "B07F112869B28871EA6C2EF4109232A5B3C20B44465446D270D5FEAF8BAE7E59",
+                               "bytes":  28653
+                           },
+                           {
+                               "path":  "output\\reports\\s24_unified_numbers.json",
+                               "sha256":  "8C8C8F760E3906F13F46EB91ABC3ECDC1EC29F5334573838E65768CDE2A2205F",
+                               "bytes":  38381
+                           },
+                           {
+                               "path":  "output\\reports\\s25_localization.json",
+                               "sha256":  "F148BB89A8CB64973CA14A86E9F90349627535330AEB0B14E0842DF1A1BB0FA2",
+                               "bytes":  2631100
+                           },
+                           {
+                               "path":  "output\\reports\\s25_report.json",
+                               "sha256":  "1F17DDB525B737CF1CC5E4FFE7856A66A1C92B243D8E2AE67BA8B8C2C8BFBAEC",
+                               "bytes":  1183
+                           },
+                           {
+                               "path":  "output\\reports\\s25_top_themes.csv",
+                               "sha256":  "3B65E5A84A1CA5E0772A45A27CED39B1B8AD7E139676E40126437AF9BCD3FDDA",
+                               "bytes":  97793
+                           },
+                           {
+                               "path":  "output\\reports\\s26_cluster_audit.csv",
+                               "sha256":  "B415CDCEA6B71899C1A584A56145183399E34A02BA19D7135E568092E744AA50",
+                               "bytes":  432169
+                           },
+                           {
+                               "path":  "output\\reports\\s26_cluster_audit.json",
+                               "sha256":  "7D29E3773030A4278B0C887DEB6C269A2D72218A51E48A8467B2E1F5DB2F9FB1",
+                               "bytes":  69644
+                           },
+                           {
+                               "path":  "output\\reports\\s26_flag_applicability_audit.json",
+                               "sha256":  "1B7F14A406F23F2EA9EF8F35069CA5FDFED920C0825D851883B098F5153CAE8D",
+                               "bytes":  27841
+                           },
+                           {
+                               "path":  "output\\reports\\s26_flags_report.json",
+                               "sha256":  "ADC0F5E4C305111F91BA626BD3295CF075513210E9BE0AE4A151B32557CE9FBD",
+                               "bytes":  22227
+                           },
+                           {
+                               "path":  "output\\reports\\s26_sw2_dual.json",
+                               "sha256":  "C8998E236A4828AA0FD09427BAD1A324A7DB74FB5149B3027F270C254C04E3C3",
+                               "bytes":  108703
+                           },
+                           {
+                               "path":  "output\\reports\\s26_sw2_dual_report.json",
+                               "sha256":  "2589404CA32681B762158430DCF21E3F0FD9153FCD99FA0D76384B69653194D5",
+                               "bytes":  20615
+                           },
+                           {
+                               "path":  "output\\reports\\s27_robustness_pack.json",
+                               "sha256":  "95BCF522577B55D02A68DB26EEAE2F4AF0F0CE00857C9DED95D1321203C9FFC3",
+                               "bytes":  26160
+                           },
+                           {
+                               "path":  "output\\reports\\s28_abstract_arm.json",
+                               "sha256":  "0EC9521119D6294977EAABAD065714731744DF08F89DDFB1FE3757871B48ED68",
+                               "bytes":  9142
+                           },
+                           {
+                               "path":  "output\\reports\\s29_report.json",
+                               "sha256":  "C3138E61814A5EA80336272746F87CA18B1BF08465AE5B61B4066ED3E67FBF10",
+                               "bytes":  2456
+                           },
+                           {
+                               "path":  "output\\reports\\s31_reproduction_report.json",
+                               "sha256":  "DD2D96C5872CD0E058B936F4C25C88C8758405C0C8EBF3BDD6DBEC073CA60B38",
+                               "bytes":  5375
+                           },
+                           {
+                               "path":  "output\\reports\\s4_report.json",
+                               "sha256":  "003ABEE52F2C7FD502A0918BA33DA13A55D0443AFFEE5F78B64E992771AA0058",
+                               "bytes":  374
+                           },
+                           {
+                               "path":  "output\\reports\\s4b_report.json",
+                               "sha256":  "2A7A894FB70D800E0BD136FA6808B489AB2DCAA2FEED386B9C6618A1A95AEBB5",
+                               "bytes":  717
+                           },
+                           {
+                               "path":  "output\\reports\\s5_gates_prep.json",
+                               "sha256":  "0620D0C48A0E609B633CE5C07EF2C07889459E24BF32482403C777030037874B",
+                               "bytes":  3511
+                           },
+                           {
+                               "path":  "output\\reports\\screening_report.json",
+                               "sha256":  "E4F0A3A3ADB2A3EB4DDFA7982D4A49DD146CE98E8A654520BC2F0CB29620427A",
+                               "bytes":  2367
+                           },
+                           {
+                               "path":  "output\\reports\\v31_probes_report.json",
+                               "sha256":  "2A7EB78119A0F3334B405ECCAAB9BDF9EC641D916338EBD135FC2E1DAE7E43CC",
+                               "bytes":  28634
+                           }
+                       ],
+    "qc_frozen_reports":  [
+                              {
+                                  "path":  "qc\\frozen_reports\\p0e_pull_summary.json",
+                                  "sha256":  "C5C61E1089F3983CEE3484834E1F9B744B0DEEE8F1207F5A27CECE05FE215962",
+                                  "bytes":  3060
+                              },
+                              {
+                                  "path":  "qc\\frozen_reports\\s26_flag_applicability_audit.json",
+                                  "sha256":  "1B7F14A406F23F2EA9EF8F35069CA5FDFED920C0825D851883B098F5153CAE8D",
+                                  "bytes":  27841
+                              }
+                          ],
+    "gate_annotation_exports":  [
+                                    {
+                                        "path":  "output\\gate_samples\\precision_400_annotation_export.csv",
+                                        "sha256":  "65997651922C746A48DE68155717C687D8C9E8BAA49E36C77C447D820E1FC935",
+                                        "bytes":  26947
+                                    },
+                                    {
+                                        "path":  "output\\gate_samples\\precision_400_annotation_export_retest.csv",
+                                        "sha256":  "C3F6F80BC07AEC4A15A06FD52C17ECB2BA61F71A10846EEB1D9EBC136B39D7A2",
+                                        "bytes":  7296
+                                    }
+                                ],
+    "references":  {
+                       "inputs_manifest":  {
+                                               "path":  "D:\\education\\fund\\stem_cell_v2_inputs\\INPUTS_MANIFEST.json",
+                                               "sha256":  "CAA6457934FA2D0CE39EA193D0F57E444F32CE748E221B93E6D2E53721EBCCFC",
+                                               "bytes":  8598
+                                           },
+                       "sources_manifest":  {
+                                                "path":  "D:\\education\\sources\\MANIFEST.json",
+                                                "sha256":  "4412FA97871A2D0D6D6B0804FAE5D21C2E331DB345251023D4D922727132269B",
+                                                "bytes":  4306793
+                                            }
+                   }
+}
