@@ -45,11 +45,11 @@ def wilson(k, n, z=1.96):
 
 def main():
     exp_path = os.path.join(GS, 'calib_v3_annotation_export.csv')
-    blind = pd.read_csv(os.path.join(GS, 'calib_v3_blind.csv'), dtype=str).fillna('')
     if not os.path.exists(exp_path):
         print('尚无标注导出(calib_v3_annotation_export.csv);R4 已废止人标校准,'
               'S16 按桩处理(由 S17 L3 取代)。')
         sys.exit(EXIT_NOT_IMPLEMENTED)
+    blind = pd.read_csv(os.path.join(GS, 'calib_v3_blind.csv'), dtype=str).fillna('')
     exp = pd.read_csv(exp_path, dtype=str).fillna('')
     exp = exp[exp['adj_label'].str.strip() != ''].drop_duplicates(subset='calib_id', keep='last')
     df = blind.drop(columns=['adj_label', 'stem_type', 'notes']) \

@@ -5,3 +5,4 @@ external/*
 !external/title_pipeline/
 __pycache__/
 *.pyc
+repro.env.json

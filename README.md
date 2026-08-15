@@ -36,9 +36,16 @@ cd stem_cell_v2
 python run_all.py            # 全链 29 步;CPU 约 10–12 小时
 ```
 
+审稿人最小两步复现(依赖/路径/清理/播种全封装)见 `REPRODUCTION.md`:
+
+```bash
+python prepare.py            # 第 1 步:一次性准备(依赖 + 路径定位 + SHA 校验)
+python run_all.py --fresh    # 第 2 步:清空可再生产物 → 播种 → 全链复跑
+```
+
 启动时自动:输入清单 SHA 校验(随仓基线 `input_manifest_baseline.json`)→
 冻结种子播种(仅补缺)→ 逐步执行。断点续跑:`python run_all.py --from S13`;
-单步重跑:`--force S13`;步清单:`--list`。
+单步重跑:`--force S13`;步清单:`--list`;从零全链:`--fresh`。
 
 > 运维注记(08-14 整改实证):**改动 `sc_config.READONLY_INPUTS` 后,须先删
 > `output/input_manifest.json` 运行时副本再运行**——该校验以它为基线,旧副本会把

@@ -27,13 +27,32 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
 
-import sc_config as config
+
+# 本地路径配置(由审稿人 `python prepare.py` 生成):须在 sc_config 读取环境变量之前生效
+def _load_repro_env() -> None:
+    p = Path(__file__).resolve().parent / "repro.env.json"
+    if not p.exists():
+        return
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return
+    for key in ("STEM_CELL_INPUTS", "STEM_CELL_SOURCES"):
+        val = d.get("inputs" if key == "STEM_CELL_INPUTS" else "sources")
+        if val and not os.environ.get(key):
+            os.environ[key] = str(val)
+
+
+_load_repro_env()
+
+import sc_config as config  # noqa: E402
 
 EXIT_NOT_IMPLEMENTED = 3
 
@@ -251,6 +270,27 @@ def step_status(state: dict, key: str) -> str:
     return state["steps"].get(key, {}).get("status", "pending")
 
 
+# ---------------------------------------------------------------- 全新跑清理
+
+def clean_regenerable() -> None:
+    """--fresh:清空可再生产物(仅工作区内 data/cache/output),不动 inputs/sources/.git。"""
+    dirs = (config.DATA_DIR, config.CACHE_DIR, config.REPORT_DIR,
+            config.OUTPUT_DIR / "gate_samples",
+            config.OUTPUT_DIR / "figures",
+            config.OUTPUT_DIR / "tables",
+            config.LOG_DIR)
+    for d in dirs:
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True, exist_ok=True)
+    for p in config.CHECKPOINT_DIR.glob("*.done"):
+        p.unlink()
+    state = config.CHECKPOINT_DIR / "run_state.json"
+    if state.exists():
+        state.unlink()
+    print("[run_all] --fresh:可再生产物已清空(冻结输入与 .git 未动)")
+
+
 # ---------------------------------------------------------------- 单步执行
 
 
@@ -327,10 +367,11 @@ def main() -> int:
     ap.add_argument("--from", dest="from_step", type=str, default="")
     ap.add_argument("--force", type=str, default="")
     ap.add_argument("--skip-verify", action="store_true")
+    ap.add_argument("--fresh", action="store_true",
+                    help="清空可再生产物(data/cache/output)后从零全链运行")
     args = ap.parse_args()
 
     config.ensure_dirs()
-    state = load_state()
 
     if args.list:
         print(f"{'步骤':<5} {'状态':<16} {'标题'}")
@@ -339,6 +380,12 @@ def main() -> int:
             if s.gate:
                 print(f"      {'':16} 门:{s.gate}")
         return 0
+
+    if args.fresh:
+        clean_regenerable()
+        config.ensure_dirs()
+
+    state = load_state()
 
     if not args.skip_verify and not config.verify_inputs(strict=True):
         print("[run_all] 输入校验失败,终止。", file=sys.stderr)

@@ -88,15 +88,16 @@ def stage_ner(uniq):
     log(f'NER 完成 {len(uniq):,} 标题,{n_ent} 实体 ({time.time()-t0:.0f}s)')
 
 def stage_normalize(uniq_entities):
-    key = cfg.get_secret('UMLS_API_KEY')
-    if not key:
-        raise SystemExit('缺 UMLS_API_KEY')
-    uts = p5.UtsClient(key)
     search_cache = {r['entity']: r['candidates'] for r in load_jsonl_robust(S_CACHE)}
     cui_cache = {r['entity']: r for r in load_jsonl_robust(C_CACHE)}
     todo = [s for s in uniq_entities if s not in search_cache]
     log(f'UTS search 待做 {len(todo):,}(cache 命中 {len(uniq_entities)-len(todo):,})')
     if todo:
+        # 缓存未覆盖才需要 UMLS 联网查询;全命中(冻结种子路径)无需 API key
+        key = cfg.get_secret('UMLS_API_KEY')
+        if not key:
+            raise SystemExit('缺 UMLS_API_KEY(存在未缓存实体,需 UTS 联网查询)')
+        uts = p5.UtsClient(key)
         with open(S_CACHE, 'a', encoding='utf-8') as sf:
             with ThreadPoolExecutor(max_workers=10) as pool:
                 futs = {pool.submit(uts.search, s): s for s in todo}
