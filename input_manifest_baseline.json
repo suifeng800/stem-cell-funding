@@ -156,6 +156,13 @@
       "mtime_ns": 1786666128245619900,
       "sha256": "7a0e0b60b04406f89fec57cc0e9966ce1a0151d44dba828c3fbf236236d7cc36"
     },
+    "cordis_field_shift_errata": {
+      "path": "D:\\education\\sources\\cordis\\annotations\\field_shift_errata_11.json",
+      "exists": true,
+      "size": 3959,
+      "mtime_ns": 1785304247648426700,
+      "sha256": "76543466a9bda8c0ce5a6ead7503d69d0b22c84b76e3ae1c8621c9fed3414de5"
+    },
     "seed_emb_ext_pubmedbert_mean": {
       "path": "D:\\education\\fund\\stem_cell_v2_inputs\\cache_seeds\\emb_ext_pubmedbert_mean.f16",
       "exists": true,

@@ -100,6 +100,9 @@ READONLY_INPUTS: dict[str, Path] = {
     # 待从 sources 重建后回归登记;verify_inputs 不再核此键。
     # ---- S26 门基线(08-14 验收整改:入预检面;s26_genre_flags 经 config.FORMAL 消费) ----
     "formal_nih_v2":                FORMAL / "data" / "nih_all_2017-2026_v2.csv",
+    # CORDIS 字段左移勘误登记件(筛选稿 v3.0 §9 第5条a,R6;rescreen 分支独有,master 不加):
+    # s0 勘误补丁输入,文件随 sources/DOI-2,不动输入包;SHA 与 DOI-2 PROVENANCE 交叉一致。
+    "cordis_field_shift_errata":    SOURCES_ROOT / "cordis" / "annotations" / "field_shift_errata_11.json",
     # ---- 冻结种子中间件(stem_cell 自有;07-30 GPU 期算自 sources 文本,溯源见 PROVENANCE.md) ----
     "seed_emb_ext_pubmedbert_mean": SEEDS / "emb_ext_pubmedbert_mean.f16",
     "seed_emb_ext_pubmedbert_cls":  SEEDS / "emb_ext_pubmedbert_cls.f16",

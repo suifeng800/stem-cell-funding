@@ -136,6 +136,9 @@ STEPS: list[Step] = [
          gate="DOM 回归 39/39(qc/_l1tool_regression.js)"),
     # ---- S18B/S18C 腿1 评分(2026-08-14 补链):人工标注冻结件(输入包播种)
     # → round-1 精度报告 → retest κ 回填;S24/S29/稿件的腿1数字源出此。
+    # rescreen 分支 TODO(κ 后):本分支读 v3.3 人标导出(precision_400_annotation_export_v33.csv
+    # / _retest_v33.csv)。_l1_precision.py 已支持 argv 覆盖;届时经 args= 传入 v33 路径
+    # (或拆 S18B'/S18C'),并在 sc_config 增 human_l1_annotation_r1_v33/retest_v33 输入键。
     Step("S18B", "腿1 round-1 精度评分(Wilson CI+与 L3 G1 后验交叉验证;读冻结人标导出)",
          "_l1_precision.py",
          ("output/reports/l1_precision_report.json",),
@@ -157,6 +160,16 @@ STEPS: list[Step] = [
          "s21_sw2.py",
          ("output/reports/s21_sw2_main.json", "output/reports/s21_report.json"),
          gate="G-S21-1..5 全过(桥覆盖≥99.5%/恒等抽检/秩相关≥0.8/自校准冒烟/ESS 审计)"),
+    # ---- rescreen 分支:敏感性臂 delta(仅本分支;master 无此步) ----
+    # 前置:S0(语料/screening_set)+S13(组籍)+S17(π)+S19(era 后验)+S20(格量)+S21(SW2,G 段);
+    # 不依赖 S23/S27。v3.0 侧基线根由 STEM_CELL_V30_ROOT 指定(铸版前固定为 DOI-3 冻结件)。
+    Step("S30", "v3.0→v3.3 重筛 delta 报告(A–H 八块;G 段读 s21_sw2_main,未重跑则如实 PENDING)",
+         "s30_rescreen_delta.py",
+         ("output/reports/rescreen_delta_v30_to_v33.json",),
+         gate="A–H 八块生成;A.G1_delta_pct 与 §9 第5条 ±5% 阈值判定入报告"),
+    # rescreen 分支注意(R8 §③/LINEAGE §2.5):S25/S26A/S26B/S28/S24/S29 属 v3.0 冻结段,
+    # 敏感性臂不重跑(s24′ 由 S30 delta 取代);κ 后由 S31′ 的 chain-status 标记为
+    # v3.0-inherited。S26(genre flags parquet)与词表无关,须重跑供 S27′ 消费。
     Step("S25", "定位分析(S3 唯一标题 k-means × 精确 OT 双侧归因;top±10 主题见证)",
          "s25_localization.py",
          ("output/reports/s25_localization.json", "output/reports/s25_top_themes.csv",
