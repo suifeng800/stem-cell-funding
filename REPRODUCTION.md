@@ -120,3 +120,28 @@ S29 是“图表单独复现”的正式锚;S31 是“随包产物即发布结�
 - 步骤状态停在 `running`(被强杀):直接重跑同一条命令即可。
 - 想强制从头重算而非续跑:用 `--fresh`;想重算单步但保留其余产物:先删该步
   `output/reports` 对应产物与 `cache` 对应 checkpoint,再用 `--force SXX`。
+
+## 7. 敏感性臂(rescreen 分支,v3.3)
+
+master(正典,v3.2 词表)之外,本仓另有一个 `rescreen` 分支承载 v3.3 敏感性臂。
+两分支共用同一套 `prepare.py` 与冻结输入包,只有代码/词表/守卫随分支切换:
+
+```bash
+git checkout rescreen
+python prepare.py
+python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30 --force S0,S5,S13,S17,S19,S20,S21
+```
+
+说明:
+
+- S0/S13/S17/S19/S20/S21/S30 是敏感性臂的验收干链;P0E–P2E 产物(title_corpus_v4、
+  emb_ext)与词表无关,可直接复用 master 已验收产物,无需重跑。S30 的 A–F/H 八块在
+  S20 完成后即可生成;G 块需 S21 完成。
+- S30 读取 v3.0 冻结基线:草稿期默认取本机旧主仓,归档/冷启动复现须设置
+  `STEM_CELL_V30_ROOT` 指向 DOI-3 提供的冻结 v3.0 基线目录(五份 report JSON +
+  era_post_s19/screening_set/screening_groups_v3/s0_corpus 四件 parquet + vocab_v3.1)。
+- 验收判据=值级对账归档 v3.3 数字(delta 报告 A–H;剔除 generated_at/elapsed_min/
+  write_note 等易变键),不等同于 S31 正典对账。
+- κ(≈2026-08-25)完成后:retest_v33 入输入包、S18B′/S18C′ 接 v33 人标导出、
+  补齐 v3.3 canonical ledger 与 S31′ 对账,再打完结 tag。本分支不打 master 的
+  `v2.0-p1-canon-20260815` 完结 tag 前均为 WIP。
