@@ -494,6 +494,9 @@ def main() -> int:
 
     prog = load_prog()
     results: dict = prog.get("results", {})
+    replay_write = "fy_traj" in results   # 末段计算已在 checkpoint → 本次实为回放写盘
+    WNOTE = ("本产物经 checkpoint 回放写盘;首轮全量计算的启动时刻见 output/logs/s21.log"
+             "(日志仅录启动);run_state.json 为易变件,持久溯源以产物 write_note + 日志为准")
 
     # 主对比 + 漂移 + 嵌套(pubmedbert base 种子)
     eng = Engine(rm, cells, "pubmedbert", SEED)
@@ -612,6 +615,8 @@ def main() -> int:
         "robustness_3models": rob,
         "elapsed_min": round((time.time() - t0) / 60, 1),
     }
+    if replay_write:
+        sw2_doc["write_note"] = WNOTE
     atomic_write_json(sw2_doc, OUT_SW2)
 
     report = {
@@ -632,6 +637,8 @@ def main() -> int:
                           for p in (F_S20, F_GROUP, F_CORP4)},
         "elapsed_min": round((time.time() - t0) / 60, 1),
     }
+    if replay_write:
+        report["write_note"] = WNOTE
     atomic_write_json(report, OUT_RPT)
     print(f"[S21] {'全部完成' if all_pass else '门未过'},{report['elapsed_min']} min",
           flush=True)
