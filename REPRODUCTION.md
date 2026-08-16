@@ -137,6 +137,15 @@ python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30 --force S0,S5,S13,S17,S1
 - S0/S13/S17/S19/S20/S21/S30 是敏感性臂的验收干链;P0E–P2E 产物(title_corpus_v4、
   emb_ext)与词表无关,可直接复用 master 已验收产物,无需重跑。S30 的 A–F/H 八块在
   S20 完成后即可生成;G 块需 S21 完成。
+- 冷工作区(首次):`prepare.py` 会把路径写入 `repro.env.json`,`run_all.py` 启动时自动
+  载入;若 P0E–P2E 从未跑过,须先 `run_all.py --steps P0E,P1E,P2E`(需网络下载模型/
+  API)再执行上面的干链命令。
+- 本机已跑过一轮时,S0 的脚本级断点(s0/s12/s3/out.done)会触发复用;若要真从零复算,
+  先删四件:`Remove-Item output/checkpoints/s0.done,output/checkpoints/s12.done,`
+  `output/checkpoints/s3.done,output/checkpoints/out.done`(Windows PowerShell 写法)。
+- 本分支暂勿用 `run_all.py --fresh` 跑全链:S31 仍对账 v3.0 正典 ledger,且
+  S25/S26A/S26B/S28/S24/S29 属 v3.0 冻结段;κ 后接入 S31′ 与 inherited 标记,
+  再开放"prepare → --fresh → s30 delta + S31′"的最终一键。
 - S30 读取 v3.0 冻结基线:草稿期默认取本机旧主仓,归档/冷启动复现须设置
   `STEM_CELL_V30_ROOT` 指向 DOI-3 提供的冻结 v3.0 基线目录(五份 report JSON +
   era_post_s19/screening_set/screening_groups_v3/s0_corpus 四件 parquet + vocab_v3.1)。
