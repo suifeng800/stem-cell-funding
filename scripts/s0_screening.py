@@ -16,7 +16,7 @@ SRC = os.environ.get('STEM_CELL_SOURCES', r'D:\education\sources')  # sources �
 # CORDIS 勘误补丁(筛选稿 v3.0 §9 第5条a,R6 登记,同时间点应用):11 行 MSCA-IF/WF 官方转储字段左移
 # (startDate 位=真 totalCost、totalCost 位=masterCall、ecMaxContribution 位=签名日期)。
 # 修复值取自 sources 登记件(剥离版);fy 取签名年(注 imputed),金额取修复值。
-ERRATA_PATH = os.path.join(SRC, r'cordis\annotations\field_shift_errata_11.json')
+ERRATA_PATH = os.path.join(SRC, 'cordis', 'annotations', 'field_shift_errata_11.json')
 ERRATA = {e['record_id']: e for e in
           json.load(open(ERRATA_PATH, encoding='utf-8'))['source_errata']}
 OUT_D = str(ROOT / 'data')
@@ -111,8 +111,8 @@ def cordis_tier(scheme):
 # ---------------------------------------------------------------- S0 装配
 def build_corpus():
     recs = []
-    for d, era_fn in [(r'nih\reporter_universe_2014_2016\*.jsonl', 'e14_16'),
-                      (r'nih\reporter_universe_2017_2026\*.jsonl', 'e17_26')]:
+    for d, era_fn in [(os.path.join('nih', 'reporter_universe_2014_2016', '*.jsonl'), 'e14_16'),
+                      (os.path.join('nih', 'reporter_universe_2017_2026', '*.jsonl'), 'e17_26')]:
         seen = set()
         for f in glob.glob(os.path.join(SRC, d)):
             with open(f, encoding='utf-8') as fh:
@@ -130,7 +130,7 @@ def build_corpus():
                                  r.get('terms') or '', r.get('spending_categories_desc') or '',
                                  '', '', 0.0, float(r.get('award_amount') or 0),
                                  core_num(r.get('project_num') or '')))
-    with open(os.path.join(SRC, r'nih\backfill_applid_24fields\cit_2014_2021.jsonl'), encoding='utf-8') as fh:
+    with open(os.path.join(SRC, 'nih', 'backfill_applid_24fields', 'cit_2014_2021.jsonl'), encoding='utf-8') as fh:
         for line in fh:
             r = json.loads(line)
             fy = int(r['fiscal_year'])
@@ -142,14 +142,14 @@ def build_corpus():
                          float(r.get('award_amount') or 0), core_num(r.get('project_num') or '')))
     # CORDIS
     esc_map = {}
-    for p in [r'cordis\h2020_extracted\euroSciVoc.csv', r'cordis\horizon_extracted\euroSciVoc.csv']:
+    for p in [os.path.join('cordis', 'h2020_extracted', 'euroSciVoc.csv'), os.path.join('cordis', 'horizon_extracted', 'euroSciVoc.csv')]:
         for row in csv.DictReader(open(os.path.join(SRC, p), encoding='utf-8', errors='replace', newline=''), delimiter=';'):
             esc_map.setdefault(row['projectID'], set()).add(row['euroSciVocCode'])
     topic_map = {}
-    for p in [r'cordis\h2020_extracted\topics.csv', r'cordis\horizon_extracted\topics.csv']:
+    for p in [os.path.join('cordis', 'h2020_extracted', 'topics.csv'), os.path.join('cordis', 'horizon_extracted', 'topics.csv')]:
         for row in csv.DictReader(open(os.path.join(SRC, p), encoding='utf-8', errors='replace', newline=''), delimiter=';'):
             topic_map[row['projectID']] = (row.get('topic') or '', row.get('title') or '')
-    for p in [r'cordis\h2020_extracted\project.csv', r'cordis\horizon_extracted\project.csv']:
+    for p in [os.path.join('cordis', 'h2020_extracted', 'project.csv'), os.path.join('cordis', 'horizon_extracted', 'project.csv')]:
         for r in csv.DictReader(open(os.path.join(SRC, p), encoding='utf-8', errors='replace', newline=''), delimiter=';'):
             pid = r['id']
             codes = esc_map.get(pid, set())
@@ -272,7 +272,7 @@ def anchors_abstract(df):
     log(f'S3 摘要旗标:待扫 NIH 记录 {len(need):,}')
     abs_hit = set()
     for sub in ['abstracts_2014_2016', 'abstracts_2017_2026']:
-        for f in glob.glob(os.path.join(SRC, r'nih\backfill_applid_24fields', sub, 'batch_*.jsonl')):
+        for f in glob.glob(os.path.join(SRC, 'nih', 'backfill_applid_24fields', sub, 'batch_*.jsonl')):
             with open(f, encoding='utf-8') as fh:
                 for line in fh:
                     r = json.loads(line)
@@ -280,7 +280,7 @@ def anchors_abstract(df):
                     if a in need and SC_PHRASE.search(r.get('abstract_text') or ''):
                         abs_hit.add(a)
     obj_hit = set()
-    for p in [r'cordis\h2020_extracted\project.csv', r'cordis\horizon_extracted\project.csv']:
+    for p in [os.path.join('cordis', 'h2020_extracted', 'project.csv'), os.path.join('cordis', 'horizon_extracted', 'project.csv')]:
         for r in csv.DictReader(open(os.path.join(SRC, p), encoding='utf-8', errors='replace', newline=''), delimiter=';'):
             if SC_PHRASE.search(r.get('objective') or ''):
                 obj_hit.add(r['id'])
