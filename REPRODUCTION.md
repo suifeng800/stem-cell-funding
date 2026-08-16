@@ -129,7 +129,7 @@ master(正典,v3.2 词表)之外,本仓另有一个 `rescreen` 分支承载 v3.3
 ```bash
 git checkout rescreen
 python prepare.py
-python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30 --force S0,S5,S13,S17,S19,S20,S21
+python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30 --force S0,S5,S13,S17,S19,S20,S21,S30
 ```
 
 说明:
