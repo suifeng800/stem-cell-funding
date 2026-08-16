@@ -104,6 +104,22 @@ rep = {
     'false_attribution_vocab_feedback': fa_block,
     'retest': ('≥14 天前 100 条重标 → intra-annotator κ(脚本待写)' if TAG == 'v3.0' else
                '≥14 天前 100 条重标 → κ(_l1_retest_kappa.py --retest *_retest_v33.csv)'),
+    'record_level_convergence': {
+        'date': '2026-07-27',
+        'type': '记录级收敛效度(与格级交叉验证互补)',
+        'method': '腿1 人标 FALSE 7 条 × S19 era_post_s19.parquet post_M1_era',
+        'result': {
+            'TIC(L1-0025/0032/0364)': [5.4e-05, 7.2e-05, 7.2e-05],
+            'reprogramming(L1-0137/0221/0350)': [5.4e-05, 5.4e-05, 7.2e-05],
+            'SCAP(L1-0374)': [0.0838],
+        },
+        'g1_reference': {'post_q10': 0.9985, 'post_q50': 1.0},
+        'consistency': '7/7 人标 FALSE ↔ L3 后验 ~0(最高 0.084,远低于 G1 q10=0.9985),'
+                       '一致率 100%',
+        'meaning': 'L3 机器有效性在记录级独立复现人标发现;S2/S3 加权层中 7 条已实质归零'
+                   '(混入防护=权重机制,非点名清除;手工清除违 v3.0 机械组籍纪律且留 ~237 条'
+                   '同类未清=伪干净)',
+    },
 }
 out = OUTP
 with open(out, 'w', encoding='utf-8') as f:

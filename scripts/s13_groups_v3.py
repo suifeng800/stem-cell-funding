@@ -188,19 +188,35 @@ def main():
                          'to_G3': int((g3 & (layer == 'flag')).sum())},
     }
     checks = {
-        'G1==13949': cnt['G1'] == 13949,
-        'G2==81028': cnt['G2'] == 81028,
-        'flag_to_G2==2593': cnt['flag_routing']['to_G2'] == 2593,
-        'flag_to_G3==2015': cnt['flag_routing']['to_G3'] == 2015,
-        'topic_purged==1857': cnt['purged_topic_a'] == 1857,
-        # topic 真锚保留=25(d1 源 18 + flag 源 7);1,857+25=1,882 与 TOPIC_A 探针
-        # topic 通道总量逐位对账(_topic_a_substring_probe: 1,882)
-        'topic_kept==25': cnt['topic_true_kept'] == 25,
-        'topic_reconcile==1882': cnt['purged_topic_a'] + cnt['topic_true_kept'] == 1882,
+        # 重筛模式(rescreen 分支,v3.3 冻结词表):v3.0 硬编码计数值退役为 baseline_v30
+        # 信息块(词表修订即预期改变计数);断言只保留结构性门。
         'closure==992378': cnt['G1'] + cnt['G2'] + cnt['G3'] + cnt['PURGED'] + cnt['OUT'] == 992378,
+        'g2_routing_sum==G2': cnt['G2_from_d1'] + cnt['G2_from_flag'] == cnt['G2'],
+        'g3_routing_sum==G3': cnt['G3_from_d1'] + cnt['G3_from_flag'] == cnt['G3'],
+        # v3.3 建设性零清除:s0 端 TOPIC_A 已是词组级,CORDIS anchorA∧双无 ⟹ topic 必为真命中
+        # ⟹ 子串假锚类在 v3.3 构造性为空;非零即 s0/s13 正则失配,须查。
+        'topic_purge_constructive_zero': cnt['purged_topic_a'] == 0,
     }
-    report = {'created': '2026-07-26', 'design': '筛选稿 v3.0 三组结构',
+    baseline_v30 = {'G1': 13949, 'G2': 81028, 'G3': 21863, 'PURGED': 1892, 'OUT': 873646,
+                    'flag_to_G2': 2593, 'flag_to_G3': 2015,
+                    'topic_purged': 1857, 'topic_kept': 25}
+    delta_vs_v30 = {
+        'G1': cnt['G1'] - baseline_v30['G1'], 'G2': cnt['G2'] - baseline_v30['G2'],
+        'G3': cnt['G3'] - baseline_v30['G3'], 'PURGED': cnt['PURGED'] - baseline_v30['PURGED'],
+        'OUT': cnt['OUT'] - baseline_v30['OUT'],
+        'flag_to_G2': cnt['flag_routing']['to_G2'] - baseline_v30['flag_to_G2'],
+        'flag_to_G3': cnt['flag_routing']['to_G3'] - baseline_v30['flag_to_G3'],
+        'topic_purged': cnt['purged_topic_a'] - baseline_v30['topic_purged'],
+        'topic_kept': cnt['topic_true_kept'] - baseline_v30['topic_kept'],
+        'G1_pct_of_baseline': round(100.0 * (cnt['G1'] - baseline_v30['G1']) / baseline_v30['G1'], 3),
+        # 筛选稿 v3.0 §9 第5条(R6):G1 变动 |%|>5 → 「S1 对词表边界稳健」论断须修订
+    }
+    report = {'created': pd.Timestamp.now().isoformat(), 'design_frozen': '2026-07-26',
+              'design': '筛选稿 v3.0 三组结构',
+              'rescreen': {'vocab': 'vocab_v3.3_2026-08-10(冻结)', 'run_date': '2026-08-11',
+                           'note': 'v3.0 计数断言退役为 baseline 信息块;结构性断言见 assertions'},
               'counts': cnt, 'assertions': checks,
+              'baseline_v30': baseline_v30, 'delta_vs_v30': delta_vs_v30,
               'all_assertions_pass': all(checks.values())}
     json.dump(report, open(os.path.join(RPT, 'groups_v3_report.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=2)
@@ -208,7 +224,8 @@ def main():
     preg = out[group == 'PURGED'][['record_id', 'system', 'fy', 'title', 'purge_reason']]
     preg.to_csv(os.path.join(GS, 'purge_registry_v3.csv'), index=False, encoding='utf-8-sig')
     registry = {
-        'created': '2026-07-26', 'basis': '筛选稿 v3.0 四清单第①项(用户确认)',
+        'created': pd.Timestamp.now().isoformat(), 'design_frozen': '2026-07-26',
+        'basis': '筛选稿 v3.0 四清单第①项(用户确认)',
         'classes': {
             'topic_a_substring': {'rule': "CORDIS 双无 ∧ anchorA ∧ 修复版词组级正则不中",
                                   'n': int(topA_false.sum()),
