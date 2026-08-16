@@ -32,12 +32,14 @@ plus 臂(词形扩展,L_A 仪器层双臂,默认不入 fams):
   逐变体全量入报告;**非甄选变更**,组籍不动,v3.1 治理另行裁定。
 
 门(全入报告 gates):
-  G-S23-1 词表一致:v3.2 的 T0/T0_acro/T0_ml 与 v3.1 生产词表(冻结件)
-    逐键相等(仅 enrichment_flags 差);
+  G-S23-1 词表一致:重筛模式(2026-08-11)=登记差分门——v3.3 冻结词表与 v3.2
+    的类型相关键(T0/T0_acro/T0_ml)差异必须恰等于 R7 登记三项(SCAP 出
+    dental_sub/HCT 入 transplant/TIC 入大小写轨),不多不少;
   G-S23-2 单测:vocab/s23_type_unit_tests.json must_* 全过(candidate_* 登记非门);
   G-S23-3 生产复现:title 通道 fw/acro/ml 在 s12 全部 hit 记录上逐记录集合
     复现 hit_classes(独立重实现 vs 生产类标签,期望 0 不符);
-  G-S23-4 闭合:产物 116,840 行 record_id 与 s20_cells 1:1。
+  G-S23-4 闭合:结构门=产物行数==s20_cells 且 record_id 1:1 且 fams 无 NaN;
+    v3.0 硬编码行数(116,840)退役为 baseline 信息块(s13 同规先例)。
 
 读盘纪律:s20=pyarrow 写,**禁 fastparquet 读**(2026-07-30 静默 NaN 教训);
 s0/s12=fastparquet 自写,默认引擎可读。写:numpy dtype 转换后 fastparquet。
@@ -76,6 +78,7 @@ F_S20 = DATA / "s20_cells.parquet"
 F_GRP = DATA / "screening_groups_v3.parquet"
 F_V31 = VOCAB_D / "vocab_v3.1_2026-07-23.json"
 F_V32 = VOCAB_D / "vocab_v3.2_2026-07-24.json"
+F_V33 = VOCAB_D / "vocab_v3.3_2026-08-10.json"   # 重筛现行冻结词表
 F_TESTS = VOCAB_D / "s23_type_unit_tests.json"
 OUT_PARQUET = DATA / "s23_stem_types.parquet"
 OUT_RPT = RPT / "s23_stem_types_report.json"
@@ -83,9 +86,13 @@ OUT_RPT = RPT / "s23_stem_types_report.json"
 T0_CLASSES = list(S0.VOCAB["T0"].keys())          # 24 类(词表顺序=规范顺序)
 FAMILY_ORDER = T0_CLASSES[:]                       # 族序=类序
 ACRO2FAM = {"iPSC": "iPSC", "ESC": "ESC", "MSC": "MSC", "NSC": "NSC",
-            "dental": "dental_sub", "HSC": "HSC"}
+            "dental": "dental_sub", "HSC": "HSC",
+            "TIC": "CSC"}   # v3.3:TIC 入大小写敏感轨(R7);tumor-initiating 归 CSC 族
 BARE2FAM = {"MSC": "MSC", "HSC": "HSC", "NSC": "NSC", "ESC": "ESC",
-            "CSC": "CSC", "EPC": "endothelial"}
+            "CSC": "CSC", "EPC": "endothelial",
+            # v3.3 轨2 单源新增(R7):SCAP 出 T0.dental_sub 入轨2,族仍归 dental_sub;
+            # HCT/BMT 为移植程序类,归 transplant 族
+            "SCAP": "dental_sub", "HCT": "transplant", "BMT": "transplant"}
 
 # ---------------------------------------------------------------- 守卫(bare 层)
 # s0 四守卫 import + s13 ACRO_FALSE 五模式 import;MSC 学位守卫按意图重写(见模块 docstring)
@@ -104,6 +111,10 @@ BARE_GUARDS = {
     "CSC": [S0.CSC_GUARD, GUARD_CSC_CALC],
     "HSC": [GUARD_HSC_STELLATE, S13.HSC_LIVER],
     "EPC": [GUARD_EPC_CARE, S13.EPC_BUILD],
+    # v3.3 轨2 新增(R7):SCAP 守 SREBP 蛋白撞名(v3.0 腿1 FP 已录模式);
+    # HCT/BMT 无附加守卫——本层 STEM_CTX 共现要求已拦已知假模式
+    "SCAP": [re.compile(r"\bSREBP\b", re.I)],
+    "HCT": [], "BMT": [],
 }
 
 # ---------------------------------------------------------------- plus 臂派生
@@ -217,14 +228,30 @@ def extract_one(text: str) -> dict[str, set]:
 
 # ---------------------------------------------------------------- 门 G-S23-1 词表一致
 def gate_vocab_consistency() -> dict:
-    a = json.loads(F_V31.read_text(encoding="utf-8"))
-    b = json.loads(F_V32.read_text(encoding="utf-8"))
+    # 重筛模式(2026-08-11):零漂移门(v3.1↔v3.2)退役为登记差分门——现行冻结
+    # 词表 v3.3 与 v3.2 的类型相关键差异必须恰等于 R7 登记的三项修订,不多不少。
+    a = json.loads(F_V32.read_text(encoding="utf-8"))
+    b = json.loads(F_V33.read_text(encoding="utf-8"))
+    expected = {("T0", "dental_sub"): {"add": set(), "del": {"SCAP"}},
+                ("T0", "transplant"): {"add": {"hematopoietic cell transplant",
+                                               "hematopoietic cell transplantation"},
+                                       "del": set()},
+                ("T0_acro_case_sensitive", "TIC"): {"add": {"TIC", "TICs"},
+                                                    "del": set()}}
     keys = ["T0", "T0_acro_case_sensitive", "T0_multilingual"]
-    same = all(a[k] == b[k] for k in keys)
-    extra = sorted(set(b) - set(a))
-    return {"pass": bool(same), "keys_compared": keys,
-            "v32_extra_keys": extra,
-            "note": "v3.2=v3.1+enrichment_flags(07-24 治理注记);类型相关键零漂移"}
+    diff = {}
+    for k in keys:
+        ka, kb = a.get(k, {}), b.get(k, {})
+        for g in sorted(set(ka) | set(kb)):
+            ga, gb = set(ka.get(g, [])), set(kb.get(g, []))
+            if ga != gb:
+                diff[(k, g)] = {"add": gb - ga, "del": ga - gb}
+    return {"pass": bool(diff == expected), "mode": "registered_delta(v3.2→v3.3,R7)",
+            "expected": {f"{k}|{g}": {"add": sorted(v["add"]), "del": sorted(v["del"])}
+                         for (k, g), v in expected.items()},
+            "actual": {f"{k}|{g}": {"add": sorted(v["add"]), "del": sorted(v["del"])}
+                       for (k, g), v in diff.items()},
+            "note": "差异恰=R7 登记三项(SCAP 出 dental_sub/HCT 入 transplant/TIC 入大小写轨)方过"}
 
 
 # ---------------------------------------------------------------- 门 G-S23-2 单测
@@ -322,8 +349,8 @@ def main() -> int:
 
     print("[S23] 门 G-S23-1 词表一致...", flush=True)
     g1 = gate_vocab_consistency()
-    print(f"  {'[OK]' if g1['pass'] else '[FAIL]'} keys={g1['keys_compared']} "
-          f"v32_extra={g1['v32_extra_keys']}", flush=True)
+    print(f"  {'[OK]' if g1['pass'] else '[FAIL]'} mode={g1['mode']} "
+          f"actual={g1['actual']}", flush=True)
 
     print("[S23] 门 G-S23-2 单测...", flush=True)
     g2 = gate_unit_tests()
@@ -427,7 +454,11 @@ def main() -> int:
           "rows_eq_s20": bool(len(out) == len(s20)),
           "rid_1to1": bool(out["record_id"].tolist() == s20["record_id"].tolist()),
           "no_nan_fams": bool(out["fams"].notna().all())}
-    g4["pass"] = bool(g4["rows"] == 116_840 and g4["rows_eq_s20"] and g4["rid_1to1"])
+    # 重筛模式(2026-08-11):v3.0 硬编码行数(116,840)退役为 baseline 信息块,
+    # 断言只保留结构性门(与 s13 同规,4e6768b 先例);v3.3 预期 116,896。
+    g4["baseline_v30_rows"] = 116_840
+    g4["delta_vs_v30"] = g4["rows"] - 116_840
+    g4["pass"] = bool(g4["rows_eq_s20"] and g4["rid_1to1"] and g4["no_nan_fams"])
     print(f"  {'[OK]' if g4['pass'] else '[FAIL]'} 闭合 rows={g4['rows']:,}", flush=True)
 
     # ---------------- 计数 ----------------

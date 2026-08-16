@@ -11,8 +11,9 @@ v2(2026-07-27,round-1 完成后补)——对齐指南「重测:首标 ≥14 天�
   距今天数/retest 解冻日;冻结后 round-1 只读(解冻须输入确认,留痕);
 - retest 模式:前 100 条(L1-0001..0100),独立 store,round-1 答案隐去;
   门禁=冻结满 14 天,不足可强制进入(confirm 留痕 retestOverride);
-- 导出:main 模式 schema 不变(precision_400_annotation_export.csv);
-  retest 模式 pid 加 -r2 后缀(precision_400_annotation_export_retest.csv);
+- 导出:main 模式 schema 不变(文件名带战役后缀,如 v33:precision_400_annotation_export_v33.csv);
+  retest 模式 pid 加 -r2 后缀(precision_400_annotation_export_retest_v33.csv);
+  localStorage 存槽键=precision400_<战役>_<样本指纹8位>,跨版本/跨样本零串槽;
 - 导入:通用 CSV 解析,向后兼容 v1 导出;-r2 行进 retest store;
 - state v2 {v,annotator,rows,retest,frozenAt,retestOverride,ui},
   v1 平铺格式自动迁移(用户浏览器内已完成 400 条不丢)。
@@ -20,11 +21,21 @@ v2(2026-07-27,round-1 完成后补)——对齐指南「重测:首标 ≥14 天�
 产物:output/gate_samples/precision_400_annotation_tool.html
 回归:qc/_l1tool_regression.js"""
 import os, json, re
+import hashlib
 import pandas as pd
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GS = os.path.join(BASE, 'output', 'gate_samples')
 df = pd.read_csv(os.path.join(GS, 'precision_400.csv'), dtype=str).fillna('')
+
+# 存槽/导出文件名隔离(2026-08-11 重筛教训):file:// 在浏览器中视同源,
+# 不同版本工具共用 localStorage 键会互相串答(答案按 pid 存,样本不同则错配
+# 且破坏盲标)。CAMPAIGN 显式战役标签 + 样本指纹双保险(忘改标签指纹仍隔离)。
+CAMPAIGN = 'v33'
+FP = hashlib.sha256('|'.join(sorted(df.record_id.astype(str))).encode()).hexdigest()[:8]
+LSKEY = f'precision400_{CAMPAIGN}_{FP}'
+EXPORT_MAIN = f'precision_400_annotation_export_{CAMPAIGN}.csv'
+EXPORT_RETEST = f'precision_400_annotation_export_retest_{CAMPAIGN}.csv'
 
 SC_PHRASE = re.compile(r'\bstem[ -]?cell|pluripotent', re.I)   # 与 s0_screening 同规
 
@@ -159,7 +170,7 @@ HTML = """<!DOCTYPE html>
 <script>
 const ITEMS = __ITEMS__;
 const RETEST = ITEMS.slice(0, 100);          // 指南:前 100 条重标
-const LS = 'precision400_v1';
+const LS = '__LSKEY__';
 function fresh(){ return {v:2, annotator:'', rows:{}, retest:{},
                           frozenAt:null, retestOverride:false, ui:null}; }
 function loadState(){
@@ -363,8 +374,8 @@ $('btnExport').onclick=()=>{
   const csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\\n');
   const blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-  a.download=isR? 'precision_400_annotation_export_retest.csv'
-                : 'precision_400_annotation_export.csv';
+  a.download=isR? '__EXPORT_RETEST__'
+                : '__EXPORT_MAIN__';
   a.click();
   const badFalse=list.filter(it=>{const e=st[it.pid];return e?.label==='false'&&!(e.notes||'').trim();}).length;
   const badTrue=list.filter(it=>{const e=st[it.pid];return e?.label==='true'&&(!e.type||e.type==='不适用');}).length;
@@ -387,6 +398,9 @@ render();
 """
 
 html = HTML.replace('__ITEMS__', json.dumps(items, ensure_ascii=False))
+html = (html.replace('__LSKEY__', LSKEY)
+            .replace('__EXPORT_MAIN__', EXPORT_MAIN)
+            .replace('__EXPORT_RETEST__', EXPORT_RETEST))
 assert 'llm_' not in html.lower(), 'LLM 字段泄漏检查失败'
 out = os.path.join(GS, 'precision_400_annotation_tool.html')
 with open(out, 'w', encoding='utf-8') as f:

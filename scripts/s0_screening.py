@@ -9,8 +9,16 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent   # 仓库根(克隆目录)
-VOCAB = json.load(open(ROOT / 'vocab' / 'vocab_v3.2_2026-07-24.json', encoding='utf-8'))
+VOCAB = json.load(open(ROOT / 'vocab' / 'vocab_v3.3_2026-08-10.json', encoding='utf-8'))
+# v3.3 切换(2026-08-10,重筛协议 R6):v3.1(07-23)/v3.2(07-24)为 v3.0 生产冻结件;
+# v3.3=六项守卫修订(见词表 v33_guard_amendments),2026-08-10 已冻结(锚单测 53/53)。
 SRC = os.environ.get('STEM_CELL_SOURCES', r'D:\education\sources')  # sources 正本库根(归档复现:设环境变量指向 DOI-2 解包目录)
+# CORDIS 勘误补丁(筛选稿 v3.0 §9 第5条a,R6 登记,同时间点应用):11 行 MSCA-IF/WF 官方转储字段左移
+# (startDate 位=真 totalCost、totalCost 位=masterCall、ecMaxContribution 位=签名日期)。
+# 修复值取自 sources 登记件(剥离版);fy 取签名年(注 imputed),金额取修复值。
+ERRATA_PATH = os.path.join(SRC, r'cordis\annotations\field_shift_errata_11.json')
+ERRATA = {e['record_id']: e for e in
+          json.load(open(ERRATA_PATH, encoding='utf-8'))['source_errata']}
 OUT_D = str(ROOT / 'data')
 OUT_R = str(ROOT / 'output' / 'reports')
 OUT_G = str(ROOT / 'output' / 'gate_samples')
@@ -36,8 +44,15 @@ T1_DIRECT = union_re(VOCAB['T1']['functional'] + VOCAB['T1']['progenitor'] + VOC
 T1_REPROG = union_re(VOCAB['T1']['reprogramming'])
 T2_RE = union_re(VOCAB['T2'])
 STEM_CTX = re.compile(r'stem|pluripotent|progenitor|haematopoietic|hematopoietic|mesenchymal|regenerative|transplant|marrow', re.I)
-METAB_REPROG = re.compile(r'metabolic reprogramming', re.I)
-EXCL_RED = union_re(VOCAB['exclusions']['plant'] + VOCAB['exclusions']['supplier'])
+# 裁定①(2026-08-10):reprog 标题命中须共现干词语境词(SC_PHRASE∪stemness);
+# 旧 STEM_CTX 过宽(mesenchymal 单独即过,EMT 误中 L1-0350)弃用于此支,METAB_REPROG 反卫冗余删除。
+REPROG_CTX = re.compile(r'\bstem[ -]?cell|pluripotent|stemness', re.I)
+# 裁定②(2026-08-10):红线域分解——植物+供应商词无条件排除;微生物 6 词在标题有
+# 干词命中(T0/acro/多语)时豁免(EXCL_RED_MICRO,见 classify 红分支)。
+EXCL_RED_HARD = union_re(VOCAB['exclusions']['plant'] + VOCAB['exclusions']['supplier'])
+EXCL_RED_MICRO = union_re(VOCAB['exclusions']['microbe_exemptible'])
+EXCL_RED = union_re(VOCAB['exclusions']['plant'] + VOCAB['exclusions']['supplier']
+                    + VOCAB['exclusions']['microbe_exemptible'])  # 兼容别名(锚单测等)
 EXCL_BRAIN = union_re(VOCAB['exclusions']['brainstem'])
 EXCL_STEMED = union_re(VOCAB['exclusions']['stem_education'], ci=False)
 EXCL_NSCLC = union_re(VOCAB['exclusions']['nsclc'])
@@ -48,7 +63,10 @@ PROG_PREC = re.compile(r'progenitor|precursor', re.I)
 MSC_GUARD = re.compile(r'\bMSc\b|master of science', re.I)
 ESC_GUARD = re.compile(r'European Society of Cardiology', re.I)
 CSC_GUARD = re.compile(r'cervical spinal cord', re.I)
-BARE_ACRO = {k: re.compile(rf'\b{k}s?\b') for k in ['MSC', 'HSC', 'NSC', 'ESC', 'CSC', 'EPC']}
+BARE_ACRO = {k: re.compile(rf'\b{k}s?\b') for k in VOCAB['acronym_track2_bare']}
+# 轨2 单源化(2026-08-10):键表改读词表 acronym_track2_bare(基形,复数由 s? 派生),
+# 新增 SCAP/HCT/BMT 入轨2(通道级确认);NSC 化合物号守卫(07-26 登记)入下方裸缩写支。
+NSC_COMPOUND = re.compile(r'\bNSC[-\s#]*[\dX]')
 SC_PHRASE = re.compile(r'\bstem[ -]?cell|pluripotent', re.I)
 RCDC_STEM = re.compile(r'Stem Cell Research', re.I)
 LOW_SPEC = re.compile(r'organoid|cell therap|regenerative medicine|tissue engineering', re.I)
@@ -58,7 +76,7 @@ LOW_SPEC = re.compile(r'organoid|cell therap|regenerative medicine|tissue engine
 # 与方案 v2「锚匹配一律词组级」一致;裸 regenerative(6)/bare stem(1)边界命中一并
 # 降级,终审归 v3.1 登记。注意:现有产物(s0_corpus/screening_set/d1 样本)系修复前
 # 生成,冻结至 v3.1 重筛再生。探针:cache/_topic_a_substring_probe.py
-TOPIC_A = re.compile(r'stem|regenerative|cell therap|organoid', re.I)  # Phase C 复现(08-13 实证裁定):回退 07-25 修复,用生产日子串版(上方注释所记原版);依据=变体重算全命中归档向量(cordis_trackA_total 2,698、S13 topic_purged 1,857 等,_diag/result_guarded_substr.json)
+TOPIC_A = re.compile(r'\bstem[ -]?cell|stemness|pluripotent|regenerative medicine|cell therap|organoid', re.I)
 NONASCII = re.compile(r'[^\x00-\x7f]')
 TIER1_ACT = set(VOCAB['tier1_activity_codes_nih'])
 
@@ -93,8 +111,8 @@ def cordis_tier(scheme):
 # ---------------------------------------------------------------- S0 装配
 def build_corpus():
     recs = []
-    for d, era_fn in [(os.path.join('nih', 'reporter_universe_2014_2016', '*.jsonl'), 'e14_16'),
-                      (os.path.join('nih', 'reporter_universe_2017_2026', '*.jsonl'), 'e17_26')]:
+    for d, era_fn in [(r'nih\reporter_universe_2014_2016\*.jsonl', 'e14_16'),
+                      (r'nih\reporter_universe_2017_2026\*.jsonl', 'e17_26')]:
         seen = set()
         for f in glob.glob(os.path.join(SRC, d)):
             with open(f, encoding='utf-8') as fh:
@@ -112,7 +130,7 @@ def build_corpus():
                                  r.get('terms') or '', r.get('spending_categories_desc') or '',
                                  '', '', 0.0, float(r.get('award_amount') or 0),
                                  core_num(r.get('project_num') or '')))
-    with open(os.path.join(SRC, 'nih', 'backfill_applid_24fields', 'cit_2014_2021.jsonl'), encoding='utf-8') as fh:
+    with open(os.path.join(SRC, r'nih\backfill_applid_24fields\cit_2014_2021.jsonl'), encoding='utf-8') as fh:
         for line in fh:
             r = json.loads(line)
             fy = int(r['fiscal_year'])
@@ -124,27 +142,35 @@ def build_corpus():
                          float(r.get('award_amount') or 0), core_num(r.get('project_num') or '')))
     # CORDIS
     esc_map = {}
-    for p in [os.path.join('cordis', 'h2020_extracted', 'euroSciVoc.csv'), os.path.join('cordis', 'horizon_extracted', 'euroSciVoc.csv')]:
+    for p in [r'cordis\h2020_extracted\euroSciVoc.csv', r'cordis\horizon_extracted\euroSciVoc.csv']:
         for row in csv.DictReader(open(os.path.join(SRC, p), encoding='utf-8', errors='replace', newline=''), delimiter=';'):
             esc_map.setdefault(row['projectID'], set()).add(row['euroSciVocCode'])
     topic_map = {}
-    for p in [os.path.join('cordis', 'h2020_extracted', 'topics.csv'), os.path.join('cordis', 'horizon_extracted', 'topics.csv')]:
+    for p in [r'cordis\h2020_extracted\topics.csv', r'cordis\horizon_extracted\topics.csv']:
         for row in csv.DictReader(open(os.path.join(SRC, p), encoding='utf-8', errors='replace', newline=''), delimiter=';'):
             topic_map[row['projectID']] = (row.get('topic') or '', row.get('title') or '')
-    for p in [os.path.join('cordis', 'h2020_extracted', 'project.csv'), os.path.join('cordis', 'horizon_extracted', 'project.csv')]:
+    for p in [r'cordis\h2020_extracted\project.csv', r'cordis\horizon_extracted\project.csv']:
         for r in csv.DictReader(open(os.path.join(SRC, p), encoding='utf-8', errors='replace', newline=''), delimiter=';'):
             pid = r['id']
             codes = esc_map.get(pid, set())
             tcode, ttitle = topic_map.get(pid, ('', ''))
-            fy = int((r.get('startDate') or '0000')[:4] or 0)
+            if pid in ERRATA:   # 勘误补丁:字段左移行,fy 取签名年(imputed),金额取修复值
+                e = ERRATA[pid]
+                fy = int(e['repair_ecSignatureDate'][:4])
+                total_cost = float(e['repair_totalCost_eur'])
+                ec_max = float(e['repair_ecMaxContribution_eur'])
+            else:
+                fy = int((r.get('startDate') or '0000')[:4] or 0)
+                total_cost = num(r.get('totalCost'))
+                ec_max = num(r.get('ecMaxContribution'))
             fp = (r.get('frameworkProgramme') or '').upper()
             era_c = 'HE' if fp.startswith('HORIZON') else 'H2020'  # 12 条误植 call 码记录按前缀归位
             recs.append((pid, 'CORDIS', fy, era_c,
                          (r.get('fundingScheme') or ''), '', cordis_tier(r.get('fundingScheme')),
                          (r.get('title') or '').strip(),
                          r.get('keywords') or '', '',
-                         ';'.join(sorted(codes)), ttitle, num(r.get('totalCost')),
-                         num(r.get('ecMaxContribution')), pid))
+                         ';'.join(sorted(codes)), ttitle, total_cost,
+                         ec_max, pid))
     cols = ['record_id', 'system', 'fy', 'era', 'ic', 'activity', 'tier', 'title',
             'anchor_text', 'rcdc', 'escv_codes', 'topic_title', 'total_cost', 'award', 'project_key']
     df = pd.DataFrame(recs, columns=cols)
@@ -153,7 +179,7 @@ def build_corpus():
     return df
 
 # ---------------------------------------------------------------- S1+S2 词法
-def classify(df):
+def classify(df, write_path=None):   # write_path=None=只算不写(默认安全);主流程显式传 s12 路径
     n = len(df)
     out = {k: np.zeros(n, dtype=bool) for k in
            ['hit_t0', 'hit_acro1', 'hit_ml', 'hit_t1', 'hit_t2', 'hit_bare_acro',
@@ -164,12 +190,16 @@ def classify(df):
     for i, t in enumerate(df['title'].values):
         tt = ' '.join(str(t).split())
         if not tt: continue
-        red = EXCL_RED.search(tt)
+        red = EXCL_RED_HARD.search(tt)
+        red_micro = EXCL_RED_MICRO.search(tt)
         t0 = [g for g, p in T0_GROUPS.items() if p.search(tt)]
         ac = [g for g, p in T0_ACRO.items() if p.search(tt)]
         ml = [l for l, p in T0_ML.items() if p.search(tt)]
         if red:
             out['excl_red'][i] = True; excl_rule[i] = 'red:' + red.group(0)[:30]
+            continue
+        if red_micro and not (t0 or ac or ml):   # 裁定②:微生物词×干词共现豁免
+            out['excl_red'][i] = True; excl_rule[i] = 'red_micro:' + red_micro.group(0)[:30]
             continue
         other = None
         for p, nm in [(EXCL_BRAIN, 'brainstem'), (EXCL_STEMED, 'stem_edu'), (EXCL_NSCLC, 'nsclc'),
@@ -189,7 +219,7 @@ def classify(df):
         t1 = False
         if T1_CTX_NEED.search(tt) and STEM_CTX.search(tt): t1 = True
         elif T1_DIRECT.search(tt): t1 = True
-        elif T1_REPROG.search(tt) and STEM_CTX.search(tt) and not METAB_REPROG.search(tt): t1 = True  # Phase C 复现(08-13 更正):生产语义=守卫版。变体重算全命中归档(hit_t1 551、NIH captured 12,941、hit_t2 4,104、层账 13,949/100,175/4,608/873,646);08-10 恢复稿的 bare 结论系误判——L1 三人组均中 STEM_CTX 子串(mesenchymal 词面、Systems/systemic 含 stem),守卫版下同入 core,与生产一致;正本 08-10 恢复 s12 的 hit_t1/hit_classes 列(2,586)为潜在勘误项,待用户裁定
+        elif T1_REPROG.search(tt) and REPROG_CTX.search(tt): t1 = True   # 裁定①:标题须共现干语境
         if t1:
             out['hit_t1'][i] = True; t0_cls[i] = 'T1'
             continue
@@ -198,7 +228,7 @@ def classify(df):
             ok = True
             if 'MSC' in bare and MSC_GUARD.search(tt): ok = False
             if 'ESC' in bare and ESC_GUARD.search(tt): ok = False
-            if 'NSC' in bare and EXCL_NSCLC.search(tt): ok = False
+            if 'NSC' in bare and (EXCL_NSCLC.search(tt) or NSC_COMPOUND.search(tt)): ok = False
             if 'CSC' in bare and CSC_GUARD.search(tt): ok = False
             if ok:
                 out['hit_bare_acro'][i] = True; t0_cls[i] = 'bare:' + ';'.join(bare)
@@ -213,7 +243,8 @@ def classify(df):
     df['excl_red'] = out['excl_red']; df['excl_other'] = out['excl_other']
     df['conflict'] = out['conflict']; df['nonascii'] = out['nonascii']
     df['hit_classes'] = t0_cls; df['excl_rule'] = excl_rule
-    df.to_parquet(os.path.join(OUT_D, 's12_lexical.parquet'), engine='fastparquet', index=False)
+    if write_path is not None:   # 2026-08-10 事故修复:写盘从 classify 内移出为显式参数——
+        df.to_parquet(write_path, engine='fastparquet', index=False)  # 此前任何试探性调用 classify 都会覆盖生产件
     log(f'S1+S2 词法: T0 {int(df.hit_t0.sum()):,} acro1 {int(df.hit_acro1.sum()):,} ml {int(df.hit_ml.sum()):,} '
         f'T1 {int(df.hit_t1.sum()):,} T2 {int(df.hit_t2.sum()):,} bare {int(df.hit_bare_acro.sum()):,} '
         f'排除red {int(df.excl_red.sum()):,} 排除other {int(df.excl_other.sum()):,} 冲突 {int(df.conflict.sum()):,}')
@@ -241,7 +272,7 @@ def anchors_abstract(df):
     log(f'S3 摘要旗标:待扫 NIH 记录 {len(need):,}')
     abs_hit = set()
     for sub in ['abstracts_2014_2016', 'abstracts_2017_2026']:
-        for f in glob.glob(os.path.join(SRC, 'nih', 'backfill_applid_24fields', sub, 'batch_*.jsonl')):
+        for f in glob.glob(os.path.join(SRC, r'nih\backfill_applid_24fields', sub, 'batch_*.jsonl')):
             with open(f, encoding='utf-8') as fh:
                 for line in fh:
                     r = json.loads(line)
@@ -249,7 +280,7 @@ def anchors_abstract(df):
                     if a in need and SC_PHRASE.search(r.get('abstract_text') or ''):
                         abs_hit.add(a)
     obj_hit = set()
-    for p in [os.path.join('cordis', 'h2020_extracted', 'project.csv'), os.path.join('cordis', 'horizon_extracted', 'project.csv')]:
+    for p in [r'cordis\h2020_extracted\project.csv', r'cordis\horizon_extracted\project.csv']:
         for r in csv.DictReader(open(os.path.join(SRC, p), encoding='utf-8', errors='replace', newline=''), delimiter=';'):
             if SC_PHRASE.search(r.get('objective') or ''):
                 obj_hit.add(r['id'])
@@ -290,6 +321,9 @@ def report(df):
                'cordis_trackA_captured_by_title': int((df.anchorA & (df.system == 'CORDIS') & (df.hit_t0 | df.hit_acro1 | df.hit_ml | df.hit_t1)).sum()),
                'cordis_trackA_total': int((df.anchorA & (df.system == 'CORDIS')).sum())},
            'abstract_channel': {'out_with_abstract_hit': int(((df.cohort_layer == 'out') & df.abstract_hit).sum())},
+           'cordis_errata_11': {'applied': True, 'n': len(ERRATA),
+                                'rule': 'fy=repair_ecSignatureDate 年(imputed);total_cost/ecMaxContribution=修复值',
+                                'source': 'sources/cordis/annotations/field_shift_errata_11.json'},
            'nonascii_candidates': int(df.nonascii.sum())}
     json.dump(rep, open(os.path.join(OUT_R, 'screening_report.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1, default=str)
@@ -330,7 +364,7 @@ if __name__ == '__main__':
         df = pd.read_parquet(os.path.join(OUT_D, 's12_lexical.parquet'), engine='fastparquet')
         log('S1+S2 复用')
     else:
-        df = classify(df); done('s12.done')
+        df = classify(df, write_path=os.path.join(OUT_D, 's12_lexical.parquet')); done('s12.done')
     if has('s3.done'):
         df = pd.read_parquet(os.path.join(OUT_D, 'screening_set.parquet'), engine='fastparquet')
         log('S3 复用')

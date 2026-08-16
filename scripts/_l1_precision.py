@@ -5,15 +5,23 @@
      output/gate_samples/precision_400.csv(标题/锚,FALSE 归因用)
 口径:borderline 含/剔双口径;Wilson 95% CI;交叉验证=L3 点估计与 CI 是否落在人标 CI 内。
 FALSE 归因仅作 v3.1 词表回写的描述性素材(不重裁人标)。"""
-import json, math, os
+import json, math, os, sys
 import pandas as pd
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GS = os.path.join(BASE, 'output', 'gate_samples')
 
-exp = pd.read_csv(os.path.join(GS, 'precision_400_annotation_export.csv'), dtype=str).fillna('')
-src = pd.read_csv(os.path.join(GS, 'precision_400.csv'), dtype=str).fillna('')
-lca = json.load(open(os.path.join(BASE, 'output', 'reports', 'lca_report.json'), encoding='utf-8'))
+# argv 覆盖(可选):[export_csv, sample_csv, lca_json, out_json, campaign_tag]
+# 默认=v3.0 正典路径(行为不变);v3.3 腿1′ 见仓外 R8 登记件⑤。
+EXP = sys.argv[1] if len(sys.argv) > 1 else os.path.join(GS, 'precision_400_annotation_export.csv')
+SMP = sys.argv[2] if len(sys.argv) > 2 else os.path.join(GS, 'precision_400.csv')
+LCAP = sys.argv[3] if len(sys.argv) > 3 else os.path.join(BASE, 'output', 'reports', 'lca_report.json')
+OUTP = sys.argv[4] if len(sys.argv) > 4 else os.path.join(BASE, 'output', 'reports', 'l1_precision_report.json')
+TAG = sys.argv[5] if len(sys.argv) > 5 else 'v3.0'
+
+exp = pd.read_csv(EXP, dtype=str).fillna('')
+src = pd.read_csv(SMP, dtype=str).fillna('')
+lca = json.load(open(LCAP, encoding='utf-8'))
 
 # ---- QC ----
 n = len(exp)
@@ -67,8 +75,24 @@ for _, r in m.iterrows():
                  'notes': r['notes']})
 
 # ---- 落报告 ----
+if TAG == 'v3.0':
+    fa_block = {
+        'TIC_case_guard(added_v3.1, tic disorder 误中)': ['L1-0025', 'L1-0032', 'L1-0364'],
+        'reprogramming_T1_context_guard(代谢/EMT/血管重编程)': ['L1-0137', 'L1-0221', 'L1-0350'],
+        'SCAP_bare_acronym(dental_sub T0 直中未走双轨轨2)': ['L1-0374']}
+    created = '2026-07-27'
+    xv_note = ('两 CI 恰不相交(间隙 0.001),但 L3 CI 仅含 bootstrap 不确定性'
+               '(不含 M0/M2 结构敏感性),量级一致且 L3 方向保守(预注册偏好方向),'
+               '判定=收敛通过不阻断;FALSE 7/7 机械可归因回写 v3.1 词表治理')
+else:
+    fa_block = ({'note': f'{TAG} 零 FALSE,无词表回授事项'} if n_false == 0 else
+                {'unclassified': [r['pid'] for _, r in f7.iterrows()]})
+    created = pd.Timestamp.now().isoformat()
+    xv_note = (f'L3 点估计在人标 Wilson CI 内={in_h};两 CI 相交={overlap};'
+               f'方向=L3 较人标保守(差 {p_ex - l3_pt:+.4f}),与 v3.0 同向;'
+               f'按敏感性层呈报(禁与腿1 作同量两测)')
 rep = {
-    'created': '2026-07-27', 'round': 1, 'n': n,
+    'created': created, 'campaign': TAG, 'round': 1, 'n': n,
     'labels': {'true': n_true, 'false': n_false, 'borderline': n_bor},
     'precision_excl_borderline': {'point': round(p_ex, 4), 'wilson95': [round(lo_ex, 4), round(hi_ex, 4)]},
     'l3_g1_posterior': {'post_sum': s, 'group_n': N, 'point': round(l3_pt, 4),
@@ -76,32 +100,12 @@ rep = {
     'cross_validation': {
         'point_diff_human_minus_l3': round(p_ex - l3_pt, 4),
         'l3_point_in_human_wilson': bool(in_h), 'ci_overlap': bool(overlap),
-        'note': ('两 CI 恰不相交(间隙 0.001),但 L3 CI 仅含 bootstrap 不确定性'
-                 '(不含 M0/M2 结构敏感性),量级一致且 L3 方向保守(预注册偏好方向),'
-                 '判定=收敛通过不阻断;FALSE 7/7 机械可归因回写 v3.1 词表治理')},
-    'false_attribution_vocab_feedback': {
-        'TIC_case_guard(added_v3.1, tic disorder 误中)': ['L1-0025', 'L1-0032', 'L1-0364'],
-        'reprogramming_T1_context_guard(代谢/EMT/血管重编程)': ['L1-0137', 'L1-0221', 'L1-0350'],
-        'SCAP_bare_acronym(dental_sub T0 直中未走双轨轨2)': ['L1-0374']},
-    'retest': '≥14 天前 100 条重标 → intra-annotator κ(脚本待写)',
-    'record_level_convergence': {
-        'date': '2026-07-27',
-        'type': '记录级收敛效度(与格级交叉验证互补)',
-        'method': '腿1 人标 FALSE 7 条 × S19 era_post_s19.parquet post_M1_era',
-        'result': {
-            'TIC(L1-0025/0032/0364)': [5.4e-05, 7.2e-05, 7.2e-05],
-            'reprogramming(L1-0137/0221/0350)': [5.4e-05, 5.4e-05, 7.2e-05],
-            'SCAP(L1-0374)': [0.0838],
-        },
-        'g1_reference': {'post_q10': 0.9985, 'post_q50': 1.0},
-        'consistency': '7/7 人标 FALSE ↔ L3 后验 ~0(最高 0.084,远低于 G1 q10=0.9985),'
-                       '一致率 100%',
-        'meaning': 'L3 机器有效性在记录级独立复现人标发现;S2/S3 加权层中 7 条已实质归零'
-                   '(混入防护=权重机制,非点名清除;手工清除违 v3.0 机械组籍纪律且留 ~237 条'
-                   '同类未清=伪干净)',
-    },
+        'note': xv_note},
+    'false_attribution_vocab_feedback': fa_block,
+    'retest': ('≥14 天前 100 条重标 → intra-annotator κ(脚本待写)' if TAG == 'v3.0' else
+               '≥14 天前 100 条重标 → κ(_l1_retest_kappa.py --retest *_retest_v33.csv)'),
 }
-out = os.path.join(BASE, 'output', 'reports', 'l1_precision_report.json')
+out = OUTP
 with open(out, 'w', encoding='utf-8') as f:
     json.dump(rep, f, ensure_ascii=False, indent=1)
 print('\nwritten:', out)

@@ -1,6 +1,6 @@
 // 腿1 precision_400 标注工具 DOM 交互回归(2026-07-27 v2;沿用 _d1tool_regression.js 桩法)
 // v2 新增:冻结计时 / retest 模式(≥14 天门禁、首标隐去、独立 store、-r2 导出)/ v1 迁移
-// 用法:node cache/_l1tool_regression.js
+// 用法:node qc/_l1tool_regression.js(须于仓库根目录运行:以相对路径读 output/gate_samples/precision_400_annotation_tool.html)
 const fs = require('fs');
 const lsMap = new Map();
 function makeEl(id) {
@@ -29,6 +29,8 @@ global.prompt = () => '解冻';
 global.alert = () => {};
 
 const html = fs.readFileSync('output/gate_samples/precision_400_annotation_tool.html','utf8');
+const LSKEY = (html.match(/const LS = '([^']+)'/) || [])[1];
+if (!LSKEY) throw new Error('HTML 中未找到 const LS 存槽键');
 const js = html.match(/<script>([\s\S]*)<\/script>/)[1];
 let pass = 0, fail = 0;
 function chk(name, cond){ cond ? pass++ : fail++; console.log((cond?'PASS':'FAIL')+' | '+name); }
@@ -51,7 +53,7 @@ chk('05 锚信息首行为锚相关词/提示', /锚相关词|官方词表未检
 elements.bTrue.click();            // 条1 TRUE → 前进条2
 chk('06 TRUE 后进度 1/400', elements.progAll.innerHTML.includes('<b>1</b>'));
 chk('07 TRUE 后前进到第 2 条', T.idx === 1 && elements.titleBox.textContent !== firstTitle);
-chk('08 localStorage 已写入 true', (lsMap.get('precision400_v1')||'').includes('"true"'));
+chk('08 localStorage 已写入 true', (lsMap.get(LSKEY)||'').includes('"true"'));
 
 elements.bFalse.click();           // 条2 FALSE(stemType 空)→ 自动「不适用」
 // 点击后已前进到条3,可见控件被 render 重置;自动置值须断言存态非可见控件
@@ -147,7 +149,7 @@ T.enterRetest();
 chk('37 ≥14 天免确认直进 retest', T.mode === 'retest' && T.S.retestOverride === false);
 
 // ---------- v2:v1 平铺格式迁移 ----------
-lsMap.set('precision400_v1', JSON.stringify({
+lsMap.set(LSKEY, JSON.stringify({
   'L1-0007': {label:'false', type:'不适用', notes:'植物'},
   'L1-0008': {label:'true', type:'HSC', notes:''}
 }));

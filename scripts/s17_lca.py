@@ -16,7 +16,10 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.environ.get('STEM_CELL_SOURCES', r'D:\education\sources')  # sources 正本库根(归档复现:设环境变量指向 DOI-2 解包目录)
 RPT = os.path.join(BASE, 'output', 'reports')
 CACHE = os.path.join(BASE, 'cache')
-VOCAB = json.load(open(os.path.join(BASE, 'vocab', 'vocab_v3.1_2026-07-23.json'), encoding='utf-8'))
+VOCAB = json.load(open(os.path.join(BASE, 'vocab', 'vocab_v3.3_2026-08-10.json'), encoding='utf-8'))
+# 重筛(2026-08-11,rescreen 分支):v3.1→v3.3 冻结词表;title 检验=T0_PHRASE∪T0_ML,
+# v3.3 的 T0 增补(hematopoietic cell transplant 等)由此进入检验——协议 §9.5 第一接触面。
+# 未变通道(terms/rcdc/abstract/escv/topic 正则不随词表)Se/Sp 逐对呈报=仪器稳定性检验。
 SEED = 20260726
 def log(m): print(f'[{time.strftime("%H:%M:%S")}] {m}', flush=True)
 
