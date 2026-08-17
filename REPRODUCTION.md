@@ -146,7 +146,7 @@ python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30 --force S0,S5,S13,S17,S1
 - 本分支**勿用裸 `run_all.py --fresh` 跑全链**:S31 仍对账 v3.0 正典 ledger,且
   S25/S26A/S26B/S28/S24/S29 属 v3.0 冻结段(由 S31′ 标 v3.0-inherited)。
   最终一键(2026-08-17 已开放):
-  `python prepare.py && python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30,S18BPRIME,S31PRIME --force S0,S5,S13,S17,S19,S20,S21,S30,S18BPRIME,S31PRIME`
+  `python prepare.py && python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30,S18D,S31B --force S0,S5,S13,S17,S19,S20,S21,S30,S18D,S31B`
 - S30 读取 v3.0 冻结基线:草稿期默认取本机旧主仓,归档/冷启动复现须设置
   `STEM_CELL_V30_ROOT` 指向 DOI-3 提供的冻结 v3.0 基线目录(五份 report JSON +
   era_post_s19/screening_set/screening_groups_v3/s0_corpus 四件 parquet + vocab_v3.1)。
@@ -156,6 +156,6 @@ python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30 --force S0,S5,S13,S17,S1
   用冻结 400 人标对 v3.3 机器分类重算精度(不重标);S18C′/retest_v33 删除。
   归因勘正:消费入 v3.3 六守卫的是 **round-1 精度战役(07-27)的 7 条 FALSE
   归因(TIC×3/reprog×3/SCAP×1)**,首轮重标 κ=1.0000 零不符仅证标签稳定、
-  无可消费之物。**S18B′/S31′/v3.3 ledger 三件前置已于 2026-08-17 落地**
-  (见 ERRATA E12;S31′ 实测 PASS)——κ 等待已消除且最终一键前置已齐。本分支
+  无可消费之物。**S18D/S31B/v3.3 ledger 三件前置已于 2026-08-17 落地**
+  (见 ERRATA E12;S31B 实测 PASS)——κ 等待已消除且最终一键前置已齐。本分支
   不打 master 的 `v2.0-p1-canon-20260815` 完结 tag 前均为 WIP。

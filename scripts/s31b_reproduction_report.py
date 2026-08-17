@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""S31′ 复现报告(v3.3 敏感性臂终步,2026-08-17 设)
+"""S31B 复现报告(v3.3 敏感性臂终步,2026-08-17 设;原拟名 S31′)
 
 两件事:①聚合 v3.3 链各步门布尔;②将各步新鲜产物与 qc/canonical_ledger_v33.json
 逐值对账;inherited 步(ledger 标 inherited=v3.0)以 v3.0 正典值对账并在
 chain_status 标记为 v3.0-inherited(不在本臂重跑,不判异常)。
-输出 output/reports/s31p_reproduction_report.json。
+输出 output/reports/s31b_reproduction_report.json。
 退出码:0=全过;1=有 FAIL。
 """
 import json
@@ -15,7 +15,7 @@ BASE = Path(__file__).resolve().parent.parent
 RPT = BASE / "output" / "reports"
 LEDGER = BASE / "qc" / "canonical_ledger_v33.json"
 STATE = BASE / "output" / "checkpoints" / "run_state.json"
-OUT = RPT / "s31p_reproduction_report.json"
+OUT = RPT / "s31b_reproduction_report.json"
 
 
 def resolve(d, dotted):
@@ -82,7 +82,7 @@ def main() -> int:
     if STATE.exists():
         st = json.loads(STATE.read_text(encoding='utf-8'))['steps']
         chain = {k: v.get('status') for k, v in st.items()
-                 if k not in ('S31', 'S31PRIME')}
+                 if k not in ('S31', 'S31B')}
         for k in inherited:
             if k in chain:
                 chain[k] = 'v3.0-inherited'
@@ -103,7 +103,7 @@ def main() -> int:
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding='utf-8')
     n_vals = sum(e['n_values'] for e in steps_out.values())
     n_gates = sum(len(e['gates']) for e in steps_out.values())
-    print(f"[S31′] {len(steps_out)} 步(其中 inherited {len(inherited)}),{n_gates} 门布尔,"
+    print(f"[S31B] {len(steps_out)} 步(其中 inherited {len(inherited)}),{n_gates} 门布尔,"
           f"{n_vals} 值对账;链状态异常 {len(not_ok)};总判 "
           f"{'PASS' if all_pass else 'FAIL'} → {OUT}")
     for k, e in steps_out.items():

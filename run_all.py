@@ -137,7 +137,7 @@ STEPS: list[Step] = [
     # ---- S18B/S18C 腿1 评分(2026-08-14 补链):人工标注冻结件(输入包播种)
     # → round-1 精度报告 → retest κ 回填;S24/S29/稿件的腿1数字源出此。
     # rescreen 分支(2026-08-17 裁定 E10):不做 v3.3 第三轮人标、无 κ 门。
-    # S18B′ 已落地为 Step S18BPRIME(s18bp_precision_v33.py,冻结 400 人标
+    # S18D 已落地(s18d_precision_v33.py,冻结 400 人标
     # × v3.3 L3,不重标);S18C′/retest_v33 删除。sc_config 不增 v33 输入键。
     Step("S18B", "腿1 round-1 精度评分(Wilson CI+与 L3 G1 后验交叉验证;读冻结人标导出)",
          "_l1_precision.py",
@@ -148,9 +148,9 @@ STEPS: list[Step] = [
          ("output/reports/l1_precision_report.json",
           "output/gate_samples/precision_400_retest_discordance.csv"),
          gate="κ 与 bootstrap CI 入报告;不一致表落 gate_samples"),
-    # ---- S18B′ rescreen 分支(2026-08-17 落地,E10):冻结 400 人标 × v3.3 L3,不重标 ----
-    Step("S18BPRIME", "腿1 精度 v3.3 复算(冻结 400 人标 × v3.3 L3 后验交叉验证;E10 不重标)",
-         "s18bp_precision_v33.py",
+    # ---- S18D rescreen 分支(2026-08-17 落地,E10):冻结 400 人标 × v3.3 L3,不重标 ----
+    Step("S18D", "腿1 精度 v3.3 复算(冻结 400 人标 × v3.3 L3 后验交叉验证;E10 不重标)",
+         "s18d_precision_v33.py",
          ("output/reports/l1_precision_report_v33.json",),
          gate="400 行全标 QC;v3.3 L3 交叉验证入报告"),
     Step("S19", "时代分层 L3(EM Hui-Walter × 4 时代层 × 3 结构;后验 parquet 供 S20 装配)",
@@ -264,11 +264,11 @@ STEPS: list[Step] = [
          "s31_reproduction_report.py",
          ("output/reports/s31_reproduction_report.json",),
          gate="G-S31 全链复现总门(各步门布尔+610 值对账)"),
-    # ---- S31′ rescreen 分支(2026-08-17 落地):v3.3 ledger 对账 + inherited 标记 ----
-    Step("S31PRIME", "复现报告 v3.3(全链门聚合+canonical_ledger_v33 逐值对账+inherited 标记)",
-         "s31p_reproduction_report.py",
-         ("output/reports/s31p_reproduction_report.json",),
-         gate="G-S31′ v3.3 复现总门(各步门布尔+canonical_ledger_v33 对账)"),
+    # ---- S31B rescreen 分支(2026-08-17 落地):v3.3 ledger 对账 + inherited 标记 ----
+    Step("S31B", "复现报告 v3.3(全链门聚合+canonical_ledger_v33 逐值对账+inherited 标记)",
+         "s31b_reproduction_report.py",
+         ("output/reports/s31b_reproduction_report.json",),
+         gate="G-S31B v3.3 复现总门(各步门布尔+canonical_ledger_v33 对账)"),
 ]
 
 STATE_PATH = config.CHECKPOINT_DIR / "run_state.json"

@@ -2,7 +2,7 @@
 """一次性工具:v3.3 敏感性臂 canonical ledger(2026-08-17,E10 后置落地)。
 
 数据源:rescreen 工作区 output/reports 的新鲜 v3.3 产物(S13/S17/S19/S20/S21/
-S23/S30/S18B′);inherited 步(S22/S24/S25/S26/S26A/S26B/S27/S28/S29)从
+S23/S30/S18D);inherited 步(S22/S24/S25/S26/S26A/S26B/S27/S28/S29)从
 qc/canonical_ledger.json(v3.0 正典)原样继承并标 inherited=v3.0。
 产物 qc/canonical_ledger_v33.json 随仓发行,供 S31′ 对账。本工具不随链运行。
 """
@@ -98,10 +98,10 @@ def main():
         vals[f'G_sw2_headline.per_comparison.{n}.delta_pct'] = e['delta_pct']
     led['steps']['S30'] = {'report': 'rescreen_delta_v30_to_v33.json', 'gates': {}, 'values': vals}
 
-    # S18B′ 腿1 精度 v3.3(冻结 400 × v3.3 L3)
-    led['steps']['S18BPRIME'] = {'report': 'l1_precision_report_v33.json', 'gates': {},
-                                 'values': {'labels.true': 393, 'labels.false': 7,
-                                            'labels.borderline': 0}}
+    # S18D 腿1 精度 v3.3(冻结 400 × v3.3 L3)
+    led['steps']['S18D'] = {'report': 'l1_precision_report_v33.json', 'gates': {},
+                            'values': {'labels.true': 393, 'labels.false': 7,
+                                       'labels.borderline': 0}}
 
     # inherited(v3.0 原样继承)
     for k in inherited_keys:

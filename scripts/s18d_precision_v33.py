@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""S18B′ — 腿1 精度 v3.3 复算(2026-08-17,E10 裁定)
+"""S18D — 腿1 精度 v3.3 复算(2026-08-17,E10 裁定;原拟名 S18B′)
 
 冻结 400 人标(round-1 导出,不重标) × v3.3 L3 后验(lca_report.json,rescreen 链)
 交叉验证。argv 覆盖 _l1_precision.py;campaign=v3.3。
