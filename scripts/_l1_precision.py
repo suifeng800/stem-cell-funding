@@ -103,7 +103,7 @@ rep = {
         'note': xv_note},
     'false_attribution_vocab_feedback': fa_block,
     'retest': ('≥14 天前 100 条重标 → intra-annotator κ(脚本待写)' if TAG == 'v3.0' else
-               '≥14 天前 100 条重标 → κ(_l1_retest_kappa.py --retest *_retest_v33.csv)'),
+               'κ 不重跑(E10:同人第三轮重标无校正功能;master v3.0 重标 κ=1.0000 已落档)'),
     'record_level_convergence': {
         'date': '2026-07-27',
         'type': '记录级收敛效度(与格级交叉验证互补)',

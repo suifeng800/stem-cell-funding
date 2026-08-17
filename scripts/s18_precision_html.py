@@ -12,7 +12,8 @@ v2(2026-07-27,round-1 完成后补)——对齐指南「重测:首标 ≥14 天�
 - retest 模式:前 100 条(L1-0001..0100),独立 store,round-1 答案隐去;
   门禁=冻结满 14 天,不足可强制进入(confirm 留痕 retestOverride);
 - 导出:main 模式 schema 不变(文件名带战役后缀,如 v33:precision_400_annotation_export_v33.csv);
-  retest 模式 pid 加 -r2 后缀(precision_400_annotation_export_retest_v33.csv);
+   retest 模式 pid 加 -r2 后缀(如 -retest_v33.csv;E10 后 v3.3 战役不再启用,
+   保留工具能力);
   localStorage 存槽键=precision400_<战役>_<样本指纹8位>,跨版本/跨样本零串槽;
 - 导入:通用 CSV 解析,向后兼容 v1 导出;-r2 行进 retest store;
 - state v2 {v,annotator,rows,retest,frozenAt,retestOverride,ui},

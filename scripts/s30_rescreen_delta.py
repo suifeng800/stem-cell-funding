@@ -24,7 +24,7 @@ import pandas as pd
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # worktree (v3.3)
 # v3.0 冻结基线根:默认取本机旧主仓(草稿干链用);归档/冷启动复现须经环境变量
 # STEM_CELL_V30_ROOT 指向 DOI-3 提供的冻结 v3.0 基线目录(含 output/reports 5 件
-# + data parquet 4 件 + vocab_v3.1)。TODO(κ 后铸版):把默认值去掉,强制显式指向冻结包。
+# + data parquet 4 件 + vocab_v3.1)。TODO(铸版时):把默认值去掉,强制显式指向冻结包。
 V30 = os.environ.get('STEM_CELL_V30_ROOT', r'D:\education\fund\stem_cell')
 OUT = os.path.join(BASE, 'output', 'reports')
 os.makedirs(OUT, exist_ok=True)

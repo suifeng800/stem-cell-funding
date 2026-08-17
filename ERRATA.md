@@ -37,4 +37,5 @@
 
 | # | 事项 | 实证 | 裁定 |
 |---|---|---|---|
-| E10 | rescreen 完成路径原设"κ(≈08-25)后:retest_v33→S18B′/S18C′→v3.3 ledger+S31′→完结 tag" | `_l1_retest_kappa.py` 自述"E7′ 单人协议,描述性非门";首轮重标 κ=1.0000/0 不符(14.02 天)且校正已消费入 v3.3 守卫修订;s18 标注工具无词表版本依赖(真值判据不变) | **删除 S18C′/retest_v33 与"κ 后"gating**;S18B′ 复用冻结 400 人标对 v3.3 重算精度;完结条件=prepare→--fresh→S0,S5,S13,S17,S19,S20,S21,S30+S18B′+v3.3 ledger+S31′ all_pass,不等待 κ |
+| E10 | rescreen 完成路径原设"κ(≈08-25)后:retest_v33→S18B′/S18C′→v3.3 ledger+S31′→完结 tag" | `_l1_retest_kappa.py` 自述"E7′ 单人协议,描述性非门";首轮重标 κ=1.0000/0 不符(14.02 天)仅证标签稳定;s18 标注工具无词表版本依赖(真值判据不变);v3.3 六守卫消费的是 **round-1 精度战役(07-27)的 7 条 FALSE 归因(TIC×3/reprog×3/SCAP×1)**,非重标 | **删除 S18C′/retest_v33 与"κ 后"gating**;S18B′ 复用冻结 400 人标对 v3.3 重算精度;完结条件=prepare→--fresh→S0,S5,S13,S17,S19,S20,S21,S30+S18B′+v3.3 ledger+S31′ all_pass;κ 等待消除但 **S31′+inherited 落地仍为最终一键前置** |
+| E11 | 旧工作区 stem_cell_rescreen 存 08-11 v3.3 战役 round-1 产物(precision_400_annotation_export_v33.csv + l1_precision_report_v33.json;新样本 400 标全 true,precision 1.0 [0.9905,1.0]) | 与 E10 的 S18B′(旧冻结 400 人标 × v3.3 机器分类)样本不同 | 两件分属不同"precision",勿混引;E10 口径以 S18B′(冻结 400)为准,旧 v33 产物为战役草案 |
