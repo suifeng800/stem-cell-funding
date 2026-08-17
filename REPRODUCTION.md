@@ -128,31 +128,33 @@ master(正典,v3.2 词表)之外,本仓另有一个 `rescreen` 分支承载 v3.3
 
 ```bash
 git checkout rescreen
-python prepare.py
-python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30 --force S0,S5,S13,S17,S19,S20,S21,S30
+python prepare.py --skip-deps      # 依赖已装;冷机首次用 python prepare.py(含装依赖)
+python scripts/rescreen_clean.py   # 清 rescreen 干链可再生产物(保留 P0E–P2E 与 inherited 冻结报告)
+python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S23,S30,S18D,S31B --force S0,S5,S13,S17,S19,S20,S21,S23,S30,S18D,S31B
 ```
 
 说明:
 
-- S0/S13/S17/S19/S20/S21/S30 是敏感性臂的验收干链;P0E–P2E 产物(title_corpus_v4、
-  emb_ext)与词表无关,可直接复用 master 已验收产物,无需重跑。S30 的 A–F/H 八块在
-  S20 完成后即可生成;G 块需 S21 完成。
+- 验收干链 = S0/S5/S13/S17/S19/S20/S21/**S23**/S30 + S18D/S31B。**S23 不可省**:
+  它是 v3.3 类型层,canonical_ledger_v33 的 S23 条目依赖 `s23_stem_types_report.json`
+  (冷跑不重生成则 S31B 必 FAIL)。P0E–P2E 产物(title_corpus_v4、emb_ext)与词表无关,
+  直接复用 master 已验收产物,不重跑。
+- **清件边界**:`rescreen_clean.py` 只删上述干链的可再生产物 + run_state/checkpoints/
+  logs;保留 P0E–P2E 产物、inherited v3.0 冻结报告、gate_samples 播种件与冻结输入。
+  **勿用 `--fresh`**:它会连 P0E–P2E 与 inherited 报告一并清掉且无种子回填,属
+  master 线专用(2026-08-17 实测确认)。
 - 冷工作区(首次):`prepare.py` 会把路径写入 `repro.env.json`,`run_all.py` 启动时自动
   载入;若 P0E–P2E 从未跑过,须先 `run_all.py --steps P0E,P1E,P2E`(需网络下载模型/
-  API)再执行上面的干链命令。
-- 本机已跑过一轮时,S0 的脚本级断点(s0/s12/s3/out.done)会触发复用;若要真从零复算,
-  先删四件:`Remove-Item output/checkpoints/s0.done,output/checkpoints/s12.done,`
-  `output/checkpoints/s3.done,output/checkpoints/out.done`(Windows PowerShell 写法)。
-- 本分支**勿用裸 `run_all.py --fresh` 跑全链**:S31 仍对账 v3.0 正典 ledger,且
-  S25/S26A/S26B/S28/S24/S29 属 v3.0 冻结段(由 S31′ 标 v3.0-inherited)。
-  最终一键(2026-08-17 已开放):
-  `python prepare.py && python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30,S18D,S31B --force S0,S5,S13,S17,S19,S20,S21,S30,S18D,S31B`
+  API)再执行上面的干链命令。prepare 的 inputs/sources 定位已对齐 sc_config 默认
+  (env → 仓同级 → `D:\education\sources` / `D:\education\fund\stem_cell_v2_inputs`)。
+- S0 的脚本级断点(s0/s12/s3/out.done)包含在 `rescreen_clean.py` 的 `*.done` 清理内,
+  无需单独手删。
 - S30 读取 v3.0 冻结基线:草稿期默认取本机旧主仓,归档/冷启动复现须设置
   `STEM_CELL_V30_ROOT` 指向 DOI-3 提供的冻结 v3.0 基线目录(五份 report JSON +
   era_post_s19/screening_set/screening_groups_v3/s0_corpus 四件 parquet + vocab_v3.1)。
 - 验收判据=值级对账归档 v3.3 数字(delta 报告 A–H;剔除 generated_at/elapsed_min/
   write_note 等易变键),不等同于 S31 正典对账。
-- **κ 裁定(2026-08-17,E10):rescreen 臂不做第三轮人标,无 κ 门**——S18B′
+- **κ 裁定(2026-08-17,E10):rescreen 臂不做第三轮人标,无 κ 门**——S18D
   用冻结 400 人标对 v3.3 机器分类重算精度(不重标);S18C′/retest_v33 删除。
   归因勘正:消费入 v3.3 六守卫的是 **round-1 精度战役(07-27)的 7 条 FALSE
   归因(TIC×3/reprog×3/SCAP×1)**,首轮重标 κ=1.0000 零不符仅证标签稳定、

@@ -68,19 +68,33 @@ def install_deps() -> bool:
 
 def resolve_inputs() -> Path | None:
     env = os.environ.get("STEM_CELL_INPUTS")
-    cand = Path(env) if env else REPO.parent / "stem_cell_v2_inputs"
-    if (cand / "INPUTS_MANIFEST.json").exists() or \
-            (cand / "title_pipeline" / "data" / "title_corpus.parquet").exists():
-        return cand
+    cands = [Path(env)] if env else []
+    cands.append(REPO.parent / "stem_cell_v2_inputs")
+    try:
+        import sc_config
+        cands.append(sc_config.INPUTS_ROOT)
+    except Exception:
+        pass
+    for cand in cands:
+        if (cand / "INPUTS_MANIFEST.json").exists() or \
+                (cand / "title_pipeline" / "data" / "title_corpus.parquet").exists():
+            return cand
     return None
 
 
 def resolve_sources() -> Path | None:
     env = os.environ.get("STEM_CELL_SOURCES")
-    cand = Path(env) if env else REPO.parent / "sources"
-    if (cand / "nih" / "reporter_universe_2017_2026").is_dir() and \
-            (cand / "cordis" / "h2020_extracted" / "project.csv").exists():
-        return cand
+    cands = [Path(env)] if env else []
+    cands.append(REPO.parent / "sources")
+    try:
+        import sc_config
+        cands.append(sc_config.SOURCES_ROOT)
+    except Exception:
+        pass
+    for cand in cands:
+        if (cand / "nih" / "reporter_universe_2017_2026").is_dir() and \
+                (cand / "cordis" / "h2020_extracted" / "project.csv").exists():
+            return cand
     return None
 
 
