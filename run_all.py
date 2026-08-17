@@ -136,9 +136,9 @@ STEPS: list[Step] = [
          gate="DOM 回归 39/39(qc/_l1tool_regression.js)"),
     # ---- S18B/S18C 腿1 评分(2026-08-14 补链):人工标注冻结件(输入包播种)
     # → round-1 精度报告 → retest κ 回填;S24/S29/稿件的腿1数字源出此。
-    # rescreen 分支 TODO(κ 后):本分支读 v3.3 人标导出(precision_400_annotation_export_v33.csv
-    # / _retest_v33.csv)。_l1_precision.py 已支持 argv 覆盖;届时经 args= 传入 v33 路径
-    # (或拆 S18B'/S18C'),并在 sc_config 增 human_l1_annotation_r1_v33/retest_v33 输入键。
+    # rescreen 分支(2026-08-17 裁定 E10):不做 v3.3 第三轮人标、无 κ 门。
+    # S18B′ 经 args= 复用冻结 400 人标导出、对 v3.3 机器分类重算精度(不重标);
+    # S18C′/retest_v33 删除。sc_config 不增 v33 输入键。
     Step("S18B", "腿1 round-1 精度评分(Wilson CI+与 L3 G1 后验交叉验证;读冻结人标导出)",
          "_l1_precision.py",
          ("output/reports/l1_precision_report.json",),
@@ -168,7 +168,7 @@ STEPS: list[Step] = [
          ("output/reports/rescreen_delta_v30_to_v33.json",),
          gate="A–H 八块生成;A.G1_delta_pct 与 §9 第5条 ±5% 阈值判定入报告"),
     # rescreen 分支注意(R8 §③/LINEAGE §2.5):S25/S26A/S26B/S28/S24/S29 属 v3.0 冻结段,
-    # 敏感性臂不重跑(s24′ 由 S30 delta 取代);κ 后由 S31′ 的 chain-status 标记为
+    # 敏感性臂不重跑(s24′ 由 S30 delta 取代);由 S31′ 的 chain-status 标记为
     # v3.0-inherited。S26(genre flags parquet)与词表无关,须重跑供 S27′ 消费。
     Step("S25", "定位分析(S3 唯一标题 k-means × 精确 OT 双侧归因;top±10 主题见证)",
          "s25_localization.py",

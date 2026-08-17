@@ -144,13 +144,16 @@ python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30 --force S0,S5,S13,S17,S1
   先删四件:`Remove-Item output/checkpoints/s0.done,output/checkpoints/s12.done,`
   `output/checkpoints/s3.done,output/checkpoints/out.done`(Windows PowerShell 写法)。
 - 本分支暂勿用 `run_all.py --fresh` 跑全链:S31 仍对账 v3.0 正典 ledger,且
-  S25/S26A/S26B/S28/S24/S29 属 v3.0 冻结段;κ 后接入 S31′ 与 inherited 标记,
+  S25/S26A/S26B/S28/S24/S29 属 v3.0 冻结段;S31′ 与 inherited 标记接入后,
   再开放"prepare → --fresh → s30 delta + S31′"的最终一键。
 - S30 读取 v3.0 冻结基线:草稿期默认取本机旧主仓,归档/冷启动复现须设置
   `STEM_CELL_V30_ROOT` 指向 DOI-3 提供的冻结 v3.0 基线目录(五份 report JSON +
   era_post_s19/screening_set/screening_groups_v3/s0_corpus 四件 parquet + vocab_v3.1)。
 - 验收判据=值级对账归档 v3.3 数字(delta 报告 A–H;剔除 generated_at/elapsed_min/
   write_note 等易变键),不等同于 S31 正典对账。
-- κ(≈2026-08-25)完成后:retest_v33 入输入包、S18B′/S18C′ 接 v33 人标导出、
-  补齐 v3.3 canonical ledger 与 S31′ 对账,再打完结 tag。本分支不打 master 的
+- **κ 裁定(2026-08-17,E10):rescreen 臂不做第三轮人标,无 κ 门**——S18B′
+  用冻结 400 人标对 v3.3 机器分类重算精度(不重标);S18C′/retest_v33 删除
+  (同人第三轮重标无校正功能:首轮重标 κ=1.0000 已落档、校正已消费入 v3.3
+  守卫修订;人标真值判据不随词表版本变)。补齐 v3.3 canonical ledger 与
+  S31′ 对账后即可打完结 tag,不等待 κ(≈08-25)。本分支不打 master 的
   `v2.0-p1-canon-20260815` 完结 tag 前均为 WIP。
