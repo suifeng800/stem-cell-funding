@@ -143,10 +143,14 @@ python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S23,S30,S18D,S31B --force S0
   logs;保留 P0E–P2E 产物、inherited v3.0 冻结报告、gate_samples 播种件与冻结输入。
   **勿用 `--fresh`**:它会连 P0E–P2E 与 inherited 报告一并清掉且无种子回填,属
   master 线专用(2026-08-17 实测确认)。
-- 冷工作区(首次):`prepare.py` 会把路径写入 `repro.env.json`,`run_all.py` 启动时自动
-  载入;若 P0E–P2E 从未跑过,须先 `run_all.py --steps P0E,P1E,P2E`(需网络下载模型/
-  API)再执行上面的干链命令。prepare 的 inputs/sources 定位已对齐 sc_config 默认
-  (env → 仓同级 → `D:\education\sources` / `D:\education\fund\stem_cell_v2_inputs`)。
+- 冷工作区(首次):rescreen 干链对 P0E–P2E 的**唯一依赖=`data/title_corpus_v4.parquet`**
+  (s21_sw2.py 消费;emb_ext 已由 cache_seeds 播种在包内)。缺该件时二选一:
+  ①数据包补这 1 件(推荐,单命令冷启动);②离线再生 `run_all.py --steps P0E,P1E`
+  (P0E 用 cache_seeds/reporter_universe_2014_2016.parquet,--skip-pull 内置;全程无需
+  HF 联网,P2E 不必跑)。其余 v4 产物(style_features_v4/analytical_dataset_v4/
+  appl_id_backfill_v4/cordis_project_years_v4/nih_2014_2016_records)rescreen 链零消费。
+  prepare 的 inputs/sources 定位已对齐 sc_config 默认(env → 仓同级 →
+  `D:\education\sources` / `D:\education\fund\stem_cell_v2_inputs`)。
 - S0 的脚本级断点(s0/s12/s3/out.done)包含在 `rescreen_clean.py` 的 `*.done` 清理内,
   无需单独手删。
 - S30 读取 v3.0 冻结基线:草稿期默认取本机旧主仓,归档/冷启动复现须设置
@@ -154,6 +158,12 @@ python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S23,S30,S18D,S31B --force S0
   era_post_s19/screening_set/screening_groups_v3/s0_corpus 四件 parquet + vocab_v3.1)。
 - 验收判据=值级对账归档 v3.3 数字(delta 报告 A–H;剔除 generated_at/elapsed_min/
   write_note 等易变键),不等同于 S31 正典对账。
+- **冻结清单(发行前置,2026-08-17 钉)**:
+  1. **数据包补 1 件 `title_corpus_v4.parquet`**(或登记离线 P0E+P1E 前置);
+  2. **DOI-3 基线 5+4+1 件以 `STEM_CELL_V30_ROOT` 引用**:五报告(groups_v3/lca/
+     era_lca/s20_cells/s21_sw2_main)+四 parquet(era_post_s19/screening_set/
+     screening_groups_v3/s0_corpus)+vocab_v3.1;并去掉 s30 本地默认值(铸版);
+  3. 跑通后打 rescreen 完结 tag;S30 delta A–H 值级归档 + S31B all_pass 落档。
 - **κ 裁定(2026-08-17,E10):rescreen 臂不做第三轮人标,无 κ 门**——S18D
   用冻结 400 人标对 v3.3 机器分类重算精度(不重标);S18C′/retest_v33 删除。
   归因勘正:消费入 v3.3 六守卫的是 **round-1 精度战役(07-27)的 7 条 FALSE
