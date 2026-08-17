@@ -85,12 +85,34 @@ if TAG == 'v3.0':
                '(不含 M0/M2 结构敏感性),量级一致且 L3 方向保守(预注册偏好方向),'
                '判定=收敛通过不阻断;FALSE 7/7 机械可归因回写 v3.1 词表治理')
 else:
-    fa_block = ({'note': f'{TAG} 零 FALSE,无词表回授事项'} if n_false == 0 else
-                {'unclassified': [r['pid'] for _, r in f7.iterrows()]})
+    if TAG == 'v3.3':
+        fa_block = {
+            'frozen_v30_false': [r['pid'] for _, r in f7.iterrows()],
+            'note': '冻结 400 人标 7 条 FALSE 系 v3.0 战役遗留归因(TIC×3/reprog×3/SCAP×1),'
+                    '已消费入 v3.3 六守卫;本轮不重标、无新归因(E10)'}
+    else:
+        fa_block = ({'note': f'{TAG} 零 FALSE,无词表回授事项'} if n_false == 0 else
+                    {'unclassified': [r['pid'] for _, r in f7.iterrows()]})
     created = pd.Timestamp.now().isoformat()
     xv_note = (f'L3 点估计在人标 Wilson CI 内={in_h};两 CI 相交={overlap};'
                f'方向=L3 较人标保守(差 {p_ex - l3_pt:+.4f}),与 v3.0 同向;'
                f'按敏感性层呈报(禁与腿1 作同量两测)')
+V30_RLC = {
+    'date': '2026-07-27',
+    'type': '记录级收敛效度(与格级交叉验证互补)',
+    'method': '腿1 人标 FALSE 7 条 × S19 era_post_s19.parquet post_M1_era',
+    'result': {
+        'TIC(L1-0025/0032/0364)': [5.4e-05, 7.2e-05, 7.2e-05],
+        'reprogramming(L1-0137/0221/0350)': [5.4e-05, 5.4e-05, 7.2e-05],
+        'SCAP(L1-0374)': [0.0838],
+    },
+    'g1_reference': {'post_q10': 0.9985, 'post_q50': 1.0},
+    'consistency': '7/7 人标 FALSE ↔ L3 后验 ~0(最高 0.084,远低于 G1 q10=0.9985),'
+                   '一致率 100%',
+    'meaning': 'L3 机器有效性在记录级独立复现人标发现;S2/S3 加权层中 7 条已实质归零'
+               '(混入防护=权重机制,非点名清除;手工清除违 v3.0 机械组籍纪律且留 ~237 条'
+               '同类未清=伪干净)',
+}
 rep = {
     'created': created, 'campaign': TAG, 'round': 1, 'n': n,
     'labels': {'true': n_true, 'false': n_false, 'borderline': n_bor},
@@ -104,22 +126,8 @@ rep = {
     'false_attribution_vocab_feedback': fa_block,
     'retest': ('≥14 天前 100 条重标 → intra-annotator κ(脚本待写)' if TAG == 'v3.0' else
                'κ 不重跑(E10:同人第三轮重标无校正功能;master v3.0 重标 κ=1.0000 已落档)'),
-    'record_level_convergence': {
-        'date': '2026-07-27',
-        'type': '记录级收敛效度(与格级交叉验证互补)',
-        'method': '腿1 人标 FALSE 7 条 × S19 era_post_s19.parquet post_M1_era',
-        'result': {
-            'TIC(L1-0025/0032/0364)': [5.4e-05, 7.2e-05, 7.2e-05],
-            'reprogramming(L1-0137/0221/0350)': [5.4e-05, 5.4e-05, 7.2e-05],
-            'SCAP(L1-0374)': [0.0838],
-        },
-        'g1_reference': {'post_q10': 0.9985, 'post_q50': 1.0},
-        'consistency': '7/7 人标 FALSE ↔ L3 后验 ~0(最高 0.084,远低于 G1 q10=0.9985),'
-                       '一致率 100%',
-        'meaning': 'L3 机器有效性在记录级独立复现人标发现;S2/S3 加权层中 7 条已实质归零'
-                   '(混入防护=权重机制,非点名清除;手工清除违 v3.0 机械组籍纪律且留 ~237 条'
-                   '同类未清=伪干净)',
-    },
+    'record_level_convergence': (V30_RLC if TAG == 'v3.0' else {
+        'note': '记录级收敛沿用 v3.0 战役 7/7 结果(同一冻结 400 人标;v3.3 不重标,E10)'}),
 }
 out = OUTP
 with open(out, 'w', encoding='utf-8') as f:

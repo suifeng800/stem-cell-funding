@@ -143,9 +143,10 @@ python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30 --force S0,S5,S13,S17,S1
 - 本机已跑过一轮时,S0 的脚本级断点(s0/s12/s3/out.done)会触发复用;若要真从零复算,
   先删四件:`Remove-Item output/checkpoints/s0.done,output/checkpoints/s12.done,`
   `output/checkpoints/s3.done,output/checkpoints/out.done`(Windows PowerShell 写法)。
-- 本分支暂勿用 `run_all.py --fresh` 跑全链:S31 仍对账 v3.0 正典 ledger,且
-  S25/S26A/S26B/S28/S24/S29 属 v3.0 冻结段;S31′ 与 inherited 标记接入后,
-  再开放"prepare → --fresh → s30 delta + S31′"的最终一键。
+- 本分支**勿用裸 `run_all.py --fresh` 跑全链**:S31 仍对账 v3.0 正典 ledger,且
+  S25/S26A/S26B/S28/S24/S29 属 v3.0 冻结段(由 S31′ 标 v3.0-inherited)。
+  最终一键(2026-08-17 已开放):
+  `python prepare.py && python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30,S18BPRIME,S31PRIME --force S0,S5,S13,S17,S19,S20,S21,S30,S18BPRIME,S31PRIME`
 - S30 读取 v3.0 冻结基线:草稿期默认取本机旧主仓,归档/冷启动复现须设置
   `STEM_CELL_V30_ROOT` 指向 DOI-3 提供的冻结 v3.0 基线目录(五份 report JSON +
   era_post_s19/screening_set/screening_groups_v3/s0_corpus 四件 parquet + vocab_v3.1)。
@@ -155,7 +156,6 @@ python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S30 --force S0,S5,S13,S17,S1
   用冻结 400 人标对 v3.3 机器分类重算精度(不重标);S18C′/retest_v33 删除。
   归因勘正:消费入 v3.3 六守卫的是 **round-1 精度战役(07-27)的 7 条 FALSE
   归因(TIC×3/reprog×3/SCAP×1)**,首轮重标 κ=1.0000 零不符仅证标签稳定、
-  无可消费之物。**κ 等待已消除,但最终一键仍以 S31′+inherited 落地为前置**
-  (见上文第 146 行硬门;S18B′ 尚待接线为 Step、v3.3 canonical ledger 尚待
-  补齐)——不等待 κ(≈08-25),不等于现在即可 --fresh 全链。本分支不打 master
-  的 `v2.0-p1-canon-20260815` 完结 tag 前均为 WIP。
+  无可消费之物。**S18B′/S31′/v3.3 ledger 三件前置已于 2026-08-17 落地**
+  (见 ERRATA E12;S31′ 实测 PASS)——κ 等待已消除且最终一键前置已齐。本分支
+  不打 master 的 `v2.0-p1-canon-20260815` 完结 tag 前均为 WIP。
