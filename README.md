@@ -69,7 +69,7 @@ python run_all.py --fresh    # 第 2 步:清空可再生产物 → 播种 → �
   title_corpus_v4/style_features_v4/emb_ext` 字节级一致;差异仅为时间戳、elapsed、
   已登记的 08-13 s0 语义修正、procurement 1,452、S28 E8 与 R4 废止等既定变更。
   输入/输出全量清单见 `INPUT_OUTPUT_INVENTORY.md`。
-- 2026-08-18 DOI-1-v2.0.0 铸版前置:master 回灌 E13(prepare 的 inputs/sources
+- 2026-08-18 GitHub Release v2.0.0 铸版前置:master 回灌 E13(prepare 的 inputs/sources
   解析对齐 sc_config 默认)与 E16(verify 缺键回退仓内基线)两项基础设施修复;
   正典数值不受影响,输出值级档案沿用 2026-08-15 验收,FREEZE_manifest.json 随新
   canon tag 重算。canon tag=`v2.0-p1-canon-20260818`。
@@ -86,6 +86,10 @@ S26B ~3 h、S28 ~28 min,其余分钟级。
 
 ## 引用 / DOI
 
-- 概念 DOI:10.5281/zenodo.21873624;版本 v2.0.0(DOI-1)于发布时指配并 supersede v1.0.x。
-- 完整 P1 双复现 = DOI-1-v2.0.0(本代码,master 正典 + rescreen 敏感性臂)
-  + DOI-2(10.5281/zenodo.21875871,冻结输入与 sources)+ DOI-3(缺失输入增量)。
+- 代码发布:GitHub Release v2.0.0
+  (https://github.com/suifeng800/stem-cell-funding/releases/tag/v2.0.0),
+  含 master 正典与 rescreen 敏感性臂两分支,supersede 旧 v1.0.x releases;
+  v1.0.x 的 Zenodo 归档(概念 DOI 10.5281/zenodo.21873624)仅作历史引用。
+- 数据:DOI-2(10.5281/zenodo.21875871,冻结输入与 sources)与 DOI-3(Zenodo,
+  缺失输入增量;版本 DOI 发布时指配)。
+- 完整 P1 双复现 = GitHub Release v2.0.0 + DOI-2 + DOI-3。
