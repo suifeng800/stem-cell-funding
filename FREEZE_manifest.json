@@ -4,7 +4,7 @@
     "branch": "master",
     "commit": "e469a742c9f99b415f969c9b345c872713a601a2",
     "tag": "v2.0-p1-canon-20260818",
-    "created": "2026-08-18 16:20:37",
+    "created": "2026-08-18 16:29:50",
     "scope_note": "canon freeze at the DOI-1-v2.0.0 cast: infra-parity backports (prepare E13, sc_config E16, run_all --list fix) and DOI metadata only; pipeline semantics unchanged, so the output value archive is inherited from the 08-15 acceptance manifest (this manifest itself excluded from tracked_files, self-referential)."
   },
   "counts": {
@@ -21,8 +21,8 @@
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2_master_wt\\CITATION.cff",
-      "sha256": "0EE6BDCE2145334325CE62437473E06FDF7F85FDFA4EFADE4030187C94C57BB0",
-      "bytes": 601
+      "sha256": "FE407B7F268BB80D2021020430EF2203BDD788EABDCC356C4298883FFE57D823",
+      "bytes": 708
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2_master_wt\\CONTRIBUTING.md",
@@ -56,8 +56,8 @@
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2_master_wt\\README.md",
-      "sha256": "A87AF45598ADD4869EAA29101014A384007F63CBED7A3E11E62E2CDE7427078A",
-      "bytes": 4884
+      "sha256": "4E11A0592E87C298A9B90D54D82DFD91AE2DA18A1F0048C8A98307A9FE2F4A19",
+      "bytes": 5096
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2_master_wt\\REPRODUCTION.md",
