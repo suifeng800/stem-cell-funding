@@ -15,5 +15,7 @@ keywords:
   - latent class analysis
   - sliced Wasserstein distance
   - reproducibility
-doi: 10.5281/zenodo.21873624
-# version DOI (v2.0.0): assigned at publication; v1.0.x superseded
+repository-code: "https://github.com/suifeng800/stem-cell-funding"
+version: "2.0.0"
+date-released: 2026-08-18
+# v1.0.x Zenodo archive is cited by concept DOI 10.5281/zenodo.21873624 (historical lineage)

@@ -65,7 +65,7 @@ python run_all.py --steps S0,S5,S13,S17,S18D,S19,S20,S21,S30,S23,S31B --force S0
 
 正典(2026-08-15 全链复跑):S31 `all_pass=true`,canonical ledger 610 值
 0 mismatch / 0 missing;链状态 28 步 ok + S16 not_implemented(R4 废止桩,预期)。
-2026-08-18 DOI-1-v2.0.0 铸版仅回灌基础设施(E13/E16/run_all --list)与 DOI 元数据,
+2026-08-18 GitHub Release v2.0.0 铸版仅回灌基础设施(E13/E16/run_all --list)与元数据,
 正典数值不变;canon tag=`v2.0-p1-canon-20260818`,冻结清单见 `FREEZE_manifest.json`。
 
 敏感性臂(2026-08-18):S31B `all_pass=true`,17 步/13 门布尔/634 值、链异常 0;
@@ -85,6 +85,10 @@ S26B ~3 h、S28 ~28 min,其余分钟级。
 
 ## 引用 / DOI
 
-- 概念 DOI:10.5281/zenodo.21873624;版本 v2.0.0(DOI-1)于发布时指配并 supersede v1.0.x。
-- 完整 P1 双复现 = DOI-1-v2.0.0(本代码,master 正典 + rescreen 敏感性臂)
-  + DOI-2(10.5281/zenodo.21875871,冻结输入与 sources)+ DOI-3(缺失输入增量)。
+- 代码发布:GitHub Release v2.0.0
+  (https://github.com/suifeng800/stem-cell-funding/releases/tag/v2.0.0),
+  含 master 正典与 rescreen 敏感性臂两分支,supersede 旧 v1.0.x releases;
+  v1.0.x 的 Zenodo 归档(概念 DOI 10.5281/zenodo.21873624)仅作历史引用。
+- 数据:DOI-2(10.5281/zenodo.21875871,冻结输入与 sources)与 DOI-3(Zenodo,
+  缺失输入增量;版本 DOI 发布时指配)。
+- 完整 P1 双复现 = GitHub Release v2.0.0 + DOI-2 + DOI-3。
