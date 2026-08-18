@@ -45,6 +45,8 @@ def git(*args: str) -> str:
 def tracked_files() -> list:
     recs = []
     for rel in git("ls-files").splitlines():
+        if rel == "FREEZE_manifest_v33.json":
+            continue  # self-referential: its own hash cannot be final while it is written
         p = REPO / rel
         recs.append({"path": str(p), "sha256": sha256(p), "bytes": p.stat().st_size})
     return recs
@@ -108,7 +110,7 @@ def main() -> int:
         return 1
     s31 = json.loads((RPT / "s31b_reproduction_report.json").read_text(encoding="utf-8"))
     state = json.loads((REPO / "output" / "checkpoints" / "run_state.json").read_text(encoding="utf-8"))
-    commit = git("rev-parse", "HEAD")
+    commit = os.environ.get("FREEZE_COMMIT") or git("rev-parse", "HEAD")
     delta_p = RPT / "rescreen_delta_v30_to_v33.json"
     s31_p = RPT / "s31b_reproduction_report.json"
     manifest = {
@@ -119,7 +121,8 @@ def main() -> int:
             "tag": TAG,
             "created": time.strftime("%Y-%m-%d %H:%M:%S"),
             "scope_note": ("rescreen sensitivity-arm completion freeze: S30 cast (STEM_CELL_V30_ROOT "
-                           "required) + S31B all_pass + delta A-H value archive. Tracked files at commit; "
+                           "required) + S31B all_pass + delta A-H value archive. Tracked files at commit "
+                           "(this manifest itself excluded, self-referential); "
                            "machine products are value-archived by hash, not committed."),
         },
         "counts": {},
@@ -156,6 +159,11 @@ def main() -> int:
                 "path": r"D:\education\fund\DOI2_PACKAGE_2026-08-10\PROVENANCE.json",
                 "sha256": sha256(Path(r"D:\education\fund\DOI2_PACKAGE_2026-08-10\PROVENANCE.json")),
                 "bytes": Path(r"D:\education\fund\DOI2_PACKAGE_2026-08-10\PROVENANCE.json").stat().st_size,
+            },
+            "sources_manifest": {
+                "path": r"D:\education\sources\MANIFEST.json",
+                "sha256": sha256(Path(r"D:\education\sources\MANIFEST.json")),
+                "bytes": Path(r"D:\education\sources\MANIFEST.json").stat().st_size,
             },
         },
     }

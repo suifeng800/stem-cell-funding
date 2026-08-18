@@ -130,6 +130,7 @@ master(正典,v3.2 词表)之外,本仓另有一个 `rescreen` 分支承载 v3.3
 git checkout rescreen
 python prepare.py --skip-deps      # 依赖已装;冷机首次用 python prepare.py(含装依赖)
 python scripts/rescreen_clean.py   # 清 rescreen 干链可再生产物(保留 P0E–P2E 与 inherited 冻结报告)
+set STEM_CELL_V30_ROOT=<DOI-3 v3.0 baseline dir>   # Windows;macOS/Linux: export STEM_CELL_V30_ROOT=...
 python run_all.py --steps S0,S5,S13,S17,S18D,S19,S20,S21,S30,S23,S31B --force S0,S5,S13,S17,S18D,S19,S20,S21,S30,S23,S31B
 ```
 
@@ -158,9 +159,10 @@ python run_all.py --steps S0,S5,S13,S17,S18D,S19,S20,S21,S30,S23,S31B --force S0
   `D:\education\sources` / `D:\education\fund\stem_cell_v2_inputs`)。
 - S0 的脚本级断点(s0/s12/s3/out.done)包含在 `rescreen_clean.py` 的 `*.done` 清理内,
   无需单独手删。
-- S30 读取 v3.0 冻结基线:草稿期默认取本机旧主仓,归档/冷启动复现须设置
-  `STEM_CELL_V30_ROOT` 指向 DOI-3 提供的冻结 v3.0 基线目录(五份 report JSON +
-  era_post_s19/screening_set/screening_groups_v3/s0_corpus 四件 parquet + vocab_v3.1)。
+- S30 读取 v3.0 冻结基线:**必须设置** `STEM_CELL_V30_ROOT` 指向 DOI-3 提供的冻结
+  v3.0 基线目录(五份 report JSON + era_post_s19/screening_set/
+  screening_groups_v3/s0_corpus 四件 parquet + vocab_v3.1);S30 已铸版(2026-08-18):
+  缺 env 或缺任一基线件即非零退出,不再有本机默认值。
 - 验收判据=值级对账归档 v3.3 数字(delta 报告 A–H;剔除 generated_at/elapsed_min/
   write_note 等易变键),不等同于 S31 正典对账。
 - **冻结清单(发行前置,2026-08-18 终版)**:
