@@ -397,6 +397,7 @@ def main() -> int:
     config.ensure_dirs()
 
     if args.list:
+        state = load_state()
         print(f"{'步骤':<5} {'状态':<16} {'标题'}")
         for s in STEPS:
             print(f"{s.key:<5} {step_status(state, s.key):<16} {s.title}")
