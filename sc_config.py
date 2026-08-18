@@ -289,10 +289,16 @@ def verify_inputs(strict: bool = True) -> bool:
             print(f"[sc_config] 无基线,已生成输入清单基线 → {MANIFEST_PATH}")
         return True
 
+    repo_baseline = {}
+    repo_tpl = WORKSPACE / "input_manifest_baseline.json"
+    if repo_tpl.exists():
+        repo_baseline = json.loads(repo_tpl.read_text(encoding="utf-8")).get("inputs", {})
     baseline = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))["inputs"]
     problems, rehashed = [], 0
     for key, path in READONLY_INPUTS.items():
         base = baseline.get(key, {})
+        if not base.get("sha256") and key in repo_baseline:
+            base = repo_baseline[key]
         if not path.exists():
             problems.append(f"{key}: 文件缺失 ({path})")
             continue

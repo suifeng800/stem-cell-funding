@@ -424,7 +424,7 @@ def build_readme(vol_info, n_files, total_bytes):
         "",
         "| Target root | Sources | Action |",
         "|---|---|---|",
-        "| `stem_cell_v2_inputs` | reassembled CSV + vol03 | merge into the `STEM_CELL_INPUTS` root; the `title_pipeline/` and `sources/` trees complete it from DOI-2 |",
+        "| `stem_cell_v2_inputs` | reassembled CSV + vol03 | merge into the `STEM_CELL_INPUTS` root; the `title_pipeline/` tree completes it from DOI-2 (`sources/` belongs to the separate `STEM_CELL_SOURCES` root, also from DOI-2) |",
         "| `stem_cell_v30_root` | vol04 (`output/reports/*`, `vocab/vocab_v3.1*`) + DOI-2 `stem_cell/data/*.parquet` | point `STEM_CELL_V30_ROOT` here; copy the four parquet files from DOI-2's `stem_cell/data/` into `data/` |",
         "| `stem_cell_v2_rescreen` | vol04 (`vocab/vocab_v3.2*`, `vocab_v3.3*`) | frozen vocabulary copies for the rescreen checkout (also tracked in the code repository; provided for self-containment) |",
         "| `legacy_campaign_v33` | vol04 (legacy evidence) | archive only; do not extract into the repository or the v3.0 root |",
