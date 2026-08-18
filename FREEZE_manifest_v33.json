@@ -4,7 +4,7 @@
     "branch": "rescreen",
     "commit": "64c8248da32088f4b0feaf208ad1379a51b05259",
     "tag": "v3.3-arm-freeze-20260818",
-    "created": "2026-08-18 15:58:56",
+    "created": "2026-08-18 16:22:16",
     "scope_note": "rescreen sensitivity-arm completion freeze: S30 cast (STEM_CELL_V30_ROOT required) + S31B all_pass + delta A-H value archive. Tracked files at commit (this manifest itself excluded, self-referential); machine products are value-archived by hash, not committed."
   },
   "counts": {
@@ -20,8 +20,8 @@
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2\\CITATION.cff",
-      "sha256": "94B404F41C452BCDF32A440DD6F8E7DCFE355CEF6D9C0B49B9A0FB1F8A0F3ABA",
-      "bytes": 566
+      "sha256": "0EE6BDCE2145334325CE62437473E06FDF7F85FDFA4EFADE4030187C94C57BB0",
+      "bytes": 601
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2\\CONTRIBUTING.md",
@@ -30,7 +30,7 @@
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2\\ERRATA.md",
-      "sha256": "B79055306E3209ACE58268A30CA7640B4FB645143A7A3B96BD9A845206BB04E5",
+      "sha256": "156CFACBF872BA55030E4AB1EF0A5D04F79C912B62840ED482C5F72E7BE0E6E0",
       "bytes": 8726
     },
     {
@@ -60,8 +60,8 @@
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2\\README.md",
-      "sha256": "A6C1901EF83C589C7209B33D2AD7FD9CF73295894078BFE3F269875432EA1162",
-      "bytes": 4181
+      "sha256": "0BEF9B58964F99EA800E38C082FE66E03024DE4ABE9D0571D62EE28936E40721",
+      "bytes": 4822
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2\\REPRODUCTION.md",
@@ -185,8 +185,8 @@
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2\\run_all.py",
-      "sha256": "134D78E2D02C66DF4326DB28270CDE01420E3505D6C5D7894563DA0C2696549A",
-      "bytes": 24183
+      "sha256": "40DCE1D243C492A4736DC8A46C56C216F9D2B664A8C58F0FDFE7E96F63A651AE",
+      "bytes": 24212
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2\\sc_config.py",
