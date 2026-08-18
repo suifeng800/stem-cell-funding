@@ -4,7 +4,7 @@
     "branch": "rescreen",
     "commit": "64c8248da32088f4b0feaf208ad1379a51b05259",
     "tag": "v3.3-arm-freeze-20260818",
-    "created": "2026-08-18 16:22:16",
+    "created": "2026-08-18 16:29:59",
     "scope_note": "rescreen sensitivity-arm completion freeze: S30 cast (STEM_CELL_V30_ROOT required) + S31B all_pass + delta A-H value archive. Tracked files at commit (this manifest itself excluded, self-referential); machine products are value-archived by hash, not committed."
   },
   "counts": {
@@ -20,8 +20,8 @@
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2\\CITATION.cff",
-      "sha256": "0EE6BDCE2145334325CE62437473E06FDF7F85FDFA4EFADE4030187C94C57BB0",
-      "bytes": 601
+      "sha256": "FE407B7F268BB80D2021020430EF2203BDD788EABDCC356C4298883FFE57D823",
+      "bytes": 708
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2\\CONTRIBUTING.md",
@@ -60,8 +60,8 @@
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2\\README.md",
-      "sha256": "0BEF9B58964F99EA800E38C082FE66E03024DE4ABE9D0571D62EE28936E40721",
-      "bytes": 4822
+      "sha256": "1AF5D11CDD8CF3E21837A0AE2B5AB65EA57420672985AAD2F47CF05C36D2946C",
+      "bytes": 5029
     },
     {
       "path": "D:\\education\\fund\\stem_cell_v2\\REPRODUCTION.md",
