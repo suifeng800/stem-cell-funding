@@ -163,12 +163,18 @@ python run_all.py --steps S0,S5,S13,S17,S18D,S19,S20,S21,S30,S23,S31B --force S0
   era_post_s19/screening_set/screening_groups_v3/s0_corpus 四件 parquet + vocab_v3.1)。
 - 验收判据=值级对账归档 v3.3 数字(delta 报告 A–H;剔除 generated_at/elapsed_min/
   write_note 等易变键),不等同于 S31 正典对账。
-- **冻结清单(发行前置,2026-08-17 钉)**:
-  1. **数据包补 1 件 `title_corpus_v4.parquet`**(或登记离线 P0E+P1E 前置);
-  2. **DOI-3 基线 5+4+1 件以 `STEM_CELL_V30_ROOT` 引用**:五报告(groups_v3/lca/
-     era_lca/s20_cells/s21_sw2_main)+四 parquet(era_post_s19/screening_set/
-     screening_groups_v3/s0_corpus)+vocab_v3.1;并去掉 s30 本地默认值(铸版);
-  3. 跑通后打 rescreen 完结 tag;S30 delta A–H 值级归档 + S31B all_pass 落档。
+- **冻结清单(发行前置,2026-08-18 终版)**:
+  1. **数据包补 1 件 `title_corpus_v4.parquet`**(已入 inputs 包;DOI-2 亦含同哈希件,
+     解包后须置于 `title_pipeline/data/`);
+  2. **DOI-3 终版清单(26 件/5 卷,2026-08-18)**:master 增量 6 件、V30 基线 5 报告
+     +4 parquet(自 DOI-2)+vocab_v3.1、rescreen 冻结词表 v3.2/v3.3、legacy 敏感性
+     臂证据 2 件、S31B inherited v3.0 报告 10 件;卷内路径带目标根前缀,重建图以
+     DOI-3 `README.md`/`PROVENANCE.json` 为准;
+  3. **inherited 恢复步骤**:DOI-3 第五卷 `stem_cell_v2_inherited/output/reports/*`
+     解入本仓 `output/reports/` 后方可跑 S31B(该 10 件不在任何 git 历史,旧仓同名件
+     为另一版本,不可代);
+  4. **S30 铸版**:去掉 `STEM_CELL_V30_ROOT` 本地默认值(显式指向 DOI-3 V30 根);
+  5. 跑通后打 rescreen 完结 tag;S30 delta A–H 值级归档 + S31B all_pass 落档。
 - **κ 裁定(2026-08-17,E10):rescreen 臂不做第三轮人标,无 κ 门**——S18D
   用冻结 400 人标对 v3.3 机器分类重算精度(不重标);S18C′/retest_v33 删除。
   归因勘正:消费入 v3.3 六守卫的是 **round-1 精度战役(07-27)的 7 条 FALSE

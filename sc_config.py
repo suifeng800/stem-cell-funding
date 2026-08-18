@@ -73,6 +73,7 @@ READONLY_INPUTS: dict[str, Path] = {
     # 母管道数据产物(阶段 0 的直接输入)
     "tp_analytical_v3":        TP_DATA / "analytical_dataset_v3.parquet",
     "tp_title_corpus":         TP_DATA / "title_corpus.parquet",
+    "tp_title_corpus_v4":      TP_DATA / "title_corpus_v4.parquet",
     "tp_style_features":       TP_DATA / "style_features.parquet",
     "tp_appl_id_backfill":     TP_DATA / "appl_id_backfill.parquet",
     "tp_cordis_project_years": TP_DATA / "cordis_project_years.parquet",

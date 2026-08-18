@@ -16,6 +16,13 @@
       "mtime_ns": 1786666126245964000,
       "sha256": "c1d4e63b52182bc1f3dbb3e01eee33a3ddca3c9e1037457973a00dc27985d8f3"
     },
+    "tp_title_corpus_v4": {
+      "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\data\\title_corpus_v4.parquet",
+      "exists": true,
+      "size": 98600004,
+      "mtime_ns": 1786758346777208200,
+      "sha256": "938a073f9ae6805ebcfe1b85862cef1db8d7191058584cb7267df6af362cc90d"
+    },
     "tp_style_features": {
       "path": "D:\\education\\fund\\stem_cell_v2_inputs\\title_pipeline\\data\\style_features.parquet",
       "exists": true,
