@@ -173,8 +173,9 @@ python run_all.py --steps S0,S5,S13,S17,S18D,S19,S20,S21,S30,S23,S31B --force S0
   3. **inherited 恢复步骤**:DOI-3 第五卷 `stem_cell_v2_inherited/output/reports/*`
      解入本仓 `output/reports/` 后方可跑 S31B(该 10 件不在任何 git 历史,旧仓同名件
      为另一版本,不可代);
-  4. **S30 铸版**:去掉 `STEM_CELL_V30_ROOT` 本地默认值(显式指向 DOI-3 V30 根);
-  5. 跑通后打 rescreen 完结 tag;S30 delta A–H 值级归档 + S31B all_pass 落档。
+  4. **S30 铸版(已完成,2026-08-18)**:已去本地默认值,缺 env 或缺基线件即非零退出;
+  5. **完结 tag(2026-08-18)=`v3.3-arm-freeze-20260818`**:S30 delta A–H 值级归档见
+     `FREEZE_manifest_v33.json`;S31B all_pass(17 步/13 门/634 值/链异常 0)落档。
 - **κ 裁定(2026-08-17,E10):rescreen 臂不做第三轮人标,无 κ 门**——S18D
   用冻结 400 人标对 v3.3 机器分类重算精度(不重标);S18C′/retest_v33 删除。
   归因勘正:消费入 v3.3 六守卫的是 **round-1 精度战役(07-27)的 7 条 FALSE

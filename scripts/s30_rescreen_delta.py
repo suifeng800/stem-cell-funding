@@ -22,10 +22,27 @@ import numpy as np
 import pandas as pd
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # worktree (v3.3)
-# v3.0 冻结基线根:默认取本机旧主仓(草稿干链用);归档/冷启动复现须经环境变量
-# STEM_CELL_V30_ROOT 指向 DOI-3 提供的冻结 v3.0 基线目录(含 output/reports 5 件
-# + data parquet 4 件 + vocab_v3.1)。TODO(铸版时):把默认值去掉,强制显式指向冻结包。
-V30 = os.environ.get('STEM_CELL_V30_ROOT', r'D:\education\fund\stem_cell')
+# v3.0 冻结基线根:必须经环境变量 STEM_CELL_V30_ROOT 显式指向 DOI-3 提供的
+# 冻结 v3.0 基线目录(output/reports 5 件 + data parquet 4 件 + vocab_v3.1)。
+# 铸版(2026-08-18):已去本机默认值;缺 env 或缺件即非零退出。
+V30 = os.environ.get('STEM_CELL_V30_ROOT')
+if not V30:
+    raise SystemExit("[s30] 必须设置 STEM_CELL_V30_ROOT(指向 DOI-3 的 v3.0 基线目录),见 REPRODUCTION §7。")
+_req = [
+    'output/reports/groups_v3_report.json',
+    'output/reports/lca_report.json',
+    'output/reports/era_lca_report.json',
+    'output/reports/s20_cells_report.json',
+    'output/reports/s21_sw2_main.json',
+    'data/era_post_s19.parquet',
+    'data/screening_set.parquet',
+    'data/screening_groups_v3.parquet',
+    'data/s0_corpus.parquet',
+    'vocab/vocab_v3.1_2026-07-23.json',
+]
+_missing = [p for p in _req if not os.path.exists(os.path.join(V30, p))]
+if _missing:
+    raise SystemExit("[s30] STEM_CELL_V30_ROOT 缺件: " + ", ".join(_missing))
 OUT = os.path.join(BASE, 'output', 'reports')
 os.makedirs(OUT, exist_ok=True)
 
