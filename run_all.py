@@ -422,6 +422,9 @@ def main() -> int:
         if unknown:
             print(f"[run_all] 未知步骤:{unknown}", file=sys.stderr)
             return 2
+        # 顺序纪律:--steps 的逗号书写顺序不决定执行顺序,只作集合筛选;
+        # 实际一律按 STEPS 注册表顺序执行(注册表即依赖安全的干链顺序)。
+        # rescreen 官方干链顺序:S0,S5,S13,S17,S18D,S19,S20,S21,S30,S23,S31B。
         todo = [s for s in STEPS if s.key in wanted]
     elif args.from_step:
         start = args.from_step.upper()

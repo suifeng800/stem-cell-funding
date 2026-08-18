@@ -102,7 +102,7 @@ S29 是“图表单独复现”的正式锚;S31 是“随包产物即发布结�
 | S19,S20 | `run_all.py --steps S19,S20` | S13 | 时代分层/格子装配 |
 | S21 | `run_all.py --steps S21` | S20,P2E | SW2 主比较,≈3.3 h |
 | S25 | `run_all.py --steps S25` | S21 | 定位分析 |
-| S23 | `run_all.py --steps S23` | S0,S13 | stem 类型抽取 |
+| S23 | `run_all.py --steps S23` | S0,S13,S20 | stem 类型抽取(s20_cells=S3 宇宙) |
 | S26,S26A,S26B | `run_all.py --steps S26,S26A,S26B` | S0,S20,S21,S25 | 体裁旗标/簇归因/双臂(≈3.1 h) |
 | S27 | `run_all.py --steps S27` | S21,S26,S26B | 稳健性打包 |
 | S28 | `run_all.py --steps S28` | S20,S21+sources 摘要批次 | 摘要臂,≈19 min |
@@ -130,12 +130,17 @@ master(正典,v3.2 词表)之外,本仓另有一个 `rescreen` 分支承载 v3.3
 git checkout rescreen
 python prepare.py --skip-deps      # 依赖已装;冷机首次用 python prepare.py(含装依赖)
 python scripts/rescreen_clean.py   # 清 rescreen 干链可再生产物(保留 P0E–P2E 与 inherited 冻结报告)
-python run_all.py --steps S0,S5,S13,S17,S19,S20,S21,S23,S30,S18D,S31B --force S0,S5,S13,S17,S19,S20,S21,S23,S30,S18D,S31B
+python run_all.py --steps S0,S5,S13,S17,S18D,S19,S20,S21,S30,S23,S31B --force S0,S5,S13,S17,S18D,S19,S20,S21,S30,S23,S31B
 ```
 
 说明:
 
-- 验收干链 = S0/S5/S13/S17/S19/S20/S21/**S23**/S30 + S18D/S31B。**S23 不可省**:
+- 执行顺序纪律:`run_all` 按 STEPS 注册表顺序执行,`--steps` 的逗号书写顺序
+  不决定执行顺序(只作集合筛选)。官方干链顺序即上条命令顺序:
+  S0,S5,S13,S17,**S18D**,S19,S20,S21,S30,**S23**,S31B——S18D 只依赖 S17 的
+  v3.3 L3 后验、S30 只依赖至 S21 且不依赖 S23、S23 消费 s20_cells 故在 S20 之后、
+  S31B 最后做全链对账,与该数据流一致。
+- 验收干链 = S0/S5/S13/S17/**S18D**/S19/S20/S21/S30/**S23** + S31B。**S23 不可省**:
   它是 v3.3 类型层,canonical_ledger_v33 的 S23 条目依赖 `s23_stem_types_report.json`
   (冷跑不重生成则 S31B 必 FAIL)。P0E–P2E 产物(title_corpus_v4、emb_ext)与词表无关,
   直接复用 master 已验收产物,不重跑。
